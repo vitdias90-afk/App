@@ -25,6 +25,7 @@ import { buildWhatsappUrl, formatCurrency, getPublicSiteShareUrl } from '../lib/
 import { PublicSiteRecord, StoreCheckoutRecord } from '../types';
 import { CheckoutModal, CheckoutProductSelection } from './CheckoutModal';
 import { ImageWithFallback } from './ImageWithFallback';
+import { SalesReferenceCollage } from './SalesReferenceCollage';
 
 interface PublicStorefrontProps {
   site: PublicSiteRecord;
@@ -35,9 +36,11 @@ interface PublicStorefrontProps {
 type CategoryFilter = 'all' | IphoneCatalogCategory;
 type SortOption = 'featured' | 'price_asc' | 'price_desc' | 'name_asc';
 
+type DisplayProductCategory = IphoneCatalogCategory | 'Console';
+
 interface DisplayProduct {
   key: string;
-  category: IphoneCatalogCategory;
+  category: DisplayProductCategory;
   name: string;
   note: string;
   variants: IphoneCatalogItem['variants'];
@@ -46,7 +49,45 @@ interface DisplayProduct {
   featured: number;
   hasInstallments: boolean;
   imageUrl: string;
+  originalPrice?: number;
 }
+
+const CATALOG_PROMOTIONS: Record<
+  number,
+  { originalPrice: number; promoPrice: number; featured: number; note?: string }
+> = {
+  // Primeiro iPhone 14 Pro Max do catálogo (Vitrine 128GB)
+  48: {
+    originalPrice: 3299.9,
+    promoPrice: 1500,
+    featured: 150,
+    note: '88% de bateria e funcionando somente e-sim',
+  },
+};
+
+const CATALOG_REPLACEMENTS: Record<
+  number,
+  {
+    category: DisplayProductCategory;
+    name: string;
+    note: string;
+    color: string;
+    price: number;
+    featured: number;
+    imageUrl: string;
+  }
+> = {
+  // Substitui o primeiro iPhone 13 Pro Max (Vitrine 128GB) pelo PlayStation 5 Slim
+  39: {
+    category: 'Console',
+    name: 'PlayStation 5 Slim',
+    note: 'Seminovo • acompanha 2 controles DualSense (preto e branco)',
+    color: 'Branco (2 controles)',
+    price: 2700,
+    featured: 140,
+    imageUrl: '/src/assets/images/ps5_slim_studio_1797872312833.jpg',
+  },
+};
 
 const PAGE_SIZE = 12;
 
@@ -55,6 +96,38 @@ function normalizeText(value: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
+}
+
+function estimateInstallment(pix: number, factor: number): number {
+  if (!Number.isFinite(pix) || pix <= 0) return 0;
+  const rounded = Math.round((pix * factor) / 5) * 5 - 0.1;
+  return Number(Math.max(0.01, rounded).toFixed(2));
+}
+
+function resolveColorsForCustomDevice(
+  fullName: string,
+  preferredCategory: IphoneCatalogCategory,
+): string[] {
+  const target = normalizeText(fullName.trim());
+  const exactMatches = IPHONE_CATALOG.filter((item) => normalizeText(item.name) === target);
+  const categoryMatches = exactMatches.filter((item) => item.category === preferredCategory);
+  const pool = categoryMatches.length > 0 ? categoryMatches : exactMatches;
+
+  const seen = new Set<string>();
+  const colors: string[] = [];
+  for (const item of pool) {
+    for (const v of item.variants) {
+      const c = v.color.trim();
+      if (c && !seen.has(c.toLowerCase())) {
+        seen.add(c.toLowerCase());
+        colors.push(c);
+      }
+    }
+  }
+  if (colors.length > 0) return colors;
+  return target.includes('pro')
+    ? ['Branco', 'Desert', 'Natural', 'Preto']
+    : ['Preto', 'Branco', 'Azul', 'Rosa'];
 }
 
 interface CatalogCardProps {
@@ -156,12 +229,33 @@ function CatalogCard({ product, onBuy }: CatalogCardProps) {
 
         {/* Pricing + Installments + CTA pinned to bottom */}
         <div className="mt-auto pt-1.5">
-          <p className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-tight mb-1">
-            {priceLabel}
-          </p>
-          <p className="text-[18px] min-[400px]:text-[20px] sm:text-[26px] font-bold tracking-tight text-[#EAD69F] tabular-nums leading-tight mb-3 sm:mb-4">
-            {formatCurrency(activeVariant.pix)}
-          </p>
+          {product.originalPrice && product.originalPrice > activeVariant.pix ? (
+            <div className="mb-3 sm:mb-4">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#22D366]/15 border border-[#22D366]/40 text-[#4ADE80] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.04em]">
+                  Promoção · -{Math.round((1 - activeVariant.pix / product.originalPrice) * 100)}%
+                </span>
+                <span className="text-[11px] sm:text-xs text-zinc-400 line-through tabular-nums">
+                  De {formatCurrency(product.originalPrice)}
+                </span>
+              </div>
+              <p className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-tight mb-0.5">
+                POR · À VISTA NO PIX
+              </p>
+              <p className="text-[18px] min-[400px]:text-[20px] sm:text-[26px] font-bold tracking-tight text-[#EAD69F] tabular-nums leading-tight">
+                {formatCurrency(activeVariant.pix)}
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-tight mb-1">
+                {priceLabel}
+              </p>
+              <p className="text-[18px] min-[400px]:text-[20px] sm:text-[26px] font-bold tracking-tight text-[#EAD69F] tabular-nums leading-tight mb-3 sm:mb-4">
+                {formatCurrency(activeVariant.pix)}
+              </p>
+            </>
+          )}
 
           {installmentEntries.length > 0 ? (
             <div className="grid grid-cols-2 gap-1.5 sm:gap-2 mb-3 sm:mb-4">
@@ -228,6 +322,12 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
     };
   }, [site.slug]);
 
+  const displayAddress =
+    site.slug === 'nexusprime' &&
+    (!site.address || site.address.trim() === 'Rua Teófilo Guimarães')
+      ? 'Shopping Metrô Santa Cruz'
+      : site.address || `${site.neighborhood} · ${site.city}`;
+
   // Dynamic SEO & Schema.org structured data for this client's public storefront
   useEffect(() => {
     if (typeof document === 'undefined' || isPreview) return;
@@ -283,7 +383,7 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
       telephone: site.whatsapp || undefined,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: site.address || site.neighborhood || undefined,
+        streetAddress: displayAddress || site.neighborhood || undefined,
         addressLocality: site.city,
         addressCountry: 'BR',
       },
@@ -297,7 +397,7 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
       if (canonicalEl && prevCanonical) canonicalEl.href = prevCanonical;
       document.getElementById(ldId)?.remove();
     };
-  }, [isPreview, site.name, site.city, site.description, site.whatsapp, site.address, site.neighborhood, site.hours]);
+  }, [isPreview, site.name, site.city, site.description, site.whatsapp, displayAddress, site.neighborhood, site.hours]);
 
   const allProducts = useMemo<DisplayProduct[]>(() => {
     const customItems: DisplayProduct[] = site.devices
@@ -307,38 +407,98 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
           d.condition === 'Lacrado' ? 'iPhone Lacrado' : 'iPhone Seminovo';
         const fullName =
           d.storage && !d.name.includes(d.storage) ? `${d.name} ${d.storage}` : d.name;
+        const colors = resolveColorsForCustomDevice(fullName, category);
+        const payments = {
+          '10': estimateInstallment(d.price, 0.1131),
+          '12': estimateInstallment(d.price, 0.0962),
+          '18': estimateInstallment(d.price, 0.0669),
+          '24': estimateInstallment(d.price, 0.0546),
+        };
         return {
           key: `custom-${idx}-${fullName}`,
           category,
           name: fullName,
-          note: 'Destaque da loja · confirme cores e pronta entrega',
-          variants: [
-            {
-              color: 'Consultar',
-              pix: d.price,
-              payments: { '10': 0, '12': 0, '18': 0, '24': 0 },
-            },
-          ],
+          note: 'Destaque da loja · parcelas simuladas no cartão (sujeito a confirmação)',
+          variants: colors.map((color) => ({
+            color,
+            pix: d.price,
+            payments,
+          })),
           priceFrom: d.price,
           priceTo: d.price,
           featured: 200,
-          hasInstallments: false,
+          hasInstallments: true,
           imageUrl: getCatalogProductImage(fullName),
         };
       });
 
-    const catalogItems: DisplayProduct[] = IPHONE_CATALOG.map((item) => ({
-      key: `cat-${item.id}`,
-      category: item.category,
-      name: item.name,
-      note: item.note,
-      variants: item.variants,
-      priceFrom: item.priceFrom,
-      priceTo: item.priceTo,
-      featured: item.featured,
-      hasInstallments: true,
-      imageUrl: getCatalogProductImage(item.name),
-    }));
+    const catalogItems: DisplayProduct[] = IPHONE_CATALOG.map((item) => {
+      const replacement = CATALOG_REPLACEMENTS[item.id];
+      if (replacement) {
+        const payments = {
+          '10': estimateInstallment(replacement.price, 0.1131),
+          '12': estimateInstallment(replacement.price, 0.0962),
+          '18': estimateInstallment(replacement.price, 0.0669),
+          '24': estimateInstallment(replacement.price, 0.0546),
+        };
+        return {
+          key: `cat-${item.id}`,
+          category: replacement.category,
+          name: replacement.name,
+          note: replacement.note,
+          variants: [
+            {
+              color: replacement.color,
+              pix: replacement.price,
+              payments,
+            },
+          ],
+          priceFrom: replacement.price,
+          priceTo: replacement.price,
+          featured: replacement.featured,
+          hasInstallments: true,
+          imageUrl: replacement.imageUrl,
+        };
+      }
+      const promo = CATALOG_PROMOTIONS[item.id];
+      if (promo) {
+        const promoPayments = {
+          '10': estimateInstallment(promo.promoPrice, 0.1131),
+          '12': estimateInstallment(promo.promoPrice, 0.0962),
+          '18': estimateInstallment(promo.promoPrice, 0.0669),
+          '24': estimateInstallment(promo.promoPrice, 0.0546),
+        };
+        return {
+          key: `cat-${item.id}`,
+          category: item.category,
+          name: item.name,
+          note: promo.note ?? item.note,
+          variants: item.variants.map((v) => ({
+            ...v,
+            pix: promo.promoPrice,
+            payments: promoPayments,
+          })),
+          priceFrom: promo.promoPrice,
+          priceTo: promo.promoPrice,
+          featured: promo.featured,
+          hasInstallments: true,
+          imageUrl: getCatalogProductImage(item.name),
+          originalPrice: promo.originalPrice,
+        };
+      }
+      return {
+        key: `cat-${item.id}`,
+        category: item.category,
+        name: item.name,
+        note: item.note,
+        variants: item.variants,
+        priceFrom: item.priceFrom,
+        priceTo: item.priceTo,
+        featured: item.featured,
+        hasInstallments: true,
+        imageUrl: getCatalogProductImage(item.name),
+      };
+    });
 
     return [...customItems, ...catalogItems];
   }, [site.devices]);
@@ -352,7 +512,9 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
       'iPhone CPO': 0,
     };
     for (const item of allProducts) {
-      counts[item.category] += 1;
+      if (item.category in counts) {
+        counts[item.category as IphoneCatalogCategory] += 1;
+      }
     }
     return counts;
   }, [allProducts]);
@@ -488,8 +650,14 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-center">
             <p className="text-xs font-medium text-[#D8C28B] mb-3">
-              {site.category} · {site.neighborhood ? `${site.neighborhood}, ` : ''}
-              {site.city}
+              {site.slug === 'nexusprime' ? (
+                site.category
+              ) : (
+                <>
+                  {site.category} · {site.neighborhood ? `${site.neighborhood}, ` : ''}
+                  {site.city}
+                </>
+              )}
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08] [text-wrap:balance] mb-4">
               Especialistas em Apple (iOS).
@@ -516,14 +684,18 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-[#2C2820] bg-[#141411] aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
-              <ImageWithFallback
-                src={site.coverImage || ASSET_IMAGES.electronicsHero}
-                alt={`Vitrine de ${site.name}`}
-                className="w-full h-full object-cover"
-                fallbackLabel={site.name}
-              />
-            </div>
+            {site.slug === 'nexusprime' ? (
+              <SalesReferenceCollage storeName={site.name} />
+            ) : (
+              <div className="overflow-hidden rounded-2xl border border-[#2C2820] bg-[#141411] aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
+                <ImageWithFallback
+                  src={site.coverImage || ASSET_IMAGES.electronicsHero}
+                  alt={`Vitrine de ${site.name}`}
+                  className="w-full h-full object-cover"
+                  fallbackLabel={site.name}
+                />
+              </div>
+            )}
           </div>
         </div>
 
@@ -740,7 +912,9 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
           <div>
             <p className="font-display text-base font-bold text-white mb-2">{site.name}</p>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Loja especializada em smartphones Apple (iOS) em {site.city}.
+              {site.slug === 'nexusprime'
+                ? 'Loja especializada em smartphones Apple (iOS).'
+                : `Loja especializada em smartphones Apple (iOS) em ${site.city}.`}
             </p>
           </div>
           <div>
@@ -748,9 +922,7 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
               <MapPin className="w-3.5 h-3.5" />
               Endereço e horário
             </p>
-            <p className="text-sm text-zinc-200">
-              {site.address || `${site.neighborhood} · ${site.city}`}
-            </p>
+            <p className="text-sm text-zinc-200">{displayAddress}</p>
             {site.hours && <p className="text-sm text-zinc-500 mt-1">{site.hours}</p>}
           </div>
           <div>
@@ -758,7 +930,9 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
               <ShieldCheck className="w-3.5 h-3.5" />
               Atendimento direto
             </p>
-            <p className="text-sm text-zinc-200 font-mono tabular-nums mb-3">{site.whatsapp}</p>
+            <p className={`text-sm text-zinc-200 mb-3 ${site.slug === 'nexusprime' ? '' : 'font-mono tabular-nums'}`}>
+              {site.slug === 'nexusprime' ? 'nexusprime.imports' : site.whatsapp}
+            </p>
             <a
               href={generalWaUrl}
               target="_blank"

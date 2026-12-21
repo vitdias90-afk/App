@@ -11,6 +11,9 @@ export const db = initializeFirestore(
   app,
   {
     experimentalForceLongPolling: true,
+    experimentalLongPollingOptions: {
+      timeoutSeconds: 20,
+    },
   },
   firebaseConfig.firestoreDatabaseId,
 );
@@ -75,8 +78,17 @@ export async function testConnection(retried = false): Promise<void> {
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
       if (!retried) {
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await new Promise((resolve) => setTimeout(resolve, 2500));
         return testConnection(true);
+      }
+      // Verify Firestore endpoint reachability before reporting a configuration error
+      try {
+        const res = await fetch(`${FIRESTORE_REST_BASE}/test/connection`);
+        if (res.status === 200 || res.status === 403 || res.status === 404) {
+          return;
+        }
+      } catch {
+        // Fall through to report genuine connectivity/config failure
       }
       console.error('Please check your Firebase configuration.');
     }
