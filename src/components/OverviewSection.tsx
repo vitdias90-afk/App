@@ -25,12 +25,13 @@ import {
   SITE_STATUS_LABELS,
 } from '../lib/constants';
 import { formatCurrency, formatDateBR } from '../lib/formatters';
-import { ClientRecord, PaymentRecord, SiteRecord } from '../types';
+import { ClientRecord, OrderRecord, PaymentRecord, SiteRecord } from '../types';
 
 interface OverviewSectionProps {
   sites: SiteRecord[];
   clients: ClientRecord[];
   payments: PaymentRecord[];
+  orders: OrderRecord[];
   alreadySeeded: boolean;
   seeding: boolean;
   isDark: boolean;
@@ -58,6 +59,7 @@ export function OverviewSection({
   sites,
   clients,
   payments,
+  orders,
   alreadySeeded,
   seeding,
   isDark,
@@ -76,6 +78,9 @@ export function OverviewSection({
     const receivedTotal = payments
       .filter((p) => p.status === 'paid')
       .reduce((acc, p) => acc + p.amount, 0);
+    const salesConfirmedTotal = orders
+      .filter((o) => o.status === 'paid' || o.status === 'shipping' || o.status === 'completed')
+      .reduce((acc, o) => acc + Number(o.amount || 0), 0);
     const iosDevicesList = sites.flatMap((s) => s.devices.filter((d) => d.brand === 'iOS'));
     const totalDevices = iosDevicesList.length;
     const sealedCount = iosDevicesList.filter((d) => d.condition === 'Lacrado').length;
@@ -88,11 +93,12 @@ export function OverviewSection({
       clientsCount: clients.length,
       pendingTotal,
       receivedTotal,
+      salesConfirmedTotal,
       totalDevices,
       sealedCount,
       usedCount,
     };
-  }, [sites, clients, payments]);
+  }, [sites, clients, payments, orders]);
 
   const chartData = useMemo(() => {
     const byMonth = new Map<string, { month: string; recebido: number; pendente: number }>();
@@ -238,13 +244,14 @@ export function OverviewSection({
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">
-              A receber / pendente
+              Total recebido (painel)
             </p>
             <p className="font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-              {formatCurrency(stats.pendingTotal)}
+              {formatCurrency(stats.receivedTotal + stats.salesConfirmedTotal)}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">
-              Recebido: {formatCurrency(stats.receivedTotal)}
+              Vendas: {formatCurrency(stats.salesConfirmedTotal)} · Planos pend.:{' '}
+              {formatCurrency(stats.pendingTotal)}
             </p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">

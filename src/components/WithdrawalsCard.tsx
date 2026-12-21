@@ -6,6 +6,9 @@ import { ReceivingAccountRecord, WithdrawalRecord, WithdrawalStatus } from '../t
 
 interface WithdrawalsCardProps {
   availableBalance: number;
+  paymentsReceived?: number;
+  salesConfirmed?: number;
+  salesAwaiting?: number;
   totalWithdrawn: number;
   totalPendingWithdrawals: number;
   accounts: ReceivingAccountRecord[];
@@ -17,6 +20,9 @@ interface WithdrawalsCardProps {
 
 export function WithdrawalsCard({
   availableBalance,
+  paymentsReceived = 0,
+  salesConfirmed = 0,
+  salesAwaiting = 0,
   totalWithdrawn,
   totalPendingWithdrawals,
   accounts,
@@ -119,12 +125,20 @@ export function WithdrawalsCard({
           </div>
           <div>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Saldo disponível para saque
+              Saldo consolidado no painel
             </p>
             <p className="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight mt-0.5">
               {formatCurrency(availableBalance)}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+              Vendas: {formatCurrency(salesConfirmed)}
+              <span className="mx-1.5" aria-hidden="true">
+                ·
+              </span>
+              Mensalidades: {formatCurrency(paymentsReceived)}
+              <span className="mx-1.5" aria-hidden="true">
+                ·
+              </span>
               Já sacado: {formatCurrency(totalWithdrawn)}
               {totalPendingWithdrawals > 0 && (
                 <>
@@ -132,6 +146,14 @@ export function WithdrawalsCard({
                     ·
                   </span>
                   Em processamento: {formatCurrency(totalPendingWithdrawals)}
+                </>
+              )}
+              {salesAwaiting > 0 && (
+                <>
+                  <span className="mx-1.5" aria-hidden="true">
+                    ·
+                  </span>
+                  Aguardando confirmação: {formatCurrency(salesAwaiting)}
                 </>
               )}
             </p>
@@ -270,8 +292,10 @@ export function WithdrawalsCard({
       )}
 
       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-        Este painel controla o saldo e o histórico dos seus saques; a transferência Pix ou bancária
-        deve ser concluída diretamente na sua instituição financeira.
+        Este painel soma as vendas marcadas como pagas na aba <strong>Pedidos</strong> com as
+        mensalidades recebidas para controle em um só lugar. O dinheiro real cai na sua conta
+        bancária ou gateway (Pix, cartão ou boleto) e a transferência de saque é concluída
+        diretamente na instituição.
       </p>
 
       {modalOpen && (

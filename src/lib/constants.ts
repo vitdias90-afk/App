@@ -111,3 +111,20 @@ export const PIX_KEY_TYPE_LABELS: Record<
   aleatoria: 'Chave aleatória',
   nenhuma: 'Sem chave Pix',
 };
+
+export const ORDER_STATUS_LABELS: Record<
+  'awaiting_payment' | 'paid' | 'shipping' | 'completed' | 'cancelled',
+  string
+> = {
+  awaiting_payment: 'Aguardando pagamento',
+  paid: 'Pago',
+  shipping: 'Em separação / Entrega',
+  completed: 'Concluído',
+  cancelled: 'Cancelado',
+};
+
+export const CHECKOUT_PAYMENT_LABELS: Record<'pix' | 'card' | 'boleto', string> = {
+  pix: 'Pix',
+  card: 'Cartão de crédito',
+  boleto: 'Boleto bancário',
+};

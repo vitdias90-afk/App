@@ -10,6 +10,7 @@ import { PaymentInput, ReceivingAccountInput, WithdrawalInput } from '../lib/fir
 import { buildWhatsappUrl, formatCurrency, formatDateBR, todayIso } from '../lib/formatters';
 import {
   ClientRecord,
+  OrderRecord,
   PaymentMethod,
   PaymentRecord,
   PaymentStatus,
@@ -23,6 +24,7 @@ import { WithdrawalsCard } from './WithdrawalsCard';
 
 interface PaymentsSectionProps {
   payments: PaymentRecord[];
+  orders: OrderRecord[];
   sites: SiteRecord[];
   clients: ClientRecord[];
   receivingAccounts: ReceivingAccountRecord[];
@@ -47,6 +49,7 @@ const PAY_STATUS_COLOR: Record<PaymentStatus, string> = {
 
 export function PaymentsSection({
   payments,
+  orders,
   sites,
   clients,
   receivingAccounts,
@@ -185,15 +188,36 @@ export function PaymentsSection({
     );
   }, [withdrawals]);
 
+  const salesTotals = useMemo(() => {
+    return orders.reduce(
+      (acc, order) => {
+        if (order.status === 'paid' || order.status === 'shipping' || order.status === 'completed') {
+          acc.confirmed += Number(order.amount || 0);
+          acc.confirmedCount += 1;
+        } else if (order.status === 'awaiting_payment') {
+          acc.awaiting += Number(order.amount || 0);
+        }
+        return acc;
+      },
+      { confirmed: 0, confirmedCount: 0, awaiting: 0 },
+    );
+  }, [orders]);
+
   const availableBalance = Math.max(
     0,
-    Math.round((totals.paid - withdrawalTotals.completed - withdrawalTotals.pending) * 100) / 100,
+    Math.round(
+      (totals.paid + salesTotals.confirmed - withdrawalTotals.completed - withdrawalTotals.pending) *
+        100,
+    ) / 100,
   );
 
   return (
     <div className="space-y-6">
       <WithdrawalsCard
         availableBalance={availableBalance}
+        paymentsReceived={totals.paid}
+        salesConfirmed={salesTotals.confirmed}
+        salesAwaiting={salesTotals.awaiting}
         totalWithdrawn={withdrawalTotals.completed}
         totalPendingWithdrawals={withdrawalTotals.pending}
         accounts={receivingAccounts}
@@ -211,21 +235,40 @@ export function PaymentsSection({
         onDelete={onDeleteReceivingAccount}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Recebido</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+            Vendas das vitrines
+          </p>
+          <p className="font-mono text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+            {formatCurrency(salesTotals.confirmed)}
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+            {salesTotals.confirmedCount}{' '}
+            {salesTotals.confirmedCount === 1 ? 'venda paga' : 'vendas pagas'}
+            {salesTotals.awaiting > 0 && ` · Aguardando: ${formatCurrency(salesTotals.awaiting)}`}
+          </p>
+        </div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+            Mensalidades recebidas
+          </p>
           <p className="font-mono text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
             {formatCurrency(totals.paid)}
           </p>
         </div>
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Pendente</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+            Pendente (planos)
+          </p>
           <p className="font-mono text-2xl font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
             {formatCurrency(totals.pending)}
           </p>
         </div>
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Em atraso</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+            Em atraso (planos)
+          </p>
           <p className="font-mono text-2xl font-semibold text-red-700 dark:text-red-400 tabular-nums">
             {formatCurrency(totals.overdue)}
           </p>

@@ -649,6 +649,236 @@
         "updatedAt"
       ]
     },
+    "StoreCheckout": {
+      "title": "StoreCheckout",
+      "description": "Configurações públicas de pagamento exibidas no checkout da vitrine (chave Pix e links externos seguros de cartão/boleto).",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "siteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "pixKey": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pixHolder": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cardPaymentUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "boletoPaymentUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "siteName",
+        "pixKey",
+        "pixHolder",
+        "cardPaymentUrl",
+        "boletoPaymentUrl",
+        "instructions",
+        "enabled",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido realizado pelo cliente final diretamente na vitrine com escolha de Pix, Cartão ou Boleto.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "siteSlug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "siteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "productCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "productColor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "customerDocument": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "deliveryType": {
+          "type": "string",
+          "enum": ["pickup", "delivery"]
+        },
+        "deliveryCep": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "deliveryStreet": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deliveryNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "deliveryComplement": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "deliveryNeighborhood": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "deliveryCity": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "deliveryState": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "deliveryReference": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pix", "card", "boleto"]
+        },
+        "installments": {
+          "type": "number"
+        },
+        "installmentAmount": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["awaiting_payment", "paid", "shipping", "completed", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderCode",
+        "siteSlug",
+        "siteName",
+        "productName",
+        "productCategory",
+        "productColor",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "customerDocument",
+        "deliveryType",
+        "deliveryCep",
+        "deliveryStreet",
+        "deliveryNumber",
+        "deliveryComplement",
+        "deliveryNeighborhood",
+        "deliveryCity",
+        "deliveryState",
+        "deliveryReference",
+        "deliveryAddress",
+        "paymentMethod",
+        "installments",
+        "installmentAmount",
+        "amount",
+        "status",
+        "notes",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
     "SeedMeta": {
       "title": "SeedMeta",
       "description": "Marcador de controle para impedir carga duplicada de dados de exemplo.",
@@ -689,7 +919,15 @@
     },
     "/publicSites/{slug}": {
       "schema": { "$ref": "#/entities/PublicSite" },
-      "description": "Projeção pública das vitrines ativas acessadas por ?site=slug."
+      "description": "Projeção pública das vitrines ativas acessadas por ?site=slug ou /slug."
+    },
+    "/storeCheckout/{slug}": {
+      "schema": { "$ref": "#/entities/StoreCheckout" },
+      "description": "Dados públicos de pagamento (chave Pix e links de cartão/boleto) por vitrine."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos realizados pelos compradores finais na vitrine (leitura restrita ao administrador)."
     },
     "/payments/{paymentId}": {
       "schema": { "$ref": "#/entities/Payment" },

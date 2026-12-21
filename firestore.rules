@@ -28,6 +28,10 @@ service cloud.firestore {
       return color is string && color.size() == 7 && color.matches('^#[0-9a-fA-F]{6}$');
     }
 
+    function isValidOptionalHttpsUrl(url) {
+      return url is string && url.size() <= 300 && (url.size() == 0 || url.matches('^https://.*'));
+    }
+
     function isValidDevicesList(devices) {
       return devices is list
         && devices.size() <= 10
@@ -145,6 +149,52 @@ service cloud.firestore {
         && isValidDevicesList(data.devices)
         && data.published is bool
         && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStoreCheckout(data, slug) {
+      return data.slug is string && data.slug == slug && isValidSlug(data.slug)
+        && data.siteName is string && data.siteName.size() >= 1 && data.siteName.size() <= 120
+        && data.pixKey is string && data.pixKey.size() <= 200
+        && data.pixHolder is string && data.pixHolder.size() <= 120
+        && isValidOptionalHttpsUrl(data.cardPaymentUrl)
+        && isValidOptionalHttpsUrl(data.boletoPaymentUrl)
+        && data.instructions is string && data.instructions.size() <= 300
+        && data.enabled is bool
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data, orderId) {
+      return data.id is string && data.id == orderId && isValidId(data.id)
+        && data.orderCode is string && data.orderCode.size() >= 4 && data.orderCode.size() <= 24
+        && isValidSlug(data.siteSlug)
+        && data.siteName is string && data.siteName.size() >= 1 && data.siteName.size() <= 120
+        && data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 120
+        && data.productCategory is string && data.productCategory.size() >= 1 && data.productCategory.size() <= 60
+        && data.productColor is string && data.productColor.size() >= 1 && data.productColor.size() <= 60
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() >= 8 && data.customerPhone.size() <= 30
+        && data.customerEmail is string && data.customerEmail.size() <= 160
+        && data.customerDocument is string && data.customerDocument.size() <= 30
+        && data.deliveryType in ['pickup', 'delivery']
+        && data.deliveryCep is string && data.deliveryCep.size() <= 12
+        && data.deliveryStreet is string && data.deliveryStreet.size() <= 160
+        && data.deliveryNumber is string && data.deliveryNumber.size() <= 20
+        && data.deliveryComplement is string && data.deliveryComplement.size() <= 80
+        && data.deliveryNeighborhood is string && data.deliveryNeighborhood.size() <= 100
+        && data.deliveryCity is string && data.deliveryCity.size() <= 100
+        && data.deliveryState is string && data.deliveryState.size() <= 2
+        && data.deliveryReference is string && data.deliveryReference.size() <= 160
+        && data.deliveryAddress is string && data.deliveryAddress.size() <= 400
+        && data.paymentMethod in ['pix', 'card', 'boleto']
+        && data.installments is number && data.installments in [1, 10, 12, 18, 24]
+        && data.installmentAmount is number && data.installmentAmount >= 0 && data.installmentAmount <= 100000
+        && data.amount is number && data.amount > 0 && data.amount <= 100000
+        && data.status in ['awaiting_payment', 'paid', 'shipping', 'completed', 'cancelled']
+        && data.notes is string && data.notes.size() <= 400
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
 
@@ -295,6 +345,50 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'city', 'neighborhood', 'whatsapp', 'address', 'hours', 'description', 'accentColor', 'coverImage', 'devices', 'published', 'updatedAt']);
       allow delete: if isAdmin() && isValidSlug(slug) && existing().ownerId == request.auth.uid;
+    }
+
+    match /storeCheckout/{slug} {
+      allow get: if isValidSlug(slug) && resource != null && resource.data.enabled == true;
+      allow list: if isAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAdmin()
+        && isValidSlug(slug)
+        && isValidStoreCheckout(incoming(), slug)
+        && incoming().keys().hasAll(['slug', 'siteName', 'pixKey', 'pixHolder', 'cardPaymentUrl', 'boletoPaymentUrl', 'instructions', 'enabled', 'ownerId', 'updatedAt'])
+        && incoming().keys().hasOnly(['slug', 'siteName', 'pixKey', 'pixHolder', 'cardPaymentUrl', 'boletoPaymentUrl', 'instructions', 'enabled', 'ownerId', 'updatedAt'])
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidSlug(slug)
+        && isValidStoreCheckout(incoming(), slug)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['siteName', 'pixKey', 'pixHolder', 'cardPaymentUrl', 'boletoPaymentUrl', 'instructions', 'enabled', 'updatedAt']);
+      allow delete: if isAdmin() && isValidSlug(slug) && existing().ownerId == request.auth.uid;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isAdmin() && isValidId(orderId) && existing().ownerId == request.auth.uid;
+      allow list: if isAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming(), orderId)
+        && incoming().status == 'awaiting_payment'
+        && incoming().keys().hasAll(['id', 'orderCode', 'siteSlug', 'siteName', 'productName', 'productCategory', 'productColor', 'customerName', 'customerPhone', 'customerEmail', 'customerDocument', 'deliveryType', 'deliveryCep', 'deliveryStreet', 'deliveryNumber', 'deliveryComplement', 'deliveryNeighborhood', 'deliveryCity', 'deliveryState', 'deliveryReference', 'deliveryAddress', 'paymentMethod', 'installments', 'installmentAmount', 'amount', 'status', 'notes', 'ownerId', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'orderCode', 'siteSlug', 'siteName', 'productName', 'productCategory', 'productColor', 'customerName', 'customerPhone', 'customerEmail', 'customerDocument', 'deliveryType', 'deliveryCep', 'deliveryStreet', 'deliveryNumber', 'deliveryComplement', 'deliveryNeighborhood', 'deliveryCity', 'deliveryState', 'deliveryReference', 'deliveryAddress', 'paymentMethod', 'installments', 'installmentAmount', 'amount', 'status', 'notes', 'ownerId', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/publicSites/$(incoming().siteSlug))
+        && get(/databases/$(database)/documents/publicSites/$(incoming().siteSlug)).data.published == true
+        && get(/databases/$(database)/documents/publicSites/$(incoming().siteSlug)).data.ownerId == incoming().ownerId;
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming(), orderId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId) && existing().ownerId == request.auth.uid;
     }
 
     match /payments/{paymentId} {

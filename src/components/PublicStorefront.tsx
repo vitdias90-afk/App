@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
-  ArrowUpRight,
   Check,
   ChevronDown,
   Copy,
@@ -9,6 +8,7 @@ import {
   MessageCircle,
   Search,
   ShieldCheck,
+  ShoppingBag,
   X,
 } from 'lucide-react';
 import { getCatalogProductImage } from '../data/catalogImages';
@@ -20,8 +20,10 @@ import {
   IphoneCatalogItem,
 } from '../data/iphoneCatalog';
 import { ASSET_IMAGES } from '../lib/constants';
+import { fetchStoreCheckout } from '../lib/firestoreService';
 import { buildWhatsappUrl, formatCurrency, getPublicSiteShareUrl } from '../lib/formatters';
-import { PublicSiteRecord } from '../types';
+import { PublicSiteRecord, StoreCheckoutRecord } from '../types';
+import { CheckoutModal, CheckoutProductSelection } from './CheckoutModal';
 import { ImageWithFallback } from './ImageWithFallback';
 
 interface PublicStorefrontProps {
@@ -57,11 +59,10 @@ function normalizeText(value: string): string {
 
 interface CatalogCardProps {
   product: DisplayProduct;
-  storeName: string;
-  whatsapp: string;
+  onBuy: (selection: CheckoutProductSelection) => void;
 }
 
-function CatalogCard({ product, storeName, whatsapp }: CatalogCardProps) {
+function CatalogCard({ product, onBuy }: CatalogCardProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const safeIdx = selectedIdx < product.variants.length ? selectedIdx : 0;
   const activeVariant = product.variants[safeIdx];
@@ -76,14 +77,6 @@ function CatalogCard({ product, storeName, whatsapp }: CatalogCardProps) {
   const priceLabel = hasMultipleVariants
     ? 'A PARTIR DE · À VISTA NO PIX'
     : 'À VISTA NO PIX / DINHEIRO';
-
-  const waText = [
-    `Olá! Vi o catálogo da ${storeName} e quero consultar a disponibilidade:`,
-    `• Modelo: ${product.name}`,
-    `• Categoria: ${product.category}`,
-    `• Cor: ${activeVariant.color}`,
-    `• Valor de referência (Pix): ${formatCurrency(activeVariant.pix)}`,
-  ].join('\n');
 
   return (
     <article className="bg-[#0F0F0D] border border-[#2C2820] rounded-2xl overflow-hidden flex flex-col hover:border-[#4A4130] transition-colors">
@@ -192,15 +185,24 @@ function CatalogCard({ product, storeName, whatsapp }: CatalogCardProps) {
             </p>
           )}
 
-          <a
-            href={buildWhatsappUrl(whatsapp, waText)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-between gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#22D366] hover:bg-[#1EC15D] text-[#052310] text-xs sm:text-sm font-semibold leading-tight transition-colors"
+          <button
+            type="button"
+            onClick={() =>
+              onBuy({
+                name: product.name,
+                category: product.category,
+                color: activeVariant.color,
+                imageUrl: product.imageUrl,
+                pix: activeVariant.pix,
+                payments: activeVariant.payments,
+                hasInstallments: product.hasInstallments,
+              })
+            }
+            className="w-full inline-flex items-center justify-between gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#22D366] hover:bg-[#1EC15D] text-[#052310] text-xs sm:text-sm font-semibold leading-tight transition-colors cursor-pointer"
           >
-            <span className="text-left">Consultar disponibilidade</span>
-            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          </a>
+            <span className="text-left">Comprar agora</span>
+            <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          </button>
         </div>
       </div>
     </article>
@@ -213,6 +215,89 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [copied, setCopied] = useState(false);
+  const [checkoutConfig, setCheckoutConfig] = useState<StoreCheckoutRecord | null>(null);
+  const [checkoutProduct, setCheckoutProduct] = useState<CheckoutProductSelection | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchStoreCheckout(site.slug).then((config) => {
+      if (active) setCheckoutConfig(config);
+    });
+    return () => {
+      active = false;
+    };
+  }, [site.slug]);
+
+  // Dynamic SEO & Schema.org structured data for this client's public storefront
+  useEffect(() => {
+    if (typeof document === 'undefined' || isPreview) return;
+
+    const prevTitle = document.title;
+    const storeTitle = `${site.name} — iPhones em ${site.city}`;
+    const storeDescription = `${site.description} Catálogo atualizado de iPhones lacrados, vitrine, seminovos e CPO em ${site.city} com Pix e parcelas em até 24x.`.slice(0, 160);
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+
+    document.title = storeTitle;
+
+    const upsertMeta = (attr: 'name' | 'property', key: string, value: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      const created = !el;
+      const previous = el?.content ?? '';
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = value;
+      return () => {
+        if (created) el?.remove();
+        else if (el) el.content = previous;
+      };
+    };
+
+    const cleanups = [
+      upsertMeta('name', 'description', storeDescription),
+      upsertMeta('property', 'og:title', storeTitle),
+      upsertMeta('property', 'og:description', storeDescription),
+      upsertMeta('property', 'og:url', canonicalUrl),
+      upsertMeta('name', 'twitter:title', storeTitle),
+      upsertMeta('name', 'twitter:description', storeDescription),
+    ];
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const prevCanonical = canonicalEl?.href ?? '';
+    if (canonicalEl) canonicalEl.href = canonicalUrl;
+
+    const ldId = 'storefront-jsonld';
+    document.getElementById(ldId)?.remove();
+    const ldScript = document.createElement('script');
+    ldScript.id = ldId;
+    ldScript.type = 'application/ld+json';
+    ldScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'MobilePhoneStore',
+      name: site.name,
+      description: site.description,
+      url: canonicalUrl,
+      image: `${window.location.origin}/og-cover.jpg`,
+      telephone: site.whatsapp || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address || site.neighborhood || undefined,
+        addressLocality: site.city,
+        addressCountry: 'BR',
+      },
+      openingHours: site.hours || undefined,
+    });
+    document.head.appendChild(ldScript);
+
+    return () => {
+      document.title = prevTitle;
+      for (const cleanup of cleanups) cleanup();
+      if (canonicalEl && prevCanonical) canonicalEl.href = prevCanonical;
+      document.getElementById(ldId)?.remove();
+    };
+  }, [isPreview, site.name, site.city, site.description, site.whatsapp, site.address, site.neighborhood, site.hours]);
 
   const allProducts = useMemo<DisplayProduct[]>(() => {
     const customItems: DisplayProduct[] = site.devices
@@ -618,8 +703,7 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
                   <CatalogCard
                     key={product.key}
                     product={product}
-                    storeName={site.name}
-                    whatsapp={site.whatsapp}
+                    onBuy={(selection) => setCheckoutProduct(selection)}
                   />
                 ))}
               </div>
@@ -689,9 +773,26 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
           <span>
             © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
           </span>
-          <span>Vitrine gerenciada com VitrineGestor</span>
+          <div className="flex items-center gap-3">
+            <span>Vitrine gerenciada com VitrineGestor</span>
+            <a
+              href="/admin"
+              className="text-zinc-500 hover:text-zinc-300 underline underline-offset-4 transition-colors"
+            >
+              Painel
+            </a>
+          </div>
         </div>
       </footer>
+
+      {checkoutProduct && (
+        <CheckoutModal
+          store={site}
+          product={checkoutProduct}
+          checkoutConfig={checkoutConfig}
+          onClose={() => setCheckoutProduct(null)}
+        />
+      )}
     </div>
   );
 }

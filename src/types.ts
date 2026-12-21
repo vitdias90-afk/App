@@ -143,4 +143,54 @@ export interface WithdrawalRecord {
   updatedAt?: unknown;
 }
 
-export type AdminSection = 'overview' | 'sites' | 'clients' | 'payments' | 'plans';
+export type CheckoutPaymentMethod = 'pix' | 'card' | 'boleto';
+export type DeliveryType = 'pickup' | 'delivery';
+export type OrderStatus = 'awaiting_payment' | 'paid' | 'shipping' | 'completed' | 'cancelled';
+
+export interface StoreCheckoutRecord {
+  slug: string;
+  siteName: string;
+  pixKey: string;
+  pixHolder: string;
+  cardPaymentUrl: string;
+  boletoPaymentUrl: string;
+  instructions: string;
+  enabled: boolean;
+  ownerId: string;
+  updatedAt?: unknown;
+}
+
+export interface OrderRecord {
+  id: string;
+  orderCode: string;
+  siteSlug: string;
+  siteName: string;
+  productName: string;
+  productCategory: string;
+  productColor: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  customerDocument: string;
+  deliveryType: DeliveryType;
+  deliveryCep: string;
+  deliveryStreet: string;
+  deliveryNumber: string;
+  deliveryComplement: string;
+  deliveryNeighborhood: string;
+  deliveryCity: string;
+  deliveryState: string;
+  deliveryReference: string;
+  deliveryAddress: string;
+  paymentMethod: CheckoutPaymentMethod;
+  installments: number;
+  installmentAmount: number;
+  amount: number;
+  status: OrderStatus;
+  notes: string;
+  ownerId: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type AdminSection = 'overview' | 'orders' | 'sites' | 'clients' | 'payments' | 'plans';

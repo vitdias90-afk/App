@@ -11,6 +11,7 @@ import {
   Plus,
   RefreshCw,
   ShieldAlert,
+  ShoppingBag,
   Smartphone,
   Sun,
   Users,
@@ -19,6 +20,7 @@ import {
 import { ClientsSection } from './components/ClientsSection';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LoginView } from './components/LoginView';
+import { OrdersSection } from './components/OrdersSection';
 import { OverviewSection } from './components/OverviewSection';
 import { PaymentsSection } from './components/PaymentsSection';
 import { PlansSection } from './components/PlansSection';
@@ -38,6 +40,7 @@ import {
   createSite,
   createWithdrawal,
   deleteClient,
+  deleteOrder,
   deletePayment,
   deletePlan,
   deleteReceivingAccount,
@@ -48,10 +51,13 @@ import {
   PaymentInput,
   PlanInput,
   ReceivingAccountInput,
+  saveStoreCheckout,
   seedExampleElectronicsStores,
   setDefaultReceivingAccount,
   SiteInput,
+  StoreCheckoutInput,
   updateClient,
+  updateOrderStatus,
   updatePayment,
   updatePlan,
   updateReceivingAccount,
@@ -61,11 +67,14 @@ import {
 import {
   AdminSection,
   ClientRecord,
+  OrderRecord,
+  OrderStatus,
   PaymentRecord,
   PlanRecord,
   PublicSiteRecord,
   ReceivingAccountRecord,
   SiteRecord,
+  StoreCheckoutRecord,
   WithdrawalRecord,
 } from './types';
 
@@ -77,6 +86,7 @@ const NAV_GROUPS: {
     title: 'Principal',
     items: [
       { id: 'overview', label: 'Visão geral', icon: LayoutDashboard },
+      { id: 'orders', label: 'Pedidos', icon: ShoppingBag },
       { id: 'sites', label: 'Meus sites', icon: Globe },
       { id: 'clients', label: 'Clientes', icon: Users },
     ],
@@ -92,6 +102,7 @@ const NAV_GROUPS: {
 
 const SECTION_TITLES: Record<AdminSection, string> = {
   overview: 'Visão geral',
+  orders: 'Pedidos',
   sites: 'Meus sites',
   clients: 'Clientes',
   payments: 'Financeiro',
@@ -100,6 +111,8 @@ const SECTION_TITLES: Record<AdminSection, string> = {
 
 const THEME_STORAGE_KEY = 'vitrinegestor_theme';
 
+const DEFAULT_PUBLIC_SLUG = 'nexusprime';
+
 function AppContent() {
   const [publicSlug] = useState<string | null>(() => {
     const params = new URLSearchParams(window.location.search);
@@ -107,6 +120,12 @@ function AppContent() {
     if (querySlug && querySlug.trim()) return querySlug.trim();
 
     const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const lowerPath = path.toLowerCase();
+
+    if (lowerPath === 'admin' || lowerPath === 'painel') {
+      return null;
+    }
+
     if (
       path &&
       path !== 'index.html' &&
@@ -115,7 +134,9 @@ function AppContent() {
     ) {
       return decodeURIComponent(path).trim();
     }
-    return null;
+
+    // Root (/) opens the main public storefront without repeating /nexusprime in the URL
+    return DEFAULT_PUBLIC_SLUG;
   });
 
   // Light / Dark theme preference (saved in localStorage)
@@ -166,6 +187,8 @@ function AppContent() {
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [receivingAccounts, setReceivingAccounts] = useState<ReceivingAccountRecord[]>([]);
   const [withdrawals, setWithdrawals] = useState<WithdrawalRecord[]>([]);
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [storeCheckouts, setStoreCheckouts] = useState<StoreCheckoutRecord[]>([]);
 
   const [siteModalOpen, setSiteModalOpen] = useState(false);
   const [editingSite, setEditingSite] = useState<SiteRecord | null>(null);
@@ -230,6 +253,8 @@ function AppContent() {
       setPayments(result.payments);
       setReceivingAccounts(result.receivingAccounts);
       setWithdrawals(result.withdrawals);
+      setOrders(result.orders);
+      setStoreCheckouts(result.storeCheckouts);
       setAlreadySeeded(result.alreadySeeded);
     } finally {
       setDataLoading(false);
@@ -265,6 +290,8 @@ function AppContent() {
     setPayments([]);
     setReceivingAccounts([]);
     setWithdrawals([]);
+    setOrders([]);
+    setStoreCheckouts([]);
   };
 
   const handleSeedDemo = async () => {
@@ -410,6 +437,27 @@ function AppContent() {
     showToast('Registro de saque removido.');
   };
 
+  const handleUpdateOrderStatus = async (id: string, status: OrderStatus, notes: string) => {
+    if (!user) return;
+    await updateOrderStatus(id, status, notes);
+    await loadData(user.uid);
+    showToast('Status do pedido atualizado.');
+  };
+
+  const handleDeleteOrder = async (id: string) => {
+    if (!user) return;
+    await deleteOrder(id);
+    await loadData(user.uid);
+    showToast('Pedido removido.');
+  };
+
+  const handleSaveStoreCheckout = async (input: StoreCheckoutInput) => {
+    if (!user) return;
+    await saveStoreCheckout(user.uid, input);
+    await loadData(user.uid);
+    showToast('Configurações de pagamento da vitrine salvas.');
+  };
+
   const openPreviewFromSite = (site: SiteRecord) => {
     setPreviewSite({
       slug: site.slug,
@@ -432,30 +480,40 @@ function AppContent() {
   if (publicSlug) {
     if (publicLoading) {
       return (
-        <div className="min-h-screen bg-white flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-slate-300 border-t-slate-900 rounded-full animate-spin" />
+        <div className="min-h-screen bg-[#070706] text-zinc-300 flex flex-col items-center justify-center gap-3">
+          <div className="w-7 h-7 border-2 border-[#2C2820] border-t-[#EAD69F] rounded-full animate-spin" />
+          <p className="text-xs font-medium text-zinc-400">Carregando vitrine...</p>
         </div>
       );
     }
     if (!publicSite) {
       return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
-          <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
-            <Globe className="w-8 h-8 text-slate-400 mx-auto mb-3" />
-            <h1 className="font-display text-lg font-semibold text-slate-900 mb-2">
+        <div className="min-h-screen bg-[#070706] flex items-center justify-center px-6">
+          <div className="max-w-md w-full bg-[#0F0F0D] border border-[#2C2820] rounded-2xl p-8 text-center">
+            <Globe className="w-8 h-8 text-[#EAD69F] mx-auto mb-3" />
+            <h1 className="font-display text-lg font-semibold text-white mb-2">
               Vitrine indisponível
             </h1>
-            <p className="text-sm text-slate-600 mb-6">
-              A loja <span className="font-mono text-slate-900">/{publicSlug}</span> ainda não foi
-              publicada, não existe ou está pausada. Confirme no painel se ela está criada e com
-              status <strong className="font-semibold text-slate-900">Ativo</strong>.
+            <p className="text-sm text-zinc-400 mb-6">
+              Não foi possível carregar a loja <span className="font-mono text-[#EAD69F]">/{publicSlug}</span>{' '}
+              no momento. Verifique sua conexão ou confirme no painel se ela está com status{' '}
+              <strong className="font-semibold text-white">Ativo</strong>.
             </p>
-            <a
-              href="/"
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-xl hover:bg-slate-800"
-            >
-              Ir para o início
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-[#090907] bg-[#EAD69F] rounded-xl hover:bg-[#DFC682] cursor-pointer"
+              >
+                Tentar novamente
+              </button>
+              <a
+                href="/admin"
+                className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-zinc-200 border border-[#353026] rounded-xl hover:border-[#6B5A37]"
+              >
+                Abrir painel
+              </a>
+            </div>
           </div>
         </div>
       );
@@ -696,6 +754,7 @@ function AppContent() {
                   sites={sites}
                   clients={clients}
                   payments={payments}
+                  orders={orders}
                   alreadySeeded={alreadySeeded}
                   seeding={seeding}
                   isDark={isDark}
@@ -707,6 +766,17 @@ function AppContent() {
                   onNavigateSites={() => setActiveSection('sites')}
                   onNavigatePayments={() => setActiveSection('payments')}
                   onPreviewSite={openPreviewFromSite}
+                />
+              )}
+
+              {activeSection === 'orders' && (
+                <OrdersSection
+                  orders={orders}
+                  sites={sites}
+                  storeCheckouts={storeCheckouts}
+                  onUpdateOrderStatus={handleUpdateOrderStatus}
+                  onDeleteOrder={handleDeleteOrder}
+                  onSaveStoreCheckout={handleSaveStoreCheckout}
                 />
               )}
 
@@ -741,6 +811,7 @@ function AppContent() {
               {activeSection === 'payments' && (
                 <PaymentsSection
                   payments={payments}
+                  orders={orders}
                   sites={sites}
                   clients={clients}
                   receivingAccounts={receivingAccounts}

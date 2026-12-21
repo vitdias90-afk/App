@@ -38,8 +38,11 @@ export function buildWhatsappUrl(phone: string, message: string): string {
 }
 
 export function getPublicSiteShareUrl(slug: string): string {
-  if (typeof window === 'undefined') return `/${slug}`;
-  return `${window.location.origin}/${encodeURIComponent(slug)}`;
+  const isDefaultStore = slug.toLowerCase() === 'nexusprime';
+  if (typeof window === 'undefined') return isDefaultStore ? '/' : `/${slug}`;
+  return isDefaultStore
+    ? window.location.origin
+    : `${window.location.origin}/${encodeURIComponent(slug)}`;
 }
 
 export function addDaysIso(days: number): string {
@@ -54,3 +57,95 @@ export function addDaysIso(days: number): string {
 export function todayIso(): string {
   return addDaysIso(0);
 }
+
+export function formatPhoneBR(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 11);
+  if (digits.length <= 2) return digits ? `(${digits}` : '';
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+}
+
+export function formatCpfCnpj(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 14);
+  if (digits.length <= 11) {
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+    if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+    return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+  }
+  if (digits.length <= 12) {
+    return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8)}`;
+  }
+  return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
+}
+
+export function formatCep(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 5) return digits;
+  return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+}
+
+export function isValidCpfOrCnpj(value: string): boolean {
+  const digits = value.replace(/\D/g, '');
+  if (digits.length === 11) {
+    if (/^(\d)\1{10}$/.test(digits)) return false;
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(digits[i]) * (10 - i);
+    let check1 = (sum * 10) % 11;
+    if (check1 === 10) check1 = 0;
+    if (check1 !== Number(digits[9])) return false;
+
+    sum = 0;
+    for (let i = 0; i < 10; i++) sum += Number(digits[i]) * (11 - i);
+    let check2 = (sum * 10) % 11;
+    if (check2 === 10) check2 = 0;
+    return check2 === Number(digits[10]);
+  }
+  if (digits.length === 14) {
+    if (/^(\d)\1{13}$/.test(digits)) return false;
+    const calc = (slice: string, weights: number[]) => {
+      const sum = weights.reduce((acc, w, i) => acc + Number(slice[i]) * w, 0);
+      const rem = sum % 11;
+      return rem < 2 ? 0 : 11 - rem;
+    };
+    const d1 = calc(digits.slice(0, 12), [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+    if (d1 !== Number(digits[12])) return false;
+    const d2 = calc(digits.slice(0, 13), [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+    return d2 === Number(digits[13]);
+  }
+  return false;
+}
+
+export function formatOrderAddress(parts: {
+  street: string;
+  number: string;
+  complement?: string;
+  neighborhood: string;
+  city: string;
+  state: string;
+  cep: string;
+  reference?: string;
+}): string {
+  const streetLine = [
+    parts.street.trim(),
+    parts.number.trim() ? `nº ${parts.number.trim()}` : '',
+    parts.complement?.trim() ? parts.complement.trim() : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  const cityLine = [
+    parts.neighborhood.trim(),
+    [parts.city.trim(), parts.state.trim().toUpperCase()].filter(Boolean).join('/'),
+    parts.cep.trim() ? `CEP ${parts.cep.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  const base = [streetLine, cityLine].filter(Boolean).join(' — ');
+  return parts.reference?.trim() ? `${base} (Ref.: ${parts.reference.trim()})` : base;
+}
+
