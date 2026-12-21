@@ -1,0 +1,808 @@
+import { useCallback, useEffect, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
+import {
+  CreditCard,
+  Globe,
+  Layers,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Moon,
+  Plus,
+  RefreshCw,
+  ShieldAlert,
+  Smartphone,
+  Sun,
+  Users,
+  X,
+} from 'lucide-react';
+import { ClientsSection } from './components/ClientsSection';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { LoginView } from './components/LoginView';
+import { OverviewSection } from './components/OverviewSection';
+import { PaymentsSection } from './components/PaymentsSection';
+import { PlansSection } from './components/PlansSection';
+import { PublicStorefront } from './components/PublicStorefront';
+import { SiteEditorModal } from './components/SiteEditorModal';
+import { SitesSection } from './components/SitesSection';
+import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
+import { auth, googleProvider, testConnection } from './lib/firebase';
+import {
+  checkIsAdminUser,
+  ClientInput,
+  completeWithdrawal,
+  createClient,
+  createPayment,
+  createPlan,
+  createReceivingAccount,
+  createSite,
+  createWithdrawal,
+  deleteClient,
+  deletePayment,
+  deletePlan,
+  deleteReceivingAccount,
+  deleteSite,
+  deleteWithdrawal,
+  fetchAllAdminData,
+  fetchPublicSite,
+  PaymentInput,
+  PlanInput,
+  ReceivingAccountInput,
+  seedExampleElectronicsStores,
+  setDefaultReceivingAccount,
+  SiteInput,
+  updateClient,
+  updatePayment,
+  updatePlan,
+  updateReceivingAccount,
+  updateSite,
+  WithdrawalInput,
+} from './lib/firestoreService';
+import {
+  AdminSection,
+  ClientRecord,
+  PaymentRecord,
+  PlanRecord,
+  PublicSiteRecord,
+  ReceivingAccountRecord,
+  SiteRecord,
+  WithdrawalRecord,
+} from './types';
+
+const NAV_GROUPS: {
+  title: string;
+  items: { id: AdminSection; label: string; icon: typeof LayoutDashboard }[];
+}[] = [
+  {
+    title: 'Principal',
+    items: [
+      { id: 'overview', label: 'Visão geral', icon: LayoutDashboard },
+      { id: 'sites', label: 'Meus sites', icon: Globe },
+      { id: 'clients', label: 'Clientes', icon: Users },
+    ],
+  },
+  {
+    title: 'Comercial',
+    items: [
+      { id: 'payments', label: 'Financeiro', icon: CreditCard },
+      { id: 'plans', label: 'Planos', icon: Layers },
+    ],
+  },
+];
+
+const SECTION_TITLES: Record<AdminSection, string> = {
+  overview: 'Visão geral',
+  sites: 'Meus sites',
+  clients: 'Clientes',
+  payments: 'Financeiro',
+  plans: 'Planos',
+};
+
+const THEME_STORAGE_KEY = 'vitrinegestor_theme';
+
+function AppContent() {
+  const [publicSlug] = useState<string | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const querySlug = params.get('site');
+    if (querySlug && querySlug.trim()) return querySlug.trim();
+
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    if (
+      path &&
+      path !== 'index.html' &&
+      !path.includes('/') &&
+      !path.includes('.')
+    ) {
+      return decodeURIComponent(path).trim();
+    }
+    return null;
+  });
+
+  // Light / Dark theme preference (saved in localStorage)
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (publicSlug) {
+      document.documentElement.classList.remove('dark');
+      return;
+    }
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage refusal
+    }
+  }, [isDark, publicSlug]);
+
+  const [publicSite, setPublicSite] = useState<PublicSiteRecord | null>(null);
+  const [publicLoading, setPublicLoading] = useState(Boolean(publicSlug));
+
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  const [activeSection, setActiveSection] = useState<AdminSection>('overview');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dataLoading, setDataLoading] = useState(false);
+  const [seeding, setSeeding] = useState(false);
+  const [alreadySeeded, setAlreadySeeded] = useState(false);
+
+  const [clients, setClients] = useState<ClientRecord[]>([]);
+  const [plans, setPlans] = useState<PlanRecord[]>([]);
+  const [sites, setSites] = useState<SiteRecord[]>([]);
+  const [payments, setPayments] = useState<PaymentRecord[]>([]);
+  const [receivingAccounts, setReceivingAccounts] = useState<ReceivingAccountRecord[]>([]);
+  const [withdrawals, setWithdrawals] = useState<WithdrawalRecord[]>([]);
+
+  const [siteModalOpen, setSiteModalOpen] = useState(false);
+  const [editingSite, setEditingSite] = useState<SiteRecord | null>(null);
+  const [previewSite, setPreviewSite] = useState<PublicSiteRecord | null>(null);
+  const [quickAddClient, setQuickAddClient] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === message ? null : prev));
+    }, 3000);
+  }, []);
+
+  useEffect(() => {
+    testConnection();
+  }, []);
+
+  useEffect(() => {
+    if (!publicSlug) return;
+    let active = true;
+    setPublicLoading(true);
+    fetchPublicSite(publicSlug)
+      .then((res) => {
+        if (active) setPublicSite(res);
+      })
+      .finally(() => {
+        if (active) setPublicLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [publicSlug]);
+
+  useEffect(() => {
+    if (publicSlug) return;
+    const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
+      setUser(nextUser);
+      if (nextUser) {
+        const ok = await checkIsAdminUser(
+          nextUser.uid,
+          nextUser.email,
+          nextUser.emailVerified,
+          ADMIN_BOOTSTRAP_EMAIL,
+        );
+        setIsAdmin(ok);
+      } else {
+        setIsAdmin(false);
+      }
+      setAuthReady(true);
+    });
+    return unsubscribe;
+  }, [publicSlug]);
+
+  const loadData = useCallback(async (uid: string) => {
+    setDataLoading(true);
+    try {
+      const result = await fetchAllAdminData(uid);
+      setClients(result.clients);
+      setPlans(result.plans);
+      setSites(result.sites);
+      setPayments(result.payments);
+      setReceivingAccounts(result.receivingAccounts);
+      setWithdrawals(result.withdrawals);
+      setAlreadySeeded(result.alreadySeeded);
+    } finally {
+      setDataLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!publicSlug && authReady && user && isAdmin) {
+      loadData(user.uid);
+    }
+  }, [publicSlug, authReady, user, isAdmin, loadData]);
+
+  const handleSignIn = async () => {
+    setAuthError(null);
+    setAuthLoading(true);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'Falha ao autenticar com o Google.';
+      if (!msg.includes('popup-closed-by-user')) {
+        setAuthError('Não foi possível entrar com o Google. Tente novamente.');
+      }
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    setClients([]);
+    setPlans([]);
+    setSites([]);
+    setPayments([]);
+    setReceivingAccounts([]);
+    setWithdrawals([]);
+  };
+
+  const handleSeedDemo = async () => {
+    if (!user) return;
+    setSeeding(true);
+    try {
+      await seedExampleElectronicsStores(user.uid);
+      await loadData(user.uid);
+      showToast('Lojas de exemplo Apple (iOS) carregadas com sucesso.');
+    } finally {
+      setSeeding(false);
+    }
+  };
+
+  const handleSaveSite = async (input: SiteInput, editing?: SiteRecord) => {
+    if (!user) return;
+    if (editing) {
+      await updateSite(editing.id, editing.slug, user.uid, input);
+      showToast('Site atualizado com sucesso.');
+    } else {
+      await createSite(user.uid, input);
+      showToast('Novo site salvo e sincronizado.');
+    }
+    await loadData(user.uid);
+  };
+
+  const handleDeleteSite = async (site: SiteRecord) => {
+    if (!user) return;
+    await deleteSite(site.id, site.slug);
+    await loadData(user.uid);
+    showToast('Site removido.');
+  };
+
+  const handleCreateClient = async (input: ClientInput) => {
+    if (!user) return;
+    await createClient(user.uid, input);
+    await loadData(user.uid);
+    showToast('Cliente cadastrado.');
+  };
+
+  const handleUpdateClient = async (id: string, input: ClientInput) => {
+    if (!user) return;
+    await updateClient(id, input);
+    await loadData(user.uid);
+    showToast('Cliente atualizado.');
+  };
+
+  const handleDeleteClient = async (id: string) => {
+    if (!user) return;
+    await deleteClient(id);
+    await loadData(user.uid);
+    showToast('Cliente removido.');
+  };
+
+  const handleCreatePayment = async (input: PaymentInput) => {
+    if (!user) return;
+    await createPayment(user.uid, input);
+    await loadData(user.uid);
+    showToast('Cobrança registrada.');
+  };
+
+  const handleUpdatePayment = async (id: string, input: PaymentInput) => {
+    if (!user) return;
+    await updatePayment(id, input);
+    await loadData(user.uid);
+    showToast('Pagamento atualizado.');
+  };
+
+  const handleDeletePayment = async (id: string) => {
+    if (!user) return;
+    await deletePayment(id);
+    await loadData(user.uid);
+    showToast('Cobrança removida.');
+  };
+
+  const handleCreatePlan = async (input: PlanInput) => {
+    if (!user) return;
+    await createPlan(user.uid, input);
+    await loadData(user.uid);
+    showToast('Plano criado.');
+  };
+
+  const handleUpdatePlan = async (id: string, input: PlanInput) => {
+    if (!user) return;
+    await updatePlan(id, input);
+    await loadData(user.uid);
+    showToast('Plano atualizado.');
+  };
+
+  const handleDeletePlan = async (id: string) => {
+    if (!user) return;
+    await deletePlan(id);
+    await loadData(user.uid);
+    showToast('Plano removido.');
+  };
+
+  const handleCreateReceivingAccount = async (input: ReceivingAccountInput) => {
+    if (!user) return;
+    await createReceivingAccount(user.uid, input, receivingAccounts);
+    await loadData(user.uid);
+    showToast('Instituição de recebimento adicionada.');
+  };
+
+  const handleUpdateReceivingAccount = async (id: string, input: ReceivingAccountInput) => {
+    if (!user) return;
+    await updateReceivingAccount(id, input, receivingAccounts);
+    await loadData(user.uid);
+    showToast('Instituição atualizada.');
+  };
+
+  const handleSetDefaultReceivingAccount = async (id: string) => {
+    if (!user) return;
+    await setDefaultReceivingAccount(id, receivingAccounts);
+    await loadData(user.uid);
+    showToast('Instituição principal atualizada.');
+  };
+
+  const handleDeleteReceivingAccount = async (id: string) => {
+    if (!user) return;
+    await deleteReceivingAccount(id);
+    await loadData(user.uid);
+    showToast('Instituição removida.');
+  };
+
+  const handleCreateWithdrawal = async (input: WithdrawalInput) => {
+    if (!user) return;
+    await createWithdrawal(user.uid, input);
+    await loadData(user.uid);
+    showToast('Saque registrado com sucesso.');
+  };
+
+  const handleCompleteWithdrawal = async (id: string, notes: string) => {
+    if (!user) return;
+    await completeWithdrawal(id, notes);
+    await loadData(user.uid);
+    showToast('Saque marcado como concluído.');
+  };
+
+  const handleDeleteWithdrawal = async (id: string) => {
+    if (!user) return;
+    await deleteWithdrawal(id);
+    await loadData(user.uid);
+    showToast('Registro de saque removido.');
+  };
+
+  const openPreviewFromSite = (site: SiteRecord) => {
+    setPreviewSite({
+      slug: site.slug,
+      name: site.name,
+      category: site.category,
+      city: site.city,
+      neighborhood: site.neighborhood,
+      whatsapp: site.whatsapp,
+      address: site.address,
+      hours: site.hours,
+      description: site.description,
+      accentColor: site.accentColor,
+      coverImage: site.coverImage,
+      devices: site.devices,
+      published: site.status === 'active',
+      ownerId: site.ownerId,
+    });
+  };
+
+  if (publicSlug) {
+    if (publicLoading) {
+      return (
+        <div className="min-h-screen bg-white flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-slate-300 border-t-slate-900 rounded-full animate-spin" />
+        </div>
+      );
+    }
+    if (!publicSite) {
+      return (
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
+          <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
+            <Globe className="w-8 h-8 text-slate-400 mx-auto mb-3" />
+            <h1 className="font-display text-lg font-semibold text-slate-900 mb-2">
+              Vitrine indisponível
+            </h1>
+            <p className="text-sm text-slate-600 mb-6">
+              A loja <span className="font-mono text-slate-900">/{publicSlug}</span> ainda não foi
+              publicada, não existe ou está pausada. Confirme no painel se ela está criada e com
+              status <strong className="font-semibold text-slate-900">Ativo</strong>.
+            </p>
+            <a
+              href="/"
+              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-xl hover:bg-slate-800"
+            >
+              Ir para o início
+            </a>
+          </div>
+        </div>
+      );
+    }
+    return <PublicStorefront site={publicSite} />;
+  }
+
+  if (previewSite) {
+    return (
+      <PublicStorefront
+        site={previewSite}
+        isPreview
+        onClosePreview={() => setPreviewSite(null)}
+      />
+    );
+  }
+
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-[#f4f6fa] dark:bg-[#0b1120] flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-slate-300 dark:border-slate-700 border-t-blue-600 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginView onSignIn={handleSignIn} loading={authLoading} error={authError} />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-[#f4f6fa] dark:bg-[#0b1120] flex items-center justify-center px-6">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center">
+          <ShieldAlert className="w-8 h-8 text-amber-600 dark:text-amber-400 mx-auto mb-3" />
+          <h1 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2">
+            Acesso restrito ao administrador
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">
+            Você está conectado como{' '}
+            <span className="font-medium text-slate-900 dark:text-white">{user.email}</span>.
+          </p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+            Apenas a conta administradora autorizada pode acessar os clientes, planos e cobranças.
+          </p>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+            Sair da conta
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const renderSidebarNav = (onSelect?: () => void) => (
+    <div className="flex-1 px-3 py-5 space-y-6 overflow-y-auto">
+      {NAV_GROUPS.map((group) => (
+        <div key={group.title}>
+          <p className="px-3 mb-2 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+            {group.title}
+          </p>
+          <div className="space-y-1">
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const active = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveSection(item.id);
+                    onSelect?.();
+                  }}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#f4f6fa] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex transition-colors">
+      {/* SkillPath-style Adaptive Light/Dark Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
+        <div className="h-16 px-5 flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800">
+          <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+            <Smartphone className="w-4 h-4" />
+          </div>
+          <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
+            VitrineGestor
+          </span>
+        </div>
+
+        {renderSidebarNav()}
+
+        <div className="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+              {user.displayName || 'Administrador'}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{user.email}</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            Sair da conta
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile Sidebar Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-slate-950/60"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="relative w-64 max-w-[80vw] bg-white dark:bg-slate-900 flex flex-col z-10 border-r border-slate-200 dark:border-slate-800">
+            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+                  <Smartphone className="w-3.5 h-3.5" />
+                </div>
+                <span className="font-display text-base font-bold text-slate-900 dark:text-white">
+                  VitrineGestor
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-1.5 text-slate-500 dark:text-slate-400 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            {renderSidebarNav(() => setMobileMenuOpen(false))}
+            <div className="p-3 border-t border-slate-100 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-red-600 rounded-xl cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sair
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
+
+      {/* Main Area */}
+      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
+        {/* Top Header */}
+        <header className="sticky top-0 z-20 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden p-2 -ml-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
+              aria-label="Abrir menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div className="flex items-center gap-2 text-sm truncate">
+              <span className="text-slate-400 dark:text-slate-500 hidden sm:inline">Painel</span>
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
+              <h1 className="font-display font-semibold text-slate-900 dark:text-white truncate">
+                {SECTION_TITLES[activeSection]}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsDark((prev) => !prev)}
+              title={isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+              aria-label={isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+              className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => loadData(user.uid)}
+              title="Atualizar dados"
+              className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+            >
+              <RefreshCw className={`w-4 h-4 ${dataLoading ? 'animate-spin' : ''}`} />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEditingSite(null);
+                setSiteModalOpen(true);
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Novo site
+            </button>
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 sm:p-8 max-w-[1320px] w-full mx-auto">
+          {dataLoading && sites.length === 0 && clients.length === 0 ? (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                {[1, 2, 3, 4].map((i) => (
+                  <div
+                    key={i}
+                    className="h-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl animate-pulse"
+                  />
+                ))}
+              </div>
+              <div className="h-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl animate-pulse" />
+            </div>
+          ) : (
+            <>
+              {activeSection === 'overview' && (
+                <OverviewSection
+                  sites={sites}
+                  clients={clients}
+                  payments={payments}
+                  alreadySeeded={alreadySeeded}
+                  seeding={seeding}
+                  isDark={isDark}
+                  onSeedDemo={handleSeedDemo}
+                  onCreateSite={() => {
+                    setEditingSite(null);
+                    setSiteModalOpen(true);
+                  }}
+                  onNavigateSites={() => setActiveSection('sites')}
+                  onNavigatePayments={() => setActiveSection('payments')}
+                  onPreviewSite={openPreviewFromSite}
+                />
+              )}
+
+              {activeSection === 'sites' && (
+                <SitesSection
+                  sites={sites}
+                  onCreate={() => {
+                    setEditingSite(null);
+                    setSiteModalOpen(true);
+                  }}
+                  onEdit={(site) => {
+                    setEditingSite(site);
+                    setSiteModalOpen(true);
+                  }}
+                  onPreview={openPreviewFromSite}
+                  onDelete={handleDeleteSite}
+                />
+              )}
+
+              {activeSection === 'clients' && (
+                <ClientsSection
+                  clients={clients}
+                  sites={sites}
+                  onCreateClient={handleCreateClient}
+                  onUpdateClient={handleUpdateClient}
+                  onDeleteClient={handleDeleteClient}
+                  forceOpenModal={quickAddClient}
+                  onModalClosed={() => setQuickAddClient(false)}
+                />
+              )}
+
+              {activeSection === 'payments' && (
+                <PaymentsSection
+                  payments={payments}
+                  sites={sites}
+                  clients={clients}
+                  receivingAccounts={receivingAccounts}
+                  withdrawals={withdrawals}
+                  onCreatePayment={handleCreatePayment}
+                  onUpdatePayment={handleUpdatePayment}
+                  onDeletePayment={handleDeletePayment}
+                  onCreateReceivingAccount={handleCreateReceivingAccount}
+                  onUpdateReceivingAccount={handleUpdateReceivingAccount}
+                  onSetDefaultReceivingAccount={handleSetDefaultReceivingAccount}
+                  onDeleteReceivingAccount={handleDeleteReceivingAccount}
+                  onCreateWithdrawal={handleCreateWithdrawal}
+                  onCompleteWithdrawal={handleCompleteWithdrawal}
+                  onDeleteWithdrawal={handleDeleteWithdrawal}
+                />
+              )}
+
+              {activeSection === 'plans' && (
+                <PlansSection
+                  plans={plans}
+                  sites={sites}
+                  onCreatePlan={handleCreatePlan}
+                  onUpdatePlan={handleUpdatePlan}
+                  onDeletePlan={handleDeletePlan}
+                />
+              )}
+            </>
+          )}
+        </main>
+      </div>
+
+      {siteModalOpen && (
+        <SiteEditorModal
+          site={editingSite}
+          clients={clients}
+          plans={plans}
+          onClose={() => {
+            setSiteModalOpen(false);
+            setEditingSite(null);
+          }}
+          onSave={handleSaveSite}
+          onQuickCreateClient={() => {
+            setSiteModalOpen(false);
+            setActiveSection('clients');
+            setQuickAddClient(true);
+          }}
+        />
+      )}
+
+      {toast && (
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 dark:bg-blue-600 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-800 dark:border-blue-500">
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <AppContent />
+    </ErrorBoundary>
+  );
+}

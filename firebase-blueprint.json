@@ -1,0 +1,711 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Documento marcador de usuário com acesso administrativo.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "E-mail do administrador."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data de criação do acesso."
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Comerciante ou vendedor local proprietário de um ou mais sites.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "document": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "businessName",
+        "email",
+        "phone",
+        "city",
+        "document",
+        "notes",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Plano comercial de criação e hospedagem de sites locais.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "monthlyPrice": {
+          "type": "number"
+        },
+        "setupFee": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "maxPages": {
+          "type": "number"
+        },
+        "includesDomain": {
+          "type": "boolean"
+        },
+        "includesWhatsapp": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "audience",
+        "monthlyPrice",
+        "setupFee",
+        "description",
+        "maxPages",
+        "includesDomain",
+        "includesWhatsapp",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Site": {
+      "title": "Site",
+      "description": "Site gerenciado e vendido para um comércio local.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "neighborhood": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "planId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "planName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "building", "pending", "paused"]
+        },
+        "monthlyPrice": {
+          "type": "number"
+        },
+        "setupFee": {
+          "type": "number"
+        },
+        "nextDueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "domain": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "devices": {
+          "type": "array",
+          "description": "Lista limitada (máx. 10) de aparelhos Apple (iOS) em destaque."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "category",
+        "city",
+        "neighborhood",
+        "clientId",
+        "clientName",
+        "planId",
+        "planName",
+        "status",
+        "monthlyPrice",
+        "setupFee",
+        "nextDueDate",
+        "domain",
+        "whatsapp",
+        "address",
+        "hours",
+        "description",
+        "accentColor",
+        "coverImage",
+        "devices",
+        "notes",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicSite": {
+      "title": "PublicSite",
+      "description": "Projeção pública da vitrine do comércio local, sem dados administrativos privados.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "neighborhood": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "devices": {
+          "type": "array",
+          "description": "Lista limitada (máx. 10) de aparelhos Apple (iOS) em destaque."
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "category",
+        "city",
+        "neighborhood",
+        "whatsapp",
+        "address",
+        "hours",
+        "description",
+        "accentColor",
+        "coverImage",
+        "devices",
+        "published",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Registro financeiro de mensalidade, implantação ou renovação.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "siteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "siteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["monthly", "setup", "renewal"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "paidDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "pending", "overdue"]
+        },
+        "method": {
+          "type": "string",
+          "enum": ["pix", "card", "transfer", "cash"]
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "siteId",
+        "siteName",
+        "clientId",
+        "clientName",
+        "type",
+        "amount",
+        "dueDate",
+        "paidDate",
+        "status",
+        "method",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReceivingAccount": {
+      "title": "ReceivingAccount",
+      "description": "Instituição financeira, conta bancária, chave Pix ou link de pagamento cadastrado pelo administrador para receber dos clientes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "institutionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["pix", "conta_corrente", "conta_pagamento", "link_pagamento"]
+        },
+        "holderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "document": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "pixKeyType": {
+          "type": "string",
+          "enum": ["cpf", "cnpj", "email", "telefone", "aleatoria", "nenhuma"]
+        },
+        "pixKey": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "accountNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "institutionName",
+        "accountType",
+        "holderName",
+        "document",
+        "pixKeyType",
+        "pixKey",
+        "branch",
+        "accountNumber",
+        "notes",
+        "isDefault",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "Registro administrativo de saque do saldo recebido para uma instituição cadastrada.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "institutionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "pixKey": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed"]
+        },
+        "requestedDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completedDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "accountId",
+        "institutionName",
+        "pixKey",
+        "amount",
+        "status",
+        "requestedDate",
+        "completedDate",
+        "notes",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Marcador de controle para impedir carga duplicada de dados de exemplo.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "ownerId", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Lista confiável de administradores adicionais."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Cadastro privado de clientes e comerciantes locais."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/Plan" },
+      "description": "Planos comerciais configurados pelo administrador."
+    },
+    "/sites/{siteId}": {
+      "schema": { "$ref": "#/entities/Site" },
+      "description": "Cadastro administrativo completo dos sites vendidos."
+    },
+    "/publicSites/{slug}": {
+      "schema": { "$ref": "#/entities/PublicSite" },
+      "description": "Projeção pública das vitrines ativas acessadas por ?site=slug."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Histórico financeiro de mensalidades, implantações e renovações."
+    },
+    "/receivingAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/ReceivingAccount" },
+      "description": "Instituições financeiras e chaves Pix configuradas pelo administrador para recebimentos."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/Withdrawal" },
+      "description": "Histórico de saques solicitados e concluídos pelo administrador."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "Metadados de controle administrativo."
+    }
+  }
+}
