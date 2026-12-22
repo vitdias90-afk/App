@@ -12,7 +12,7 @@ export const ASSET_IMAGES = {
 export const COVER_PRESETS = [
   { label: 'Loja de smartphones', url: ASSET_IMAGES.electronicsHero },
   { label: 'Linha Apple (iOS)', url: ASSET_IMAGES.iphoneShowcase },
-  { label: 'Roupas Femininas (NANNA)', url: ASSET_IMAGES.shanaVestido },
+  { label: 'Roupas Femininas (doceflorloja)', url: ASSET_IMAGES.shanaVestido },
 ];
 
 export const SITE_CATEGORIES = [

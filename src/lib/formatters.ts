@@ -44,31 +44,33 @@ export function getDefaultPublicSlug(): string {
   }
   if (typeof window !== 'undefined') {
     const host = window.location.hostname.toLowerCase();
-    if (host.includes('shana') || host.includes('nanna')) {
-      return 'lojashana';
+    if (host.includes('doceflor') || host.includes('shana') || host.includes('nanna')) {
+      return 'doceflorloja';
     }
   }
   return 'nexusprime';
 }
 
 const PRODUCTION_STORE_URLS: Record<string, string> = {
-  lojananna: 'https://lojananna.vercel.app',
-  'loja-nanna': 'https://lojananna.vercel.app',
-  lojashana: 'https://lojananna.vercel.app',
-  'loja-shana': 'https://lojananna.vercel.app',
+  doceflorloja: 'https://doceflorloja.vercel.app',
+  'doce-flor-loja': 'https://doceflorloja.vercel.app',
+  lojananna: 'https://doceflorloja.vercel.app',
+  'loja-nanna': 'https://doceflorloja.vercel.app',
+  lojashana: 'https://doceflorloja.vercel.app',
+  'loja-shana': 'https://doceflorloja.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 
 const PRIMARY_PUBLIC_ORIGIN = 'https://nexus-prime-store.vercel.app';
 
 export function getPublicSiteShareUrl(slug: string, customDomain?: string): string {
-  const cleanedDomain = (customDomain || '').trim().replace(/\/+$/, '');
-  if (cleanedDomain) {
-    return /^https?:\/\//i.test(cleanedDomain) ? cleanedDomain : `https://${cleanedDomain}`;
-  }
-
   const normalized = slug.toLowerCase();
   const dedicatedUrl = PRODUCTION_STORE_URLS[normalized];
+
+  const cleanedDomain = (customDomain || '').trim().replace(/\/+$/, '');
+  if (cleanedDomain && cleanedDomain.toLowerCase() !== 'lojananna.vercel.app') {
+    return /^https?:\/\//i.test(cleanedDomain) ? cleanedDomain : `https://${cleanedDomain}`;
+  }
 
   if (typeof window === 'undefined') {
     return dedicatedUrl || `/${slug}`;
@@ -89,8 +91,12 @@ export function getPublicSiteShareUrl(slug: string, customDomain?: string): stri
   const defaultSlug = getDefaultPublicSlug();
   const isDefaultStore =
     normalized === defaultSlug ||
-    (defaultSlug === 'lojashana' &&
-      (normalized === 'lojananna' || normalized === 'loja-shana' || normalized === 'loja-nanna'));
+    (defaultSlug === 'doceflorloja' &&
+      (normalized === 'lojananna' ||
+        normalized === 'lojashana' ||
+        normalized === 'loja-shana' ||
+        normalized === 'loja-nanna' ||
+        normalized === 'doce-flor-loja'));
 
   return isDefaultStore
     ? window.location.origin

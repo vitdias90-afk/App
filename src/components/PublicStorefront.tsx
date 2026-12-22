@@ -33,10 +33,13 @@ function isFashionStore(site: PublicSiteRecord): boolean {
   const slug = site.slug.toLowerCase();
   const cat = (site.category || '').toLowerCase();
   return (
+    slug === 'doceflorloja' ||
+    slug === 'doce-flor-loja' ||
     slug === 'lojashana' ||
     slug === 'loja-shana' ||
     slug === 'lojananna' ||
     slug === 'loja-nanna' ||
+    slug.includes('doceflor') ||
     slug.includes('shana') ||
     slug.includes('nanna') ||
     cat.includes('moda') ||

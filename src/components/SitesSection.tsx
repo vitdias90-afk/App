@@ -139,6 +139,7 @@ export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: S
                     const lowerSlug = site.slug.toLowerCase();
                     const lowerCat = site.category.toLowerCase();
                     const isFashion =
+                      lowerSlug.includes('doceflor') ||
                       lowerSlug.includes('nanna') ||
                       lowerSlug.includes('shana') ||
                       lowerCat.includes('roupa') ||

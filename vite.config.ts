@@ -29,18 +29,16 @@ export default defineConfig(() => {
           const indexHtmlPath = path.resolve(distDir, 'index.html');
           if (fs.existsSync(indexHtmlPath)) {
             const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-            const fashionTitle =
-              'NANNA · Lojashana — Roupas Femininas do P ao GG';
+            const fashionTitle = 'doceflorloja — Roupas Femininas do P ao GG';
             const fashionDescription =
               'Roupas femininas, vestidos, conjuntos e macaquinhos do P ao GG. Desconto no Pix, até 10x sem juros e atendimento no WhatsApp.';
-            const fashionImage =
-              'https://lojananna.vercel.app/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg';
-            const fashionUrl = 'https://lojananna.vercel.app/';
+            const fashionImage = 'https://doceflorloja.vercel.app/og-nanna-loja.jpg';
+            const fashionUrl = 'https://doceflorloja.vercel.app/';
             const fashionJsonLd = JSON.stringify(
               {
                 '@context': 'https://schema.org',
                 '@type': 'Store',
-                name: 'NANNA · Lojashana',
+                name: 'doceflorloja',
                 url: fashionUrl,
                 inLanguage: 'pt-BR',
                 description: fashionDescription,
@@ -66,7 +64,7 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta property="og:site_name" content="[^"]*"\s*\/>/,
-                `<meta property="og:site_name" content="NANNA · Roupas Femininas" />`,
+                `<meta property="og:site_name" content="doceflorloja" />`,
               )
               .replace(
                 /<meta property="og:url" content="[^"]*"\s*\/>/,
@@ -86,15 +84,15 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta property="og:image:width" content="[^"]*"\s*\/>/,
-                `<meta property="og:image:width" content="1070" />`,
+                `<meta property="og:image:width" content="900" />`,
               )
               .replace(
                 /<meta property="og:image:height" content="[^"]*"\s*\/>/,
-                `<meta property="og:image:height" content="1273" />`,
+                `<meta property="og:image:height" content="1071" />`,
               )
               .replace(
                 /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
-                `<meta property="og:image:alt" content="Fachada da loja NANNA Roupas Femininas e Acessórios" />`,
+                `<meta property="og:image:alt" content="Fachada da loja doceflorloja — Roupas Femininas" />`,
               )
               .replace(
                 /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,

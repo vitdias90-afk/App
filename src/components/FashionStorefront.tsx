@@ -252,8 +252,14 @@ export function FashionStorefront({
 
   useEffect(() => {
     let active = true;
-    fetchStoreCheckout(site.slug).then((config) => {
-      if (active) setCheckoutConfig(config);
+    fetchStoreCheckout(site.slug).then(async (config) => {
+      if (!active) return;
+      if (!config && site.slug.toLowerCase() === 'doceflorloja') {
+        const legacy = await fetchStoreCheckout('lojananna');
+        if (active) setCheckoutConfig(legacy);
+        return;
+      }
+      setCheckoutConfig(config);
     });
     return () => {
       active = false;
@@ -279,8 +285,7 @@ export function FashionStorefront({
     };
 
     const shareUrl = getPublicSiteShareUrl(site.slug);
-    const fashionImageUrl =
-      'https://lojananna.vercel.app/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg';
+    const fashionImageUrl = 'https://doceflorloja.vercel.app/og-nanna-loja.jpg';
     const canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     const prevCanonical = canonicalEl?.href ?? '';
     if (canonicalEl) canonicalEl.href = shareUrl;
@@ -295,7 +300,7 @@ export function FashionStorefront({
       upsertMeta(
         'property',
         'og:image:alt',
-        'Fachada da loja NANNA Roupas Femininas e Acessórios',
+        `Fachada da loja ${site.name} — Roupas Femininas`,
       ),
       upsertMeta('name', 'twitter:title', fashionTitle),
       upsertMeta('name', 'twitter:description', fashionDesc),
@@ -627,29 +632,48 @@ export function FashionStorefront({
               </div>
             </div>
 
-            {/* 3-piece editorial lookbook strip */}
-            <div className="lg:col-span-5 grid grid-cols-3 gap-2.5 sm:gap-3">
-              {FASHION_CATALOG.slice(0, 3).map((preview) => (
-                <button
-                  key={preview.id}
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById('catalogo');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#F5F2EC] border border-[#EAE6DF] cursor-pointer text-left"
-                >
-                  <ImageWithFallback
-                    src={preview.imageUrl}
-                    alt={preview.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    fallbackLabel={preview.name}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5">
-                    <p className="text-[11px] font-medium text-white truncate">{preview.name}</p>
-                  </div>
-                </button>
-              ))}
+            {/* Storefront facade + 2 lookbook pieces */}
+            <div className="lg:col-span-5 grid grid-cols-12 gap-2.5 sm:gap-3 items-stretch">
+              <div className="col-span-7 relative aspect-[3/4] rounded-xl overflow-hidden bg-[#F5F2EC] border border-[#EAE6DF]">
+                <ImageWithFallback
+                  src="/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg"
+                  alt={`Fachada da loja ${site.name}`}
+                  className="w-full h-full object-cover"
+                  fallbackLabel={site.name}
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-3">
+                  <p className="text-[11px] font-semibold text-white truncate">
+                    {site.name} · Loja física
+                  </p>
+                  <p className="text-[10px] text-stone-200 truncate">
+                    {site.address || 'Roupas e Acessórios'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-span-5 grid grid-rows-2 gap-2.5 sm:gap-3">
+                {FASHION_CATALOG.slice(0, 2).map((preview) => (
+                  <button
+                    key={preview.id}
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('catalogo');
+                      el?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="group relative rounded-xl overflow-hidden bg-[#F5F2EC] border border-[#EAE6DF] cursor-pointer text-left"
+                  >
+                    <ImageWithFallback
+                      src={preview.imageUrl}
+                      alt={preview.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      fallbackLabel={preview.name}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2">
+                      <p className="text-[10px] font-medium text-white truncate">{preview.name}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

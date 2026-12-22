@@ -129,7 +129,7 @@ export async function checkIsAdminUser(uid: string, email: string | null | undef
 
 function isFashionSlug(slug: string): boolean {
   const s = (slug || '').toLowerCase();
-  return s.includes('nanna') || s.includes('shana');
+  return s.includes('doceflor') || s.includes('nanna') || s.includes('shana');
 }
 
 function isFashionCategoryText(category: string | undefined): boolean {
@@ -170,12 +170,15 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
     getSeedStatus(ownerId),
   ]);
 
-  // Migrate legacy fashion stores (lojananna/lojashana) still tagged as iOS, missing clean domain, or outdated cover
+  // Migrate legacy fashion stores (lojananna/lojashana) to doceflorloja + Roupas femininas
   const sitesToMigrate = rawSites.filter(
     (s) =>
       isFashionSlug(s.slug) &&
-      (s.category.toLowerCase().includes('ios') ||
+      (s.slug !== 'doceflorloja' ||
+        s.name !== 'doceflorloja' ||
+        s.category.toLowerCase().includes('ios') ||
         !s.domain?.trim() ||
+        s.domain.toLowerCase() === 'lojananna.vercel.app' ||
         s.coverImage !== ASSET_IMAGES.shanaVestido),
   );
   let sites = rawSites;
@@ -185,9 +188,14 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
       sitesToMigrate.some((m) => m.id === s.id)
         ? {
             ...s,
+            slug: 'doceflorloja',
+            name: 'doceflorloja',
             category: 'Roupas femininas',
             coverImage: ASSET_IMAGES.shanaVestido,
-            domain: s.domain?.trim() || 'lojananna.vercel.app',
+            domain:
+              s.domain?.trim() && s.domain.toLowerCase() !== 'lojananna.vercel.app'
+                ? s.domain.trim()
+                : 'doceflorloja.vercel.app',
             devices: [],
           }
         : s,
@@ -196,36 +204,40 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
     try {
       const batch = writeBatch(db);
       for (const s of sitesToMigrate) {
+        const nextDomain =
+          s.domain?.trim() && s.domain.toLowerCase() !== 'lojananna.vercel.app'
+            ? s.domain.trim()
+            : 'doceflorloja.vercel.app';
         batch.update(doc(db, 'sites', s.id), {
+          slug: 'doceflorloja',
+          name: 'doceflorloja',
           category: 'Roupas femininas',
           coverImage: ASSET_IMAGES.shanaVestido,
-          domain: s.domain?.trim() || 'lojananna.vercel.app',
+          domain: nextDomain,
           devices: [],
           updatedAt: serverTimestamp(),
         });
-        if (s.slug && s.slug.length >= 3) {
-          batch.set(doc(db, 'publicSites', s.slug), {
-            slug: s.slug,
-            name: clampString(s.name, 120) || 'Loja',
-            category: 'Roupas femininas',
-            city: clampString(s.city, 100) || 'Cidade',
-            neighborhood: clampString(s.neighborhood, 100),
-            whatsapp: clampString(s.whatsapp, 40),
-            address: clampString(s.address, 200),
-            hours: clampString(s.hours, 120),
-            description: clampString(s.description, 600),
-            accentColor: /^#[0-9a-fA-F]{6}$/.test(s.accentColor) ? s.accentColor : '#2563EB',
-            coverImage: ASSET_IMAGES.shanaVestido,
-            devices: [],
-            published: s.status === 'active',
-            ownerId,
-            updatedAt: serverTimestamp(),
-          });
-        }
+        batch.set(doc(db, 'publicSites', 'doceflorloja'), {
+          slug: 'doceflorloja',
+          name: 'doceflorloja',
+          category: 'Roupas femininas',
+          city: clampString(s.city, 100) || 'Cidade',
+          neighborhood: clampString(s.neighborhood, 100),
+          whatsapp: clampString(s.whatsapp, 40),
+          address: clampString(s.address, 200),
+          hours: clampString(s.hours, 120),
+          description: clampString(s.description, 600),
+          accentColor: /^#[0-9a-fA-F]{6}$/.test(s.accentColor) ? s.accentColor : '#2563EB',
+          coverImage: ASSET_IMAGES.shanaVestido,
+          devices: [],
+          published: s.status === 'active',
+          ownerId,
+          updatedAt: serverTimestamp(),
+        });
       }
       await batch.commit();
     } catch (error) {
-      console.warn('Auto-migration of fashion store specialty skipped:', error);
+      console.warn('Auto-migration of fashion store skipped:', error);
     }
   }
 
@@ -267,9 +279,10 @@ async function getSeedStatus(ownerId: string): Promise<boolean> {
 }
 
 function normalizePublicSite(data: PublicSiteRecord): PublicSiteRecord {
-  if (isFashionSlug(data.slug) && (data.category || '').toLowerCase().includes('ios')) {
+  if (isFashionSlug(data.slug)) {
     return {
       ...data,
+      name: 'doceflorloja',
       category: 'Roupas femininas',
       coverImage: ASSET_IMAGES.shanaVestido,
       devices: [],
@@ -302,12 +315,21 @@ export async function fetchPublicSite(slug: string): Promise<PublicSiteRecord | 
   const direct = await readPublishedSiteBySlug(safeSlug);
   if (direct) return direct;
   if (
+    safeSlug === 'doceflorloja' ||
+    safeSlug === 'doce-flor-loja' ||
     safeSlug === 'lojashana' ||
     safeSlug === 'loja-shana' ||
     safeSlug === 'lojananna' ||
     safeSlug === 'loja-nanna'
   ) {
-    for (const candidate of ['lojashana', 'lojananna', 'loja-shana', 'loja-nanna']) {
+    for (const candidate of [
+      'doceflorloja',
+      'doce-flor-loja',
+      'lojananna',
+      'lojashana',
+      'loja-shana',
+      'loja-nanna',
+    ]) {
       if (candidate !== safeSlug) {
         const alt = await readPublishedSiteBySlug(candidate);
         if (alt) return alt;

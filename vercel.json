@@ -6,13 +6,13 @@
       "has": [
         {
           "type": "host",
-          "value": ".*(nanna|shana).*"
+          "value": ".*(doceflor|nanna|shana).*"
         }
       ],
       "dest": "/index-fashion.html"
     },
     {
-      "src": "^/(lojashana|lojananna|loja-shana|loja-nanna)/?$",
+      "src": "^/(doceflorloja|doce-flor-loja|lojashana|lojananna|loja-shana|loja-nanna)/?$",
       "dest": "/index-fashion.html"
     },
     {
@@ -23,7 +23,7 @@
       "has": [
         {
           "type": "host",
-          "value": ".*(nanna|shana).*"
+          "value": ".*(doceflor|nanna|shana).*"
         }
       ],
       "dest": "/index-fashion.html"

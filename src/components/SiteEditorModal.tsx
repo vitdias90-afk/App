@@ -40,10 +40,12 @@ export function SiteEditorModal({
   const defaultPlan = plans[0];
 
   const initialSlugLower = (site?.slug ?? '').toLowerCase();
+  const isInitialFashionSlug =
+    initialSlugLower.includes('doceflor') ||
+    initialSlugLower.includes('nanna') ||
+    initialSlugLower.includes('shana');
   const initialCategory =
-    site &&
-    (initialSlugLower.includes('nanna') || initialSlugLower.includes('shana')) &&
-    site.category.toLowerCase().includes('ios')
+    site && isInitialFashionSlug && site.category.toLowerCase().includes('ios')
       ? 'Roupas femininas'
       : (site?.category ?? 'Apple (iOS) e iPhones');
 
@@ -63,10 +65,11 @@ export function SiteEditorModal({
   );
   const [nextDueDate, setNextDueDate] = useState(site?.nextDueDate ?? addDaysIso(30));
   const [domain, setDomain] = useState(
-    site?.domain ||
-      (initialSlugLower.includes('nanna') || initialSlugLower.includes('shana')
-        ? 'lojananna.vercel.app'
-        : ''),
+    site?.domain && site.domain.toLowerCase() !== 'lojananna.vercel.app'
+      ? site.domain
+      : isInitialFashionSlug
+        ? 'doceflorloja.vercel.app'
+        : '',
   );
   const [whatsapp, setWhatsapp] = useState(site?.whatsapp ?? defaultClient?.phone ?? '');
   const [address, setAddress] = useState(site?.address ?? '');

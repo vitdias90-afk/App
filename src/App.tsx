@@ -225,25 +225,26 @@ function AppContent() {
         const normalizedSlug = publicSlug.trim().toLowerCase();
         if (
           !res &&
-          (normalizedSlug === 'lojashana' ||
+          (normalizedSlug === 'doceflorloja' ||
+            normalizedSlug === 'doce-flor-loja' ||
+            normalizedSlug === 'lojashana' ||
             normalizedSlug === 'loja-shana' ||
             normalizedSlug === 'lojananna' ||
             normalizedSlug === 'loja-nanna')
         ) {
-          const isNanna = normalizedSlug.includes('nanna');
           setPublicSite({
-            slug: normalizedSlug,
-            name: isNanna ? 'Lojashana' : 'Loja Shana',
+            slug: 'doceflorloja',
+            name: 'doceflorloja',
             category: 'Roupas femininas',
-            city: 'Brasil',
-            neighborhood: '',
+            city: 'Campos dos Goytacazes',
+            neighborhood: 'Pelinca',
             whatsapp: '21997857815',
-            address: '',
+            address: 'Pelinca Square Center 2° Piso',
             hours: 'Seg a Sáb · 09h às 19h',
             description:
               'Moda feminina com vestidos, conjuntos e macaquinhos do P ao GG.',
             accentColor: '#D61F69',
-            coverImage: '/src/assets/images/shana_vestido_babados_1797957714239.jpg',
+            coverImage: '/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg',
             devices: [],
             published: true,
             ownerId: '6Z3fsl4pwEgNYPVfMxcfI6xDvRj1',
