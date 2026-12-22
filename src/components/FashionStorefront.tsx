@@ -279,6 +279,7 @@ export function FashionStorefront({
     };
 
     const shareUrl = getPublicSiteShareUrl(site.slug);
+    const fashionImageUrl = 'https://lojananna.vercel.app/og-fashion.jpg';
     const canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     const prevCanonical = canonicalEl?.href ?? '';
     if (canonicalEl) canonicalEl.href = shareUrl;
@@ -289,8 +290,15 @@ export function FashionStorefront({
       upsertMeta('property', 'og:url', shareUrl),
       upsertMeta('property', 'og:title', fashionTitle),
       upsertMeta('property', 'og:description', fashionDesc),
+      upsertMeta('property', 'og:image', fashionImageUrl),
+      upsertMeta(
+        'property',
+        'og:image:alt',
+        'Fachada da loja NANNA Roupas Femininas e Acessórios',
+      ),
       upsertMeta('name', 'twitter:title', fashionTitle),
       upsertMeta('name', 'twitter:description', fashionDesc),
+      upsertMeta('name', 'twitter:image', fashionImageUrl),
     ];
 
     return () => {

@@ -1,8 +1,36 @@
 {
-  "rewrites": [
+  "version": 2,
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(nanna|shana).*"
+        }
+      ],
+      "dest": "/index-fashion.html"
+    },
+    {
+      "src": "^/(lojashana|lojananna|loja-shana|loja-nanna)/?$",
+      "dest": "/index-fashion.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(nanna|shana).*"
+        }
+      ],
+      "dest": "/index-fashion.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }

@@ -25,6 +25,99 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          const indexHtmlPath = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(indexHtmlPath)) {
+            const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+            const fashionTitle =
+              'NANNA · Lojashana — Roupas Femininas do P ao GG';
+            const fashionDescription =
+              'Roupas femininas, vestidos, conjuntos e macaquinhos do P ao GG. Desconto no Pix, até 10x sem juros e atendimento no WhatsApp.';
+            const fashionImage = 'https://lojananna.vercel.app/og-fashion.jpg';
+            const fashionUrl = 'https://lojananna.vercel.app/';
+            const fashionJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Store',
+                name: 'NANNA · Lojashana',
+                url: fashionUrl,
+                inLanguage: 'pt-BR',
+                description: fashionDescription,
+                image: fashionImage,
+              },
+              null,
+              2,
+            );
+
+            const fashionHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${fashionTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${fashionDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#FAF8F5" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${fashionUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="NANNA · Roupas Femininas" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${fashionUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${fashionTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${fashionDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${fashionImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1376" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="768" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="Fachada da loja NANNA Roupas Femininas e Acessórios" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${fashionTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${fashionDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${fashionImage}" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${fashionJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-fashion.html'),
+              fashionHtml,
+              'utf-8',
+            );
+          }
         },
       },
     ],
