@@ -865,7 +865,7 @@ export function FashionStorefront({
               Atendimento e envio
             </p>
             <p className="text-sm text-[#1C1917]">
-              {site.address ? `${site.address} · ${site.city}` : `Envio para ${site.city} e todo o Brasil`}
+              Avenida Rosa Montezano de Oliveira, 514 | Novo Jockey
             </p>
             {site.hours && <p className="text-xs text-[#6B655E] mt-1">{site.hours}</p>}
           </div>
@@ -873,15 +873,40 @@ export function FashionStorefront({
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#78716C] mb-2">
               Fale com a loja
             </p>
-            <a
-              href={generalWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#15803D] hover:text-[#166534] underline underline-offset-4"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Atendimento pelo WhatsApp
-            </a>
+            <div className="space-y-2">
+              <a
+                href={generalWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#15803D] hover:text-[#166534] underline underline-offset-4"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Atendimento pelo WhatsApp
+              </a>
+              <div>
+                <a
+                  href="https://instagram.com/doceflorloja"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#C13584] hover:text-[#833AB4] underline underline-offset-4"
+                >
+                  <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  @doceflorloja
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
