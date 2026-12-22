@@ -64,12 +64,17 @@ export function SiteEditorModal({
     String(site?.setupFee ?? defaultPlan?.setupFee ?? 690),
   );
   const [nextDueDate, setNextDueDate] = useState(site?.nextDueDate ?? addDaysIso(30));
+  const isInitialBielcellSlug = initialSlugLower.includes('bielcell');
   const [domain, setDomain] = useState(
-    site?.domain && site.domain.toLowerCase() !== 'lojananna.vercel.app'
+    site?.domain &&
+      site.domain.toLowerCase() !== 'lojananna.vercel.app' &&
+      site.domain.toLowerCase() !== 'nexus-prime-store.vercel.app'
       ? site.domain
       : isInitialFashionSlug
         ? 'doceflorloja.vercel.app'
-        : '',
+        : isInitialBielcellSlug
+          ? 'bielcell-oficial.vercel.app'
+          : '',
   );
   const [whatsapp, setWhatsapp] = useState(site?.whatsapp ?? defaultClient?.phone ?? '');
   const [address, setAddress] = useState(site?.address ?? '');

@@ -116,6 +116,94 @@ export default defineConfig(() => {
               fashionHtml,
               'utf-8',
             );
+
+            const bielcellTitle = 'bielcell.oficial — iPhones e Smartphones Apple';
+            const bielcellDescription =
+              'Especialistas em smartphones Apple (iOS). Aparelhos originais com garantia, nota fiscal e parcelamento em até 12x. Atendimento WhatsApp @bielcell.oficial.';
+            const bielcellImage = 'https://bielcell-oficial.vercel.app/og-bielcell.jpg';
+            const bielcellUrl = 'https://bielcell-oficial.vercel.app/';
+            const bielcellJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Store',
+                name: 'bielcell.oficial',
+                url: bielcellUrl,
+                inLanguage: 'pt-BR',
+                description: bielcellDescription,
+                image: bielcellImage,
+              },
+              null,
+              2,
+            );
+
+            const bielcellHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${bielcellTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${bielcellDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#070706" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${bielcellUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="bielcell.oficial" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${bielcellUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${bielcellTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${bielcellDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${bielcellImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1200" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="630" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="Vitrine de smartphones Apple da bielcell.oficial" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${bielcellTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${bielcellDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${bielcellImage}" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${bielcellJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-bielcell.html'),
+              bielcellHtml,
+              'utf-8',
+            );
           }
         },
       },

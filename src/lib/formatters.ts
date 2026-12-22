@@ -44,6 +44,9 @@ export function getDefaultPublicSlug(): string {
   }
   if (typeof window !== 'undefined') {
     const host = window.location.hostname.toLowerCase();
+    if (host.includes('bielcell')) {
+      return 'bielcell-oficial';
+    }
     if (host.includes('doceflor') || host.includes('shana') || host.includes('nanna')) {
       return 'doceflorloja';
     }
@@ -52,6 +55,8 @@ export function getDefaultPublicSlug(): string {
 }
 
 const PRODUCTION_STORE_URLS: Record<string, string> = {
+  'bielcell-oficial': 'https://bielcell-oficial.vercel.app',
+  bielcell: 'https://bielcell-oficial.vercel.app',
   doceflorloja: 'https://doceflorloja.vercel.app',
   'doce-flor-loja': 'https://doceflorloja.vercel.app',
   lojananna: 'https://doceflorloja.vercel.app',
@@ -68,7 +73,11 @@ export function getPublicSiteShareUrl(slug: string, customDomain?: string): stri
   const dedicatedUrl = PRODUCTION_STORE_URLS[normalized];
 
   const cleanedDomain = (customDomain || '').trim().replace(/\/+$/, '');
-  if (cleanedDomain && cleanedDomain.toLowerCase() !== 'lojananna.vercel.app') {
+  if (
+    cleanedDomain &&
+    cleanedDomain.toLowerCase() !== 'nexus-prime-store.vercel.app' &&
+    cleanedDomain.toLowerCase() !== 'lojananna.vercel.app'
+  ) {
     return /^https?:\/\//i.test(cleanedDomain) ? cleanedDomain : `https://${cleanedDomain}`;
   }
 
@@ -91,6 +100,7 @@ export function getPublicSiteShareUrl(slug: string, customDomain?: string): stri
   const defaultSlug = getDefaultPublicSlug();
   const isDefaultStore =
     normalized === defaultSlug ||
+    (defaultSlug === 'bielcell-oficial' && normalized === 'bielcell') ||
     (defaultSlug === 'doceflorloja' &&
       (normalized === 'lojananna' ||
         normalized === 'lojashana' ||

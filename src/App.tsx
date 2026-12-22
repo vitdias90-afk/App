@@ -251,6 +251,46 @@ function AppContent() {
           });
           return;
         }
+        if (
+          !res &&
+          (normalizedSlug === 'bielcell' ||
+            normalizedSlug === 'bielcell-oficial' ||
+            normalizedSlug.includes('bielcell'))
+        ) {
+          setPublicSite({
+            slug: 'bielcell-oficial',
+            name: 'bielcell.oficial',
+            category: 'Apple (iOS) e iPhones',
+            city: 'Campos dos Goytacazes',
+            neighborhood: 'Turf club',
+            whatsapp: '21997857815',
+            address: 'Rua Sebastião Rangel',
+            hours: 'Seg a Sáb · 09h às 19h',
+            description:
+              'Especialistas em smartphones Apple (iOS). Aparelhos originais com garantia, nota fiscal e parcelamento em até 12x.',
+            accentColor: '#2563EB',
+            coverImage: '/assets/aistudio/AISelect_20261222_162708_Instagram_f208d6dc.jpg',
+            devices: [
+              {
+                name: 'iPhone 16 Pro',
+                price: 6890,
+                brand: 'iOS',
+                storage: '256GB',
+                condition: 'Lacrado',
+              },
+              {
+                name: 'iPhone 15',
+                price: 4290,
+                brand: 'iOS',
+                storage: '128GB',
+                condition: 'Lacrado',
+              },
+            ],
+            published: true,
+            ownerId: '6Z3fsl4pwEgNYPVfMxcfI6xDvRj1',
+          });
+          return;
+        }
         setPublicSite(res);
       })
       .finally(() => {

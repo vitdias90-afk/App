@@ -16,6 +16,20 @@
       "dest": "/index-fashion.html"
     },
     {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(bielcell).*"
+        }
+      ],
+      "dest": "/index-bielcell.html"
+    },
+    {
+      "src": "^/(bielcell|bielcell-oficial)/?$",
+      "dest": "/index-bielcell.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -27,6 +41,16 @@
         }
       ],
       "dest": "/index-fashion.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(bielcell).*"
+        }
+      ],
+      "dest": "/index-bielcell.html"
     },
     {
       "src": "/(.*)",

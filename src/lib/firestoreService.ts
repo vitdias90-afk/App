@@ -241,6 +241,35 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
     }
   }
 
+  // Migrate Bielcell stores if domain is empty or still pointing to nexus-prime-store
+  const bielcellSitesToMigrate = rawSites.filter(
+    (s) =>
+      (s.slug === 'bielcell' || s.slug === 'bielcell-oficial' || s.slug.includes('bielcell')) &&
+      (!s.domain?.trim() || s.domain.toLowerCase().includes('nexus-prime')),
+  );
+  if (bielcellSitesToMigrate.length > 0) {
+    sites = sites.map((s) =>
+      bielcellSitesToMigrate.some((m) => m.id === s.id)
+        ? {
+            ...s,
+            domain: 'bielcell-oficial.vercel.app',
+          }
+        : s,
+    );
+    try {
+      const bBatch = writeBatch(db);
+      for (const bs of bielcellSitesToMigrate) {
+        bBatch.update(doc(db, 'sites', bs.id), {
+          domain: 'bielcell-oficial.vercel.app',
+          updatedAt: serverTimestamp(),
+        });
+      }
+      await bBatch.commit();
+    } catch {
+      // ignore
+    }
+  }
+
   return {
     clients,
     plans,
