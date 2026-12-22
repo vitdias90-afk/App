@@ -608,16 +608,18 @@ function AppContent() {
               >
                 Tentar novamente
               </button>
-              <a
-                href="/admin"
-                onClick={(e) => {
-                  e.preventDefault();
-                  openAdminPanel('overview');
-                }}
-                className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-zinc-200 border border-[#353026] rounded-xl hover:border-[#6B5A37]"
-              >
-                Abrir painel
-              </a>
+              {isAdmin && (
+                <a
+                  href="/admin"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openAdminPanel('overview');
+                  }}
+                  className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-zinc-200 border border-[#353026] rounded-xl hover:border-[#6B5A37]"
+                >
+                  Abrir painel
+                </a>
+              )}
             </div>
           </div>
         </div>

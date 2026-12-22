@@ -638,47 +638,6 @@ function IphoneStorefrontInner({
         </div>
       )}
 
-      {!isPreview && isAdminAuthenticated && onOpenAdmin && (
-        <div className="bg-[#11100E] text-white border-b border-[#26231C]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-11 py-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#EAD69F]">
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                Modo administrador · /{site.slug}
-              </span>
-              <span className="hidden sm:inline text-zinc-700">|</span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(
-                  [
-                    { id: 'overview', label: 'Visão geral' },
-                    { id: 'orders', label: 'Pedidos' },
-                    { id: 'sites', label: 'Meus sites' },
-                    { id: 'payments', label: 'Financeiro' },
-                  ] as const
-                ).map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onOpenAdmin(item.id)}
-                    className="px-2.5 py-1 text-xs font-medium text-zinc-300 hover:text-white bg-[#1A1814] hover:bg-[#25221B] border border-[#2C2820] rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#052310] bg-[#EAD69F] rounded-md hover:bg-[#DFC682] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? 'Link copiado' : 'Copiar link'}
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Top Bar */}
       <header className="sticky top-0 z-20 bg-[#070706]/95 backdrop-blur border-b border-[#23201A]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -711,22 +670,6 @@ function IphoneStorefrontInner({
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            {!isPreview && (
-              <a
-                href="/admin"
-                onClick={(e) => {
-                  if (onOpenAdmin) {
-                    e.preventDefault();
-                    onOpenAdmin('overview');
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 bg-[#141310] border border-[#2C2820] hover:border-[#EAD69F]/70 hover:text-[#EAD69F] rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Painel Admin</span>
-                <span className="sm:hidden">Painel</span>
-              </a>
-            )}
             <a
               href={generalWaUrl}
               target="_blank"
@@ -1119,19 +1062,7 @@ function IphoneStorefrontInner({
             © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
           </span>
           <div className="flex items-center gap-3">
-            <span>Vitrine gerenciada com VitrineGestor</span>
-            <a
-              href="/admin"
-              onClick={(e) => {
-                if (onOpenAdmin) {
-                  e.preventDefault();
-                  onOpenAdmin('overview');
-                }
-              }}
-              className="text-zinc-500 hover:text-zinc-300 underline underline-offset-4 transition-colors"
-            >
-              Painel
-            </a>
+            <span>Catálogo e Atendimento Oficial</span>
           </div>
         </div>
       </footer>

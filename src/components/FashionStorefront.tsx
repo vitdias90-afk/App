@@ -474,55 +474,6 @@ export function FashionStorefront({
         </div>
       )}
 
-      {!isPreview && isAdminAuthenticated && onOpenAdmin && (
-        <div className="bg-[#1C1917] text-white border-b border-stone-800">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-11 py-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-300">
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                Modo administrador ·{' '}
-                <a
-                  href={getPublicSiteShareUrl(site.slug)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-white"
-                >
-                  {getPublicSiteShareUrl(site.slug).replace(/^https?:\/\//, '')}
-                </a>
-              </span>
-              <span className="hidden sm:inline text-stone-700">|</span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(
-                  [
-                    { id: 'overview', label: 'Visão geral' },
-                    { id: 'orders', label: 'Pedidos' },
-                    { id: 'sites', label: 'Meus sites' },
-                    { id: 'payments', label: 'Financeiro' },
-                  ] as const
-                ).map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onOpenAdmin(item.id)}
-                    className="px-2.5 py-1 text-xs font-medium text-stone-300 hover:text-white bg-stone-800 hover:bg-stone-700 rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#D61F69] rounded-md hover:bg-[#B81657] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? 'Link copiado' : 'Copiar link'}
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Slim promo ribbon inspired by Jabock Moda */}
       <div className="bg-[#1C1917] text-stone-100 text-[11px] sm:text-xs py-2 px-4 text-center">
         Coleção Feminina P, M, G e GG · Desconto especial no Pix e envio rápido para todo o Brasil
@@ -914,18 +865,9 @@ export function FashionStorefront({
           <span>
             © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
           </span>
-          <a
-            href="/admin"
-            onClick={(e) => {
-              if (onOpenAdmin) {
-                e.preventDefault();
-                onOpenAdmin('overview');
-              }
-            }}
-            className="text-[#78716C] hover:text-[#1C1917] underline underline-offset-4 transition-colors"
-          >
-            Painel
-          </a>
+          <div className="flex items-center gap-3">
+            <span>Catálogo e Atendimento Oficial</span>
+          </div>
         </div>
       </footer>
 
