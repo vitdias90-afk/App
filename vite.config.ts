@@ -33,7 +33,8 @@ export default defineConfig(() => {
               'NANNA · Lojashana — Roupas Femininas do P ao GG';
             const fashionDescription =
               'Roupas femininas, vestidos, conjuntos e macaquinhos do P ao GG. Desconto no Pix, até 10x sem juros e atendimento no WhatsApp.';
-            const fashionImage = 'https://lojananna.vercel.app/og-fashion.jpg';
+            const fashionImage =
+              'https://lojananna.vercel.app/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg';
             const fashionUrl = 'https://lojananna.vercel.app/';
             const fashionJsonLd = JSON.stringify(
               {
@@ -85,11 +86,11 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta property="og:image:width" content="[^"]*"\s*\/>/,
-                `<meta property="og:image:width" content="1376" />`,
+                `<meta property="og:image:width" content="1070" />`,
               )
               .replace(
                 /<meta property="og:image:height" content="[^"]*"\s*\/>/,
-                `<meta property="og:image:height" content="768" />`,
+                `<meta property="og:image:height" content="1273" />`,
               )
               .replace(
                 /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,

@@ -6,7 +6,7 @@ export const ASSET_IMAGES = {
   loginHero: '/src/assets/images/login_workspace_hero_1797828580695.jpg',
   electronicsHero: '/src/assets/images/electronics_store_hero_1797828643379.jpg',
   iphoneShowcase: '/src/assets/images/device_iphone_showcase_1797828643340.jpg',
-  shanaVestido: '/src/assets/images/nanna_store_cover_1797961074470.jpg',
+  shanaVestido: '/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg',
 } as const;
 
 export const COVER_PRESETS = [

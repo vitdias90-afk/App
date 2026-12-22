@@ -279,7 +279,8 @@ export function FashionStorefront({
     };
 
     const shareUrl = getPublicSiteShareUrl(site.slug);
-    const fashionImageUrl = 'https://lojananna.vercel.app/og-fashion.jpg';
+    const fashionImageUrl =
+      'https://lojananna.vercel.app/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg';
     const canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     const prevCanonical = canonicalEl?.href ?? '';
     if (canonicalEl) canonicalEl.href = shareUrl;

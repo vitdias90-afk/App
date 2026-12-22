@@ -170,11 +170,13 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
     getSeedStatus(ownerId),
   ]);
 
-  // Migrate legacy fashion stores (lojananna/lojashana) still tagged as iOS or missing clean domain
+  // Migrate legacy fashion stores (lojananna/lojashana) still tagged as iOS, missing clean domain, or outdated cover
   const sitesToMigrate = rawSites.filter(
     (s) =>
       isFashionSlug(s.slug) &&
-      (s.category.toLowerCase().includes('ios') || !s.domain?.trim()),
+      (s.category.toLowerCase().includes('ios') ||
+        !s.domain?.trim() ||
+        s.coverImage !== ASSET_IMAGES.shanaVestido),
   );
   let sites = rawSites;
 
