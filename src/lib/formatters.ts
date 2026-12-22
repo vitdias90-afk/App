@@ -37,8 +37,27 @@ export function buildWhatsappUrl(phone: string, message: string): string {
   return `https://wa.me/${withCountry}?text=${encodeURIComponent(message)}`;
 }
 
+export function getDefaultPublicSlug(): string {
+  const envSlug = import.meta.env?.VITE_DEFAULT_SITE_SLUG;
+  if (typeof envSlug === 'string' && envSlug.trim()) {
+    return envSlug.trim().toLowerCase();
+  }
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname.toLowerCase();
+    if (host.includes('shana') || host.includes('nanna')) {
+      return 'lojashana';
+    }
+  }
+  return 'nexusprime';
+}
+
 export function getPublicSiteShareUrl(slug: string): string {
-  const isDefaultStore = slug.toLowerCase() === 'nexusprime';
+  const normalized = slug.toLowerCase();
+  const defaultSlug = getDefaultPublicSlug();
+  const isDefaultStore =
+    normalized === defaultSlug ||
+    (defaultSlug === 'lojashana' &&
+      (normalized === 'lojananna' || normalized === 'loja-shana' || normalized === 'loja-nanna'));
   if (typeof window === 'undefined') return isDefaultStore ? '/' : `/${slug}`;
   return isDefaultStore
     ? window.location.origin

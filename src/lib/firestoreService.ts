@@ -220,11 +220,19 @@ export async function fetchPublicSite(slug: string): Promise<PublicSiteRecord | 
   if (safeSlug.length < 3) return null;
   const direct = await readPublishedSiteBySlug(safeSlug);
   if (direct) return direct;
-  if (safeSlug === 'lojashana') {
-    return readPublishedSiteBySlug('loja-shana');
-  }
-  if (safeSlug === 'loja-shana') {
-    return readPublishedSiteBySlug('lojashana');
+  if (
+    safeSlug === 'lojashana' ||
+    safeSlug === 'loja-shana' ||
+    safeSlug === 'lojananna' ||
+    safeSlug === 'loja-nanna'
+  ) {
+    for (const candidate of ['lojashana', 'lojananna', 'loja-shana', 'loja-nanna']) {
+      if (candidate !== safeSlug) {
+        const alt = await readPublishedSiteBySlug(candidate);
+        if (alt) return alt;
+      }
+    }
+    return null;
   }
   if (!safeSlug.endsWith('-oficial')) {
     return readPublishedSiteBySlug(`${safeSlug}-oficial`);

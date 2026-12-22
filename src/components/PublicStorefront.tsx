@@ -35,7 +35,10 @@ function isFashionStore(site: PublicSiteRecord): boolean {
   return (
     slug === 'lojashana' ||
     slug === 'loja-shana' ||
+    slug === 'lojananna' ||
+    slug === 'loja-nanna' ||
     slug.includes('shana') ||
+    slug.includes('nanna') ||
     cat.includes('moda') ||
     cat.includes('vestido') ||
     cat.includes('roupa')

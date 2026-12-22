@@ -263,9 +263,33 @@ export function FashionStorefront({
   useEffect(() => {
     if (typeof document === 'undefined' || isPreview) return;
     const prevTitle = document.title;
-    document.title = `${site.name} — Moda Feminina P ao GG`;
+    const fashionTitle = `${site.name} — Moda Feminina P ao GG`;
+    const fashionDesc =
+      'Moda feminina com vestidos, conjuntos e macaquinhos nos tamanhos P, M, G e GG. Desconto no Pix e envio rápido para todo o Brasil.';
+    document.title = fashionTitle;
+
+    const upsertMeta = (attr: 'name' | 'property', key: string, value: string) => {
+      const el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      if (!el) return () => {};
+      const previous = el.content;
+      el.content = value;
+      return () => {
+        el.content = previous;
+      };
+    };
+
+    const cleanups = [
+      upsertMeta('name', 'description', fashionDesc),
+      upsertMeta('property', 'og:site_name', site.name),
+      upsertMeta('property', 'og:title', fashionTitle),
+      upsertMeta('property', 'og:description', fashionDesc),
+      upsertMeta('name', 'twitter:title', fashionTitle),
+      upsertMeta('name', 'twitter:description', fashionDesc),
+    ];
+
     return () => {
       document.title = prevTitle;
+      for (const cleanup of cleanups) cleanup();
     };
   }, [isPreview, site.name]);
 

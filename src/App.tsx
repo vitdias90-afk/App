@@ -30,6 +30,7 @@ import { SiteEditorModal } from './components/SiteEditorModal';
 import { SitesSection } from './components/SitesSection';
 import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
 import { auth, googleProvider, testConnection } from './lib/firebase';
+import { getDefaultPublicSlug } from './lib/formatters';
 import {
   checkIsAdminUser,
   ClientInput,
@@ -112,7 +113,7 @@ const SECTION_TITLES: Record<AdminSection, string> = {
 
 const THEME_STORAGE_KEY = 'vitrinegestor_theme';
 
-const DEFAULT_PUBLIC_SLUG = 'nexusprime';
+const DEFAULT_PUBLIC_SLUG = getDefaultPublicSlug();
 
 function resolvePublicSlugFromLocation(): string | null {
   const params = new URLSearchParams(window.location.search);
@@ -130,7 +131,7 @@ function resolvePublicSlugFromLocation(): string | null {
     return decodeURIComponent(path).trim();
   }
 
-  // Root (/) opens the main public storefront without repeating /nexusprime in the URL
+  // Root (/) opens the domain's main public storefront cleanly without slug suffix
   return DEFAULT_PUBLIC_SLUG;
 }
 
@@ -222,10 +223,17 @@ function AppContent() {
       .then((res) => {
         if (!active) return;
         const normalizedSlug = publicSlug.trim().toLowerCase();
-        if (!res && (normalizedSlug === 'lojashana' || normalizedSlug === 'loja-shana')) {
+        if (
+          !res &&
+          (normalizedSlug === 'lojashana' ||
+            normalizedSlug === 'loja-shana' ||
+            normalizedSlug === 'lojananna' ||
+            normalizedSlug === 'loja-nanna')
+        ) {
+          const isNanna = normalizedSlug.includes('nanna');
           setPublicSite({
             slug: normalizedSlug,
-            name: 'Loja Shana',
+            name: isNanna ? 'Loja Nanna' : 'Loja Shana',
             category: 'Moda Feminina e Vestidos',
             city: 'Brasil',
             neighborhood: '',
