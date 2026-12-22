@@ -785,8 +785,8 @@ function IphoneStorefrontInner({
               <div className="overflow-hidden rounded-2xl border border-[#2C2820] bg-[#141411] aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
                 <ImageWithFallback
                   src={
-                    site.slug === 'bielcell' || site.slug === 'bielcell-oficial'
-                      ? '/assets/aistudio/AISelect_20261222_160626_Instagram_156869e2.jpg'
+                    site.slug.includes('bielcell')
+                      ? '/assets/aistudio/AISelect_20261222_162708_Instagram_f208d6dc.jpg'
                       : site.coverImage || ASSET_IMAGES.electronicsHero
                   }
                   alt={`Vitrine de ${site.name}`}
@@ -1055,18 +1055,54 @@ function IphoneStorefrontInner({
               <ShieldCheck className="w-3.5 h-3.5" />
               Atendimento direto
             </p>
-            <p
-              className={`text-sm text-zinc-200 mb-3 ${
-                site.slug === 'nexusprime' || site.slug === 'bielcell-oficial'
-                  ? ''
-                  : 'font-mono tabular-nums'
-              }`}
-            >
-              {site.slug === 'nexusprime'
-                ? 'nexusprime.imports'
-                : site.slug === 'bielcell-oficial'
-                  ? 'bielcell.oficial'
-                  : site.whatsapp}
+            <p className="text-sm text-zinc-200 mb-3">
+              {site.slug.includes('bielcell') ? (
+                <a
+                  href="https://instagram.com/bielcell.oficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#EAD69F] hover:text-white transition-colors underline underline-offset-4"
+                >
+                  <svg
+                    className="w-4 h-4 text-[#EAD69F]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  @bielcell.oficial
+                </a>
+              ) : site.slug === 'nexusprime' ? (
+                <a
+                  href="https://instagram.com/nexusprime.imports"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#EAD69F] hover:text-white transition-colors underline underline-offset-4"
+                >
+                  <svg
+                    className="w-4 h-4 text-[#EAD69F]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  @nexusprime.imports
+                </a>
+              ) : (
+                <span className="font-mono tabular-nums">{site.whatsapp}</span>
+              )}
             </p>
             <a
               href={generalWaUrl}

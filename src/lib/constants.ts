@@ -4,7 +4,7 @@ export const ADMIN_BOOTSTRAP_EMAIL = 'vitdias90@gmail.com';
 
 export const ASSET_IMAGES = {
   loginHero: '/src/assets/images/login_workspace_hero_1797828580695.jpg',
-  electronicsHero: '/assets/aistudio/bielcell_store_facade.jpg',
+  electronicsHero: '/assets/aistudio/AISelect_20261222_162708_Instagram_f208d6dc.jpg',
   iphoneShowcase: '/src/assets/images/device_iphone_showcase_1797828643340.jpg',
   shanaVestido: '/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg',
 } as const;
