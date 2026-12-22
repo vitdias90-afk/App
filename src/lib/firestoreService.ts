@@ -127,6 +127,16 @@ export async function checkIsAdminUser(uid: string, email: string | null | undef
   }
 }
 
+function isFashionSlug(slug: string): boolean {
+  const s = (slug || '').toLowerCase();
+  return s.includes('nanna') || s.includes('shana');
+}
+
+function isFashionCategoryText(category: string | undefined): boolean {
+  const c = (category || '').toLowerCase();
+  return c.includes('roupa') || c.includes('moda') || c.includes('vestido');
+}
+
 export async function fetchAllAdminData(ownerId: string): Promise<{
   clients: ClientRecord[];
   plans: PlanRecord[];
@@ -141,7 +151,7 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
   const [
     clients,
     plans,
-    sites,
+    rawSites,
     payments,
     receivingAccounts,
     withdrawals,
@@ -159,6 +169,63 @@ export async function fetchAllAdminData(ownerId: string): Promise<{
     listCollection<StoreCheckoutRecord>('storeCheckout', ownerId),
     getSeedStatus(ownerId),
   ]);
+
+  // Migrate legacy fashion stores (lojananna/lojashana) still tagged as iOS or missing clean domain
+  const sitesToMigrate = rawSites.filter(
+    (s) =>
+      isFashionSlug(s.slug) &&
+      (s.category.toLowerCase().includes('ios') || !s.domain?.trim()),
+  );
+  let sites = rawSites;
+
+  if (sitesToMigrate.length > 0) {
+    sites = rawSites.map((s) =>
+      sitesToMigrate.some((m) => m.id === s.id)
+        ? {
+            ...s,
+            category: 'Roupas femininas',
+            coverImage: ASSET_IMAGES.shanaVestido,
+            domain: s.domain?.trim() || 'lojananna.vercel.app',
+            devices: [],
+          }
+        : s,
+    );
+
+    try {
+      const batch = writeBatch(db);
+      for (const s of sitesToMigrate) {
+        batch.update(doc(db, 'sites', s.id), {
+          category: 'Roupas femininas',
+          coverImage: ASSET_IMAGES.shanaVestido,
+          domain: s.domain?.trim() || 'lojananna.vercel.app',
+          devices: [],
+          updatedAt: serverTimestamp(),
+        });
+        if (s.slug && s.slug.length >= 3) {
+          batch.set(doc(db, 'publicSites', s.slug), {
+            slug: s.slug,
+            name: clampString(s.name, 120) || 'Loja',
+            category: 'Roupas femininas',
+            city: clampString(s.city, 100) || 'Cidade',
+            neighborhood: clampString(s.neighborhood, 100),
+            whatsapp: clampString(s.whatsapp, 40),
+            address: clampString(s.address, 200),
+            hours: clampString(s.hours, 120),
+            description: clampString(s.description, 600),
+            accentColor: /^#[0-9a-fA-F]{6}$/.test(s.accentColor) ? s.accentColor : '#2563EB',
+            coverImage: ASSET_IMAGES.shanaVestido,
+            devices: [],
+            published: s.status === 'active',
+            ownerId,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      }
+      await batch.commit();
+    } catch (error) {
+      console.warn('Auto-migration of fashion store specialty skipped:', error);
+    }
+  }
 
   return {
     clients,
@@ -197,17 +264,29 @@ async function getSeedStatus(ownerId: string): Promise<boolean> {
   }
 }
 
+function normalizePublicSite(data: PublicSiteRecord): PublicSiteRecord {
+  if (isFashionSlug(data.slug) && (data.category || '').toLowerCase().includes('ios')) {
+    return {
+      ...data,
+      category: 'Roupas femininas',
+      coverImage: ASSET_IMAGES.shanaVestido,
+      devices: [],
+    };
+  }
+  return data;
+}
+
 async function readPublishedSiteBySlug(safeSlug: string): Promise<PublicSiteRecord | null> {
   const path = `publicSites/${safeSlug}`;
   try {
     const snap = await getDoc(doc(db, 'publicSites', safeSlug));
     if (!snap.exists()) return null;
     const data = snap.data() as PublicSiteRecord;
-    return data.published ? data : null;
+    return data.published ? normalizePublicSite(data) : null;
   } catch (error) {
     if (isOfflineOrUnavailableError(error)) {
       const restData = await fetchPublicDocViaRest<PublicSiteRecord>('publicSites', safeSlug);
-      return restData && restData.published ? restData : null;
+      return restData && restData.published ? normalizePublicSite(restData) : null;
     }
     // Public read returns null cleanly on permission denial (unpublished/missing)
     console.warn('Public site unavailable:', path, error);
@@ -353,8 +432,16 @@ export async function createSite(ownerId: string, input: SiteInput): Promise<str
   const id = sanitizeId('site');
   const rawSlug = slugify(input.slug || input.name);
   const slug = rawSlug.length >= 3 ? rawSlug : `${rawSlug || 'loja'}-${id.slice(-4)}`.slice(0, 64);
-  const devices = normalizeDevices(input.devices);
-  const coverImage = clampString(input.coverImage, 300) || ASSET_IMAGES.electronicsHero;
+  const rawCategory = clampString(input.category, 60) || 'Apple (iOS) e iPhones';
+  const category =
+    isFashionSlug(slug) && rawCategory.toLowerCase().includes('ios')
+      ? 'Roupas femininas'
+      : rawCategory;
+  const fashionStore = isFashionSlug(slug) || isFashionCategoryText(category);
+  const devices = fashionStore ? [] : normalizeDevices(input.devices);
+  const coverImage = fashionStore
+    ? ASSET_IMAGES.shanaVestido
+    : clampString(input.coverImage, 300) || ASSET_IMAGES.electronicsHero;
   const accentColor = /^#[0-9a-fA-F]{6}$/.test(input.accentColor) ? input.accentColor : '#2563EB';
   const nextDueDate = /^\d{4}-\d{2}-\d{2}$/.test(input.nextDueDate) ? input.nextDueDate : addDaysIso(30);
 
@@ -362,7 +449,7 @@ export async function createSite(ownerId: string, input: SiteInput): Promise<str
     id,
     slug,
     name: clampString(input.name, 120) || 'Loja',
-    category: clampString(input.category, 60) || 'Apple (iOS) e iPhones',
+    category,
     city: clampString(input.city, 100) || 'Cidade',
     neighborhood: clampString(input.neighborhood, 100),
     clientId: input.clientId,
@@ -424,15 +511,23 @@ export async function updateSite(
 ): Promise<void> {
   const rawSlug = slugify(input.slug || input.name);
   const slug = rawSlug.length >= 3 ? rawSlug : oldSlug;
-  const devices = normalizeDevices(input.devices);
-  const coverImage = clampString(input.coverImage, 300) || ASSET_IMAGES.electronicsHero;
+  const rawCategory = clampString(input.category, 60) || 'Apple (iOS) e iPhones';
+  const category =
+    isFashionSlug(slug) && rawCategory.toLowerCase().includes('ios')
+      ? 'Roupas femininas'
+      : rawCategory;
+  const fashionStore = isFashionSlug(slug) || isFashionCategoryText(category);
+  const devices = fashionStore ? [] : normalizeDevices(input.devices);
+  const coverImage = fashionStore
+    ? ASSET_IMAGES.shanaVestido
+    : clampString(input.coverImage, 300) || ASSET_IMAGES.electronicsHero;
   const accentColor = /^#[0-9a-fA-F]{6}$/.test(input.accentColor) ? input.accentColor : '#2563EB';
   const nextDueDate = /^\d{4}-\d{2}-\d{2}$/.test(input.nextDueDate) ? input.nextDueDate : addDaysIso(30);
 
   const sitePayload = {
     slug,
     name: clampString(input.name, 120) || 'Loja',
-    category: clampString(input.category, 60) || 'Apple (iOS) e iPhones',
+    category,
     city: clampString(input.city, 100) || 'Cidade',
     neighborhood: clampString(input.neighborhood, 100),
     clientId: input.clientId,

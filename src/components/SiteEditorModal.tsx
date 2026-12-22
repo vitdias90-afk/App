@@ -39,9 +39,17 @@ export function SiteEditorModal({
   const defaultClient = clients[0];
   const defaultPlan = plans[0];
 
+  const initialSlugLower = (site?.slug ?? '').toLowerCase();
+  const initialCategory =
+    site &&
+    (initialSlugLower.includes('nanna') || initialSlugLower.includes('shana')) &&
+    site.category.toLowerCase().includes('ios')
+      ? 'Roupas femininas'
+      : (site?.category ?? 'Apple (iOS) e iPhones');
+
   const [name, setName] = useState(site?.name ?? '');
   const [slug, setSlug] = useState(site?.slug ?? '');
-  const [category, setCategory] = useState(site?.category ?? SITE_CATEGORIES[0]);
+  const [category, setCategory] = useState(initialCategory);
   const [city, setCity] = useState(site?.city ?? defaultClient?.city ?? '');
   const [neighborhood, setNeighborhood] = useState(site?.neighborhood ?? '');
   const [clientId, setClientId] = useState(site?.clientId ?? defaultClient?.id ?? '');
@@ -54,7 +62,12 @@ export function SiteEditorModal({
     String(site?.setupFee ?? defaultPlan?.setupFee ?? 690),
   );
   const [nextDueDate, setNextDueDate] = useState(site?.nextDueDate ?? addDaysIso(30));
-  const [domain, setDomain] = useState(site?.domain ?? '');
+  const [domain, setDomain] = useState(
+    site?.domain ||
+      (initialSlugLower.includes('nanna') || initialSlugLower.includes('shana')
+        ? 'lojananna.vercel.app'
+        : ''),
+  );
   const [whatsapp, setWhatsapp] = useState(site?.whatsapp ?? defaultClient?.phone ?? '');
   const [address, setAddress] = useState(site?.address ?? '');
   const [hours, setHours] = useState(site?.hours ?? 'Seg a Sáb · 09h às 19h');
@@ -73,6 +86,11 @@ export function SiteEditorModal({
           { name: 'iPhone 15', price: 4290, brand: 'iOS', storage: '128GB', condition: 'Lacrado' },
         ],
   );
+
+  const isFashionCategory =
+    category.toLowerCase().includes('roupa') ||
+    category.toLowerCase().includes('moda') ||
+    category.toLowerCase().includes('vestido');
 
   const [newDeviceName, setNewDeviceName] = useState('');
   const [newDevicePrice, setNewDevicePrice] = useState('');
@@ -160,8 +178,8 @@ export function SiteEditorModal({
           hours: hours.trim(),
           description: description.trim(),
           accentColor,
-          coverImage,
-          devices,
+          coverImage: isFashionCategory ? ASSET_IMAGES.shanaVestido : coverImage,
+          devices: isFashionCategory ? [] : devices,
           notes: notes.trim(),
         },
         site ?? undefined,
@@ -184,7 +202,7 @@ export function SiteEditorModal({
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-              {site ? 'Editar loja' : 'Novo site de loja Apple (iOS)'}
+              {site ? 'Editar loja' : 'Novo site de loja'}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Ao marcar como Ativo, a vitrine pública fica acessível pelo link exclusivo.
@@ -266,7 +284,22 @@ export function SiteEditorModal({
               <label className={labelClass}>Especialidade</label>
               <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setCategory(next);
+                  const nextIsFashion =
+                    next.toLowerCase().includes('roupa') ||
+                    next.toLowerCase().includes('moda') ||
+                    next.toLowerCase().includes('vestido');
+                  if (nextIsFashion) {
+                    setCoverImage(ASSET_IMAGES.shanaVestido);
+                    if (description.includes('smartphones Apple')) {
+                      setDescription(
+                        'Moda feminina com vestidos, conjuntos e macaquinhos nos tamanhos P, M, G e GG.',
+                      );
+                    }
+                  }
+                }}
                 className={inputClass}
               >
                 {SITE_CATEGORIES.map((cat) => (
@@ -450,100 +483,115 @@ export function SiteEditorModal({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
-            <div>
-              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-                Catálogo de aparelhos Apple (iOS)
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {devices.length}/10 aparelhos cadastrados para esta vitrine.
-              </p>
-            </div>
-
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl">
-              {devices.length === 0 ? (
-                <p className="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">
-                  Nenhum aparelho adicionado ainda.
+          {isFashionCategory ? (
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/30 p-4">
+                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                  Catálogo de Roupas Femininas (P, M, G e GG)
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Esta vitrine exibe automaticamente a coleção feminina (vestidos, conjuntos,
+                  trijuntos e macaquinhos) com seleção de tamanhos <strong>P, M, G e GG</strong>,
+                  cores e sacola de compras — sem nenhum aparelho Apple/iPhone.
                 </p>
-              ) : (
-                devices.map((dev, idx) => (
-                  <div
-                    key={`${dev.name}-${idx}`}
-                    className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-medium text-slate-900 dark:text-white">
-                        {dev.name}
-                      </span>
-                      <span className="text-slate-500 dark:text-slate-400 ml-2">
-                        {dev.brand} · {dev.storage} · {dev.condition}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-mono font-semibold text-slate-900 dark:text-white tabular-nums">
-                        R$ {dev.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setDevices(devices.filter((_, i) => i !== idx))}
-                        className="p-1 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
-                        aria-label="Remover aparelho"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
+              </div>
             </div>
+          ) : (
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div>
+                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                  Catálogo de aparelhos Apple (iOS)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {devices.length}/10 aparelhos cadastrados para esta vitrine.
+                </p>
+              </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-12 gap-2">
-              <input
-                type="text"
-                value={newDeviceName}
-                onChange={(e) => setNewDeviceName(e.target.value)}
-                placeholder="Ex: iPhone 15 Pro"
-                className="col-span-2 sm:col-span-5 px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
-              />
-              <select
-                value={newDeviceStorage}
-                onChange={(e) => setNewDeviceStorage(e.target.value)}
-                className="col-span-1 sm:col-span-2 px-2 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
+              <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl">
+                {devices.length === 0 ? (
+                  <p className="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">
+                    Nenhum aparelho adicionado ainda.
+                  </p>
+                ) : (
+                  devices.map((dev, idx) => (
+                    <div
+                      key={`${dev.name}-${idx}`}
+                      className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-medium text-slate-900 dark:text-white">
+                          {dev.name}
+                        </span>
+                        <span className="text-slate-500 dark:text-slate-400 ml-2">
+                          {dev.brand} · {dev.storage} · {dev.condition}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="font-mono font-semibold text-slate-900 dark:text-white tabular-nums">
+                          R$ {dev.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setDevices(devices.filter((_, i) => i !== idx))}
+                          className="p-1 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
+                          aria-label="Remover aparelho"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-12 gap-2">
+                <input
+                  type="text"
+                  value={newDeviceName}
+                  onChange={(e) => setNewDeviceName(e.target.value)}
+                  placeholder="Ex: iPhone 15 Pro"
+                  className="col-span-2 sm:col-span-5 px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
+                />
+                <select
+                  value={newDeviceStorage}
+                  onChange={(e) => setNewDeviceStorage(e.target.value)}
+                  className="col-span-1 sm:col-span-2 px-2 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
+                >
+                  {STORAGE_OPTIONS.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={newDeviceCondition}
+                  onChange={(e) => setNewDeviceCondition(e.target.value as DeviceCondition)}
+                  className="col-span-1 sm:col-span-3 px-2 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
+                >
+                  <option value="Lacrado">Lacrado</option>
+                  <option value="Seminovo">Seminovo</option>
+                </select>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={newDevicePrice}
+                  onChange={(e) => setNewDevicePrice(e.target.value)}
+                  placeholder="Preço"
+                  className="col-span-2 sm:col-span-2 px-2.5 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAddDevice}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
-                {STORAGE_OPTIONS.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={newDeviceCondition}
-                onChange={(e) => setNewDeviceCondition(e.target.value as DeviceCondition)}
-                className="col-span-1 sm:col-span-3 px-2 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
-              >
-                <option value="Lacrado">Lacrado</option>
-                <option value="Seminovo">Seminovo</option>
-              </select>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={newDevicePrice}
-                onChange={(e) => setNewDevicePrice(e.target.value)}
-                placeholder="Preço"
-                className="col-span-2 sm:col-span-2 px-2.5 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl"
-              />
+                <Plus className="w-3.5 h-3.5" />
+                Adicionar aparelho ao catálogo
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={handleAddDevice}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Adicionar aparelho ao catálogo
-            </button>
-          </div>
+          )}
 
           <div>
             <label className={labelClass}>

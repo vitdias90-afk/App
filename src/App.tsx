@@ -233,8 +233,8 @@ function AppContent() {
           const isNanna = normalizedSlug.includes('nanna');
           setPublicSite({
             slug: normalizedSlug,
-            name: isNanna ? 'Loja Nanna' : 'Loja Shana',
-            category: 'Moda Feminina e Vestidos',
+            name: isNanna ? 'Lojashana' : 'Loja Shana',
+            category: 'Roupas femininas',
             city: 'Brasil',
             neighborhood: '',
             whatsapp: '21997857815',

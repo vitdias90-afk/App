@@ -51,14 +51,47 @@ export function getDefaultPublicSlug(): string {
   return 'nexusprime';
 }
 
-export function getPublicSiteShareUrl(slug: string): string {
+const PRODUCTION_STORE_URLS: Record<string, string> = {
+  lojananna: 'https://lojananna.vercel.app',
+  'loja-nanna': 'https://lojananna.vercel.app',
+  lojashana: 'https://lojananna.vercel.app',
+  'loja-shana': 'https://lojananna.vercel.app',
+  nexusprime: 'https://nexus-prime-store.vercel.app',
+};
+
+const PRIMARY_PUBLIC_ORIGIN = 'https://nexus-prime-store.vercel.app';
+
+export function getPublicSiteShareUrl(slug: string, customDomain?: string): string {
+  const cleanedDomain = (customDomain || '').trim().replace(/\/+$/, '');
+  if (cleanedDomain) {
+    return /^https?:\/\//i.test(cleanedDomain) ? cleanedDomain : `https://${cleanedDomain}`;
+  }
+
   const normalized = slug.toLowerCase();
+  const dedicatedUrl = PRODUCTION_STORE_URLS[normalized];
+
+  if (typeof window === 'undefined') {
+    return dedicatedUrl || `/${slug}`;
+  }
+
+  const host = window.location.hostname.toLowerCase();
+  const isInternalPreview =
+    host.endsWith('.run.app') || host === 'localhost' || host === '127.0.0.1';
+
+  if (dedicatedUrl) {
+    return dedicatedUrl;
+  }
+
+  if (isInternalPreview) {
+    return `${PRIMARY_PUBLIC_ORIGIN}/${encodeURIComponent(slug)}`;
+  }
+
   const defaultSlug = getDefaultPublicSlug();
   const isDefaultStore =
     normalized === defaultSlug ||
     (defaultSlug === 'lojashana' &&
       (normalized === 'lojananna' || normalized === 'loja-shana' || normalized === 'loja-nanna'));
-  if (typeof window === 'undefined') return isDefaultStore ? '/' : `/${slug}`;
+
   return isDefaultStore
     ? window.location.origin
     : `${window.location.origin}/${encodeURIComponent(slug)}`;

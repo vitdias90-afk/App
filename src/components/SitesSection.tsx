@@ -41,7 +41,7 @@ export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: S
 
   const handleCopy = async (site: SiteRecord) => {
     try {
-      await navigator.clipboard.writeText(getPublicSiteShareUrl(site.slug));
+      await navigator.clipboard.writeText(getPublicSiteShareUrl(site.slug, site.domain));
       setCopiedId(site.id);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {
@@ -117,7 +117,7 @@ export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: S
                   <th className="px-5 py-3.5">Loja / Slug</th>
                   <th className="px-5 py-3.5">Especialidade</th>
                   <th className="px-5 py-3.5">Cliente</th>
-                  <th className="px-5 py-3.5">Aparelhos</th>
+                  <th className="px-5 py-3.5">Catálogo</th>
                   <th className="px-5 py-3.5">Situação</th>
                   <th className="px-5 py-3.5">Vencimento</th>
                   <th className="px-5 py-3.5 text-right">Mensalidade</th>
@@ -136,9 +136,19 @@ export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: S
                   </tr>
                 ) : (
                   filtered.map((site) => {
+                    const lowerSlug = site.slug.toLowerCase();
+                    const lowerCat = site.category.toLowerCase();
+                    const isFashion =
+                      lowerSlug.includes('nanna') ||
+                      lowerSlug.includes('shana') ||
+                      lowerCat.includes('roupa') ||
+                      lowerCat.includes('moda') ||
+                      lowerCat.includes('vestido');
                     const iosDevices = site.devices.filter((d) => d.brand === 'iOS');
                     const sealedCount = iosDevices.filter((d) => d.condition === 'Lacrado').length;
                     const usedCount = iosDevices.filter((d) => d.condition === 'Seminovo').length;
+                    const displaySpecialty =
+                      isFashion && lowerCat.includes('ios') ? 'Roupas femininas' : site.category;
                     return (
                       <tr
                         key={site.id}
@@ -152,19 +162,26 @@ export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: S
                           >
                             {site.name}
                           </button>
-                          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[200px]">
-                            /{site.slug}
-                          </p>
+                          <a
+                            href={getPublicSiteShareUrl(site.slug, site.domain)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-[11px] text-blue-600 dark:text-blue-400 hover:underline truncate max-w-[230px] block"
+                          >
+                            {getPublicSiteShareUrl(site.slug, site.domain).replace(/^https?:\/\//, '')}
+                          </a>
                         </td>
                         <td className="px-5 py-3.5 text-xs text-slate-600 dark:text-slate-300">
-                          <div>{site.category}</div>
+                          <div>{displaySpecialty}</div>
                           <div className="text-slate-400 dark:text-slate-500">{site.city}</div>
                         </td>
                         <td className="px-5 py-3.5 text-xs text-slate-700 dark:text-slate-300">
                           {site.clientName}
                         </td>
                         <td className="px-5 py-3.5 font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
-                          {sealedCount} Lacrados · {usedCount} Seminovos
+                          {isFashion
+                            ? 'Vestidos · Conjuntos · P ao GG'
+                            : `${sealedCount} Lacrados · ${usedCount} Seminovos`}
                         </td>
                         <td
                           className={`px-5 py-3.5 text-xs font-medium whitespace-nowrap ${STATUS_STYLE[site.status]}`}

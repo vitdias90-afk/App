@@ -278,9 +278,15 @@ export function FashionStorefront({
       };
     };
 
+    const shareUrl = getPublicSiteShareUrl(site.slug);
+    const canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const prevCanonical = canonicalEl?.href ?? '';
+    if (canonicalEl) canonicalEl.href = shareUrl;
+
     const cleanups = [
       upsertMeta('name', 'description', fashionDesc),
       upsertMeta('property', 'og:site_name', site.name),
+      upsertMeta('property', 'og:url', shareUrl),
       upsertMeta('property', 'og:title', fashionTitle),
       upsertMeta('property', 'og:description', fashionDesc),
       upsertMeta('name', 'twitter:title', fashionTitle),
@@ -289,9 +295,10 @@ export function FashionStorefront({
 
     return () => {
       document.title = prevTitle;
+      if (canonicalEl && prevCanonical) canonicalEl.href = prevCanonical;
       for (const cleanup of cleanups) cleanup();
     };
-  }, [isPreview, site.name]);
+  }, [isPreview, site.name, site.slug]);
 
   const filteredItems = useMemo(() => {
     const q = normalizeText(searchQuery.trim());
@@ -459,7 +466,15 @@ export function FashionStorefront({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-300">
                 <LayoutDashboard className="w-3.5 h-3.5" />
-                Modo administrador · /{site.slug}
+                Modo administrador ·{' '}
+                <a
+                  href={getPublicSiteShareUrl(site.slug)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-white"
+                >
+                  {getPublicSiteShareUrl(site.slug).replace(/^https?:\/\//, '')}
+                </a>
               </span>
               <span className="hidden sm:inline text-stone-700">|</span>
               <div className="flex flex-wrap items-center gap-1.5">

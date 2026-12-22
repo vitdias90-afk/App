@@ -6,14 +6,17 @@ export const ASSET_IMAGES = {
   loginHero: '/src/assets/images/login_workspace_hero_1797828580695.jpg',
   electronicsHero: '/src/assets/images/electronics_store_hero_1797828643379.jpg',
   iphoneShowcase: '/src/assets/images/device_iphone_showcase_1797828643340.jpg',
+  shanaVestido: '/src/assets/images/shana_vestido_babados_1797957714239.jpg',
 } as const;
 
 export const COVER_PRESETS = [
   { label: 'Loja de smartphones', url: ASSET_IMAGES.electronicsHero },
   { label: 'Linha Apple (iOS)', url: ASSET_IMAGES.iphoneShowcase },
+  { label: 'Roupas Femininas', url: ASSET_IMAGES.shanaVestido },
 ];
 
 export const SITE_CATEGORIES = [
+  'Roupas femininas',
   'Apple (iOS) e iPhones',
   'Moda Feminina e Vestidos',
   'iPhones Lacrados',
