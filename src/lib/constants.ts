@@ -4,13 +4,13 @@ export const ADMIN_BOOTSTRAP_EMAIL = 'vitdias90@gmail.com';
 
 export const ASSET_IMAGES = {
   loginHero: '/src/assets/images/login_workspace_hero_1797828580695.jpg',
-  electronicsHero: '/src/assets/images/electronics_store_hero_1797828643379.jpg',
+  electronicsHero: '/assets/aistudio/bielcell_store_facade.jpg',
   iphoneShowcase: '/src/assets/images/device_iphone_showcase_1797828643340.jpg',
   shanaVestido: '/assets/aistudio/AISelect_20261222_143507_Instagram_fb979317.jpg',
 } as const;
 
 export const COVER_PRESETS = [
-  { label: 'Loja de smartphones', url: ASSET_IMAGES.electronicsHero },
+  { label: 'Loja Bielcell (Fachada)', url: ASSET_IMAGES.electronicsHero },
   { label: 'Linha Apple (iOS)', url: ASSET_IMAGES.iphoneShowcase },
   { label: 'Roupas Femininas (doceflorloja)', url: ASSET_IMAGES.shanaVestido },
 ];
