@@ -37,6 +37,7 @@ export interface CheckoutProductSelection {
   name: string;
   category: string;
   color: string;
+  variantLabel?: string;
   imageUrl: string;
   pix: number;
   payments: Record<'10' | '12' | '18' | '24', number>;
@@ -407,11 +408,15 @@ export function CheckoutModal({
         <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
           {/* Selected product summary */}
           <div className="flex items-center gap-3.5 p-3 rounded-xl bg-[#161511] border border-[#2A261E]">
-            <div className="w-16 h-16 rounded-lg bg-[#F3F2EE] p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+            <div className="w-16 h-16 rounded-lg bg-[#F3F2EE] p-1 shrink-0 flex items-center justify-center overflow-hidden">
               <ImageWithFallback
                 src={product.imageUrl}
                 alt={`${product.name} ${product.color}`}
-                className="w-full h-full object-contain"
+                className={
+                  product.variantLabel
+                    ? 'w-full h-full object-cover rounded'
+                    : 'w-full h-full object-contain'
+                }
                 fallbackLabel={product.name}
               />
             </div>
@@ -420,7 +425,9 @@ export function CheckoutModal({
                 {product.category}
               </p>
               <p className="text-sm font-bold text-white truncate">{product.name}</p>
-              <p className="text-xs text-zinc-400 truncate">Cor: {product.color}</p>
+              <p className="text-xs text-zinc-400 truncate">
+                {product.variantLabel || 'Cor'}: {product.color}
+              </p>
             </div>
             <div className="text-right shrink-0">
               <p className="text-[10px] uppercase text-zinc-400">

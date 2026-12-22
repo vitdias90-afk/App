@@ -1,4 +1,4 @@
-import { LogIn, ShieldCheck } from 'lucide-react';
+import { LogIn, ShieldCheck, Store } from 'lucide-react';
 import { ASSET_IMAGES } from '../lib/constants';
 import { ImageWithFallback } from './ImageWithFallback';
 
@@ -6,16 +6,27 @@ interface LoginViewProps {
   onSignIn: () => void;
   loading: boolean;
   error: string | null;
+  onOpenStorefront?: () => void;
 }
 
-export function LoginView({ onSignIn, loading, error }: LoginViewProps) {
+export function LoginView({ onSignIn, loading, error, onOpenStorefront }: LoginViewProps) {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950 grid grid-cols-1 lg:grid-cols-12 items-stretch">
       <div className="lg:col-span-5 flex flex-col justify-between px-8 py-10 sm:px-14 lg:px-16">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
             VitrineGestor
           </span>
+          {onOpenStorefront && (
+            <button
+              type="button"
+              onClick={onOpenStorefront}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Store className="w-3.5 h-3.5" />
+              Ver vitrine
+            </button>
+          )}
         </div>
 
         <div className="my-12 max-w-md">

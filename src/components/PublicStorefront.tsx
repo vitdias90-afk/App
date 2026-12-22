@@ -4,6 +4,7 @@ import {
   Check,
   ChevronDown,
   Copy,
+  LayoutDashboard,
   MapPin,
   MessageCircle,
   Search,
@@ -22,15 +23,31 @@ import {
 import { ASSET_IMAGES } from '../lib/constants';
 import { fetchStoreCheckout } from '../lib/firestoreService';
 import { buildWhatsappUrl, formatCurrency, getPublicSiteShareUrl } from '../lib/formatters';
-import { PublicSiteRecord, StoreCheckoutRecord } from '../types';
+import { AdminSection, PublicSiteRecord, StoreCheckoutRecord } from '../types';
 import { CheckoutModal, CheckoutProductSelection } from './CheckoutModal';
+import { FashionStorefront } from './FashionStorefront';
 import { ImageWithFallback } from './ImageWithFallback';
 import { SalesReferenceCollage } from './SalesReferenceCollage';
+
+function isFashionStore(site: PublicSiteRecord): boolean {
+  const slug = site.slug.toLowerCase();
+  const cat = (site.category || '').toLowerCase();
+  return (
+    slug === 'lojashana' ||
+    slug === 'loja-shana' ||
+    slug.includes('shana') ||
+    cat.includes('moda') ||
+    cat.includes('vestido') ||
+    cat.includes('roupa')
+  );
+}
 
 interface PublicStorefrontProps {
   site: PublicSiteRecord;
   isPreview?: boolean;
   onClosePreview?: () => void;
+  isAdminAuthenticated?: boolean;
+  onOpenAdmin?: (section?: AdminSection) => void;
 }
 
 type CategoryFilter = 'all' | IphoneCatalogCategory;
@@ -303,7 +320,20 @@ function CatalogCard({ product, onBuy }: CatalogCardProps) {
   );
 }
 
-export function PublicStorefront({ site, isPreview = false, onClosePreview }: PublicStorefrontProps) {
+export function PublicStorefront(props: PublicStorefrontProps) {
+  if (isFashionStore(props.site)) {
+    return <FashionStorefront {...props} />;
+  }
+  return <IphoneStorefrontInner {...props} />;
+}
+
+function IphoneStorefrontInner({
+  site,
+  isPreview = false,
+  onClosePreview,
+  isAdminAuthenticated = false,
+  onOpenAdmin,
+}: PublicStorefrontProps) {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
@@ -602,6 +632,47 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
         </div>
       )}
 
+      {!isPreview && isAdminAuthenticated && onOpenAdmin && (
+        <div className="bg-[#11100E] text-white border-b border-[#26231C]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-11 py-2 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#EAD69F]">
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                Modo administrador · /{site.slug}
+              </span>
+              <span className="hidden sm:inline text-zinc-700">|</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: 'overview', label: 'Visão geral' },
+                    { id: 'orders', label: 'Pedidos' },
+                    { id: 'sites', label: 'Meus sites' },
+                    { id: 'payments', label: 'Financeiro' },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onOpenAdmin(item.id)}
+                    className="px-2.5 py-1 text-xs font-medium text-zinc-300 hover:text-white bg-[#1A1814] hover:bg-[#25221B] border border-[#2C2820] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#052310] bg-[#EAD69F] rounded-md hover:bg-[#DFC682] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? 'Link copiado' : 'Copiar link'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top Bar */}
       <header className="sticky top-0 z-20 bg-[#070706]/95 backdrop-blur border-b border-[#23201A]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -633,15 +704,33 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
             </a>
           </nav>
 
-          <a
-            href={generalWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#052310] bg-[#22D366] hover:bg-[#1EC15D] rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            WhatsApp
-          </a>
+          <div className="flex items-center gap-2 shrink-0">
+            {!isPreview && (
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  if (onOpenAdmin) {
+                    e.preventDefault();
+                    onOpenAdmin('overview');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 bg-[#141310] border border-[#2C2820] hover:border-[#EAD69F]/70 hover:text-[#EAD69F] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Painel Admin</span>
+                <span className="sm:hidden">Painel</span>
+              </a>
+            )}
+            <a
+              href={generalWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#052310] bg-[#22D366] hover:bg-[#1EC15D] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              WhatsApp
+            </a>
+          </div>
         </div>
       </header>
 
@@ -650,7 +739,7 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-center">
             <p className="text-xs font-medium text-[#D8C28B] mb-3">
-              {site.slug === 'nexusprime' ? (
+              {site.slug === 'nexusprime' || site.slug === 'bielcell-oficial' ? (
                 site.category
               ) : (
                 <>
@@ -733,7 +822,33 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
               Atendimento local
             </p>
             <p className="text-xs leading-relaxed text-zinc-400">
-              Retirada na loja ou entrega rápida em {site.city} e região.
+              {site.slug === 'nexusprime' ? (
+                <>
+                  <span className="block font-medium text-zinc-200">
+                    Retirada na loja · Fashion Mall
+                  </span>
+                  <span className="block">
+                    4,2 <span className="text-[#EAD69F]">★★★★★</span> · Shopping center
+                  </span>
+                  <span className="block">Aberto · Fecha 22:00</span>
+                  <span className="block mt-0.5">
+                    Ou entrega rápida em Campo Grande/MS e região.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block font-medium text-zinc-200">
+                    Retirada na loja{site.address ? ` · ${site.address}` : ''}
+                  </span>
+                  <span className="block">
+                    4,9 <span className="text-[#EAD69F]">★★★★★</span> · Loja especializada Apple
+                  </span>
+                  {site.hours && <span className="block">{site.hours}</span>}
+                  <span className="block mt-0.5">
+                    Ou entrega rápida em {site.city} e região.
+                  </span>
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -912,7 +1027,7 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
           <div>
             <p className="font-display text-base font-bold text-white mb-2">{site.name}</p>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              {site.slug === 'nexusprime'
+              {site.slug === 'nexusprime' || site.slug === 'bielcell-oficial'
                 ? 'Loja especializada em smartphones Apple (iOS).'
                 : `Loja especializada em smartphones Apple (iOS) em ${site.city}.`}
             </p>
@@ -930,8 +1045,18 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
               <ShieldCheck className="w-3.5 h-3.5" />
               Atendimento direto
             </p>
-            <p className={`text-sm text-zinc-200 mb-3 ${site.slug === 'nexusprime' ? '' : 'font-mono tabular-nums'}`}>
-              {site.slug === 'nexusprime' ? 'nexusprime.imports' : site.whatsapp}
+            <p
+              className={`text-sm text-zinc-200 mb-3 ${
+                site.slug === 'nexusprime' || site.slug === 'bielcell-oficial'
+                  ? ''
+                  : 'font-mono tabular-nums'
+              }`}
+            >
+              {site.slug === 'nexusprime'
+                ? 'nexusprime.imports'
+                : site.slug === 'bielcell-oficial'
+                  ? 'bielcell.oficial'
+                  : site.whatsapp}
             </p>
             <a
               href={generalWaUrl}
@@ -951,6 +1076,12 @@ export function PublicStorefront({ site, isPreview = false, onClosePreview }: Pu
             <span>Vitrine gerenciada com VitrineGestor</span>
             <a
               href="/admin"
+              onClick={(e) => {
+                if (onOpenAdmin) {
+                  e.preventDefault();
+                  onOpenAdmin('overview');
+                }
+              }}
               className="text-zinc-500 hover:text-zinc-300 underline underline-offset-4 transition-colors"
             >
               Painel

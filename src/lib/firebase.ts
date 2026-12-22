@@ -12,7 +12,7 @@ export const db = initializeFirestore(
   {
     experimentalForceLongPolling: true,
     experimentalLongPollingOptions: {
-      timeoutSeconds: 20,
+      timeoutSeconds: 8,
     },
   },
   firebaseConfig.firestoreDatabaseId,
@@ -73,6 +73,9 @@ export function handleFirestoreError(
 }
 
 export async function testConnection(retried = false): Promise<void> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return;
+  }
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
@@ -81,14 +84,20 @@ export async function testConnection(retried = false): Promise<void> {
         await new Promise((resolve) => setTimeout(resolve, 2500));
         return testConnection(true);
       }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return;
+      }
       // Verify Firestore endpoint reachability before reporting a configuration error
       try {
-        const res = await fetch(`${FIRESTORE_REST_BASE}/test/connection`);
-        if (res.status === 200 || res.status === 403 || res.status === 404) {
+        const res = await fetch(`${FIRESTORE_REST_BASE}/test/connection`, {
+          cache: 'no-store',
+        });
+        if (res.status === 200 || res.status === 403) {
           return;
         }
       } catch {
-        // Fall through to report genuine connectivity/config failure
+        // Network itself is unreachable (device/ISP offline), not a Firebase config error
+        return;
       }
       console.error('Please check your Firebase configuration.');
     }

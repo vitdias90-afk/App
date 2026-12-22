@@ -81,7 +81,7 @@ export function WithdrawalsCard({
     setFormError(null);
     const account = accounts.find((a) => a.id === accountId);
     if (!account) {
-      setFormError('Selecione uma instituição de destino.');
+      setFormError('Selecione uma conta ou plataforma de destino.');
       return;
     }
     const parsedAmount = Number(amount.replace(',', '.'));
@@ -166,7 +166,7 @@ export function WithdrawalsCard({
           disabled={!canWithdraw}
           title={
             accounts.length === 0
-              ? 'Adicione uma instituição de recebimento primeiro'
+              ? 'Cadastre uma plataforma de link ou conta de recebimento primeiro'
               : availableBalance <= 0
                 ? 'Sem saldo disponível para saque'
                 : 'Solicitar ou registrar saque'
@@ -180,7 +180,7 @@ export function WithdrawalsCard({
 
       {accounts.length === 0 && (
         <p className="text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 rounded-xl px-3.5 py-2.5">
-          Cadastre uma instituição de recebimento acima para habilitar o registro de saques.
+          Cadastre uma plataforma de link de pagamento ou conta abaixo para habilitar o registro de saques.
         </p>
       )}
 
@@ -193,7 +193,7 @@ export function WithdrawalsCard({
             <table className="w-full text-left text-sm">
               <thead className="text-xs font-medium text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
                 <tr>
-                  <th className="py-2 pr-4">Instituição destino</th>
+                  <th className="py-2 pr-4">Destino</th>
                   <th className="py-2 pr-4">Data</th>
                   <th className="py-2 pr-4">Situação</th>
                   <th className="py-2 pr-4 text-right">Valor</th>
@@ -325,7 +325,7 @@ export function WithdrawalsCard({
               </div>
 
               <div>
-                <label className={labelClass}>Instituição de destino *</label>
+                <label className={labelClass}>Plataforma ou conta de destino *</label>
                 <select
                   required
                   value={accountId}

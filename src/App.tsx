@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   ShoppingBag,
   Smartphone,
+  Store,
   Sun,
   Users,
   X,
@@ -113,31 +114,37 @@ const THEME_STORAGE_KEY = 'vitrinegestor_theme';
 
 const DEFAULT_PUBLIC_SLUG = 'nexusprime';
 
+function resolvePublicSlugFromLocation(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  const querySlug = params.get('site');
+  if (querySlug && querySlug.trim()) return querySlug.trim();
+
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const lowerPath = path.toLowerCase();
+
+  if (lowerPath === 'admin' || lowerPath === 'painel') {
+    return null;
+  }
+
+  if (path && path !== 'index.html' && !path.includes('/') && !path.includes('.')) {
+    return decodeURIComponent(path).trim();
+  }
+
+  // Root (/) opens the main public storefront without repeating /nexusprime in the URL
+  return DEFAULT_PUBLIC_SLUG;
+}
+
 function AppContent() {
-  const [publicSlug] = useState<string | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    const querySlug = params.get('site');
-    if (querySlug && querySlug.trim()) return querySlug.trim();
+  const [publicSlug, setPublicSlug] = useState<string | null>(resolvePublicSlugFromLocation);
 
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-    const lowerPath = path.toLowerCase();
-
-    if (lowerPath === 'admin' || lowerPath === 'painel') {
-      return null;
-    }
-
-    if (
-      path &&
-      path !== 'index.html' &&
-      !path.includes('/') &&
-      !path.includes('.')
-    ) {
-      return decodeURIComponent(path).trim();
-    }
-
-    // Root (/) opens the main public storefront without repeating /nexusprime in the URL
-    return DEFAULT_PUBLIC_SLUG;
-  });
+  useEffect(() => {
+    const handlePopState = () => {
+      setPreviewSite(null);
+      setPublicSlug(resolvePublicSlugFromLocation());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Light / Dark theme preference (saved in localStorage)
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -213,7 +220,29 @@ function AppContent() {
     setPublicLoading(true);
     fetchPublicSite(publicSlug)
       .then((res) => {
-        if (active) setPublicSite(res);
+        if (!active) return;
+        const normalizedSlug = publicSlug.trim().toLowerCase();
+        if (!res && (normalizedSlug === 'lojashana' || normalizedSlug === 'loja-shana')) {
+          setPublicSite({
+            slug: normalizedSlug,
+            name: 'Loja Shana',
+            category: 'Moda Feminina e Vestidos',
+            city: 'Brasil',
+            neighborhood: '',
+            whatsapp: '21997857815',
+            address: '',
+            hours: 'Seg a Sáb · 09h às 19h',
+            description:
+              'Moda feminina com vestidos, conjuntos e macaquinhos do P ao GG.',
+            accentColor: '#D61F69',
+            coverImage: '/src/assets/images/shana_vestido_babados_1797957714239.jpg',
+            devices: [],
+            published: true,
+            ownerId: '6Z3fsl4pwEgNYPVfMxcfI6xDvRj1',
+          });
+          return;
+        }
+        setPublicSite(res);
       })
       .finally(() => {
         if (active) setPublicLoading(false);
@@ -223,8 +252,31 @@ function AppContent() {
     };
   }, [publicSlug]);
 
+  const openAdminPanel = useCallback((section?: AdminSection) => {
+    if (section) {
+      setActiveSection(section);
+    }
+    setPreviewSite(null);
+    setPublicSlug(null);
+    if (window.location.pathname.toLowerCase() !== '/admin') {
+      window.history.pushState({}, '', '/admin');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const openPublicStorefront = useCallback((slug: string = DEFAULT_PUBLIC_SLUG) => {
+    const normalized = slug.trim() || DEFAULT_PUBLIC_SLUG;
+    const targetUrl =
+      normalized === DEFAULT_PUBLIC_SLUG ? '/' : `/${encodeURIComponent(normalized)}`;
+    setPreviewSite(null);
+    setPublicSlug(normalized);
+    if (window.location.pathname !== targetUrl || window.location.search) {
+      window.history.pushState({}, '', targetUrl);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
-    if (publicSlug) return;
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       if (nextUser) {
@@ -241,7 +293,7 @@ function AppContent() {
       setAuthReady(true);
     });
     return unsubscribe;
-  }, [publicSlug]);
+  }, []);
 
   const loadData = useCallback(async (uid: string) => {
     setDataLoading(true);
@@ -509,6 +561,10 @@ function AppContent() {
               </button>
               <a
                 href="/admin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openAdminPanel('overview');
+                }}
                 className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-zinc-200 border border-[#353026] rounded-xl hover:border-[#6B5A37]"
               >
                 Abrir painel
@@ -518,7 +574,13 @@ function AppContent() {
         </div>
       );
     }
-    return <PublicStorefront site={publicSite} />;
+    return (
+      <PublicStorefront
+        site={publicSite}
+        isAdminAuthenticated={Boolean(user && isAdmin)}
+        onOpenAdmin={openAdminPanel}
+      />
+    );
   }
 
   if (previewSite) {
@@ -540,7 +602,14 @@ function AppContent() {
   }
 
   if (!user) {
-    return <LoginView onSignIn={handleSignIn} loading={authLoading} error={authError} />;
+    return (
+      <LoginView
+        onSignIn={handleSignIn}
+        loading={authLoading}
+        error={authError}
+        onOpenStorefront={() => openPublicStorefront()}
+      />
+    );
   }
 
   if (!isAdmin) {
@@ -558,14 +627,24 @@ function AppContent() {
           <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
             Apenas a conta administradora autorizada pode acessar os clientes, planos e cobranças.
           </p>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 cursor-pointer"
-          >
-            <LogOut className="w-4 h-4" />
-            Sair da conta
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => openPublicStorefront()}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+            >
+              <Store className="w-4 h-4" />
+              Ver vitrine
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 cursor-pointer"
+            >
+              <LogOut className="w-4 h-4" />
+              Sair da conta
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -623,6 +702,20 @@ function AppContent() {
         {renderSidebarNav()}
 
         <div className="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <button
+            type="button"
+            onClick={() =>
+              openPublicStorefront(
+                sites.find((s) => s.slug === DEFAULT_PUBLIC_SLUG)?.slug ||
+                  sites.find((s) => s.status === 'active')?.slug ||
+                  DEFAULT_PUBLIC_SLUG,
+              )
+            }
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-950 rounded-xl transition-colors cursor-pointer"
+          >
+            <Store className="w-3.5 h-3.5" />
+            Abrir vitrine
+          </button>
           <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">
             <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
               {user.displayName || 'Administrador'}
@@ -722,6 +815,21 @@ function AppContent() {
             </button>
             <button
               type="button"
+              onClick={() =>
+                openPublicStorefront(
+                  sites.find((s) => s.slug === DEFAULT_PUBLIC_SLUG)?.slug ||
+                    sites.find((s) => s.status === 'active')?.slug ||
+                    DEFAULT_PUBLIC_SLUG,
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Store className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Abrir vitrine</span>
+              <span className="sm:hidden">Vitrine</span>
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 setEditingSite(null);
                 setSiteModalOpen(true);
@@ -816,6 +924,7 @@ function AppContent() {
                   clients={clients}
                   receivingAccounts={receivingAccounts}
                   withdrawals={withdrawals}
+                  storeCheckouts={storeCheckouts}
                   onCreatePayment={handleCreatePayment}
                   onUpdatePayment={handleUpdatePayment}
                   onDeletePayment={handleDeletePayment}
@@ -826,6 +935,7 @@ function AppContent() {
                   onCreateWithdrawal={handleCreateWithdrawal}
                   onCompleteWithdrawal={handleCompleteWithdrawal}
                   onDeleteWithdrawal={handleDeleteWithdrawal}
+                  onSaveStoreCheckout={handleSaveStoreCheckout}
                 />
               )}
 

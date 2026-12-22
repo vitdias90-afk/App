@@ -197,9 +197,7 @@ async function getSeedStatus(ownerId: string): Promise<boolean> {
   }
 }
 
-export async function fetchPublicSite(slug: string): Promise<PublicSiteRecord | null> {
-  const safeSlug = slugify(slug);
-  if (safeSlug.length < 3) return null;
+async function readPublishedSiteBySlug(safeSlug: string): Promise<PublicSiteRecord | null> {
   const path = `publicSites/${safeSlug}`;
   try {
     const snap = await getDoc(doc(db, 'publicSites', safeSlug));
@@ -215,6 +213,23 @@ export async function fetchPublicSite(slug: string): Promise<PublicSiteRecord | 
     console.warn('Public site unavailable:', path, error);
     return null;
   }
+}
+
+export async function fetchPublicSite(slug: string): Promise<PublicSiteRecord | null> {
+  const safeSlug = slugify(slug);
+  if (safeSlug.length < 3) return null;
+  const direct = await readPublishedSiteBySlug(safeSlug);
+  if (direct) return direct;
+  if (safeSlug === 'lojashana') {
+    return readPublishedSiteBySlug('loja-shana');
+  }
+  if (safeSlug === 'loja-shana') {
+    return readPublishedSiteBySlug('lojashana');
+  }
+  if (!safeSlug.endsWith('-oficial')) {
+    return readPublishedSiteBySlug(`${safeSlug}-oficial`);
+  }
+  return null;
 }
 
 // --- Clients ---

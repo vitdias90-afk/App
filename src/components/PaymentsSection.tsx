@@ -6,7 +6,7 @@ import {
   PAYMENT_TYPE_LABELS,
   PIX_KEY_TYPE_LABELS,
 } from '../lib/constants';
-import { PaymentInput, ReceivingAccountInput, WithdrawalInput } from '../lib/firestoreService';
+import { PaymentInput, ReceivingAccountInput, StoreCheckoutInput, WithdrawalInput } from '../lib/firestoreService';
 import { buildWhatsappUrl, formatCurrency, formatDateBR, todayIso } from '../lib/formatters';
 import {
   ClientRecord,
@@ -17,6 +17,7 @@ import {
   PaymentType,
   ReceivingAccountRecord,
   SiteRecord,
+  StoreCheckoutRecord,
   WithdrawalRecord,
 } from '../types';
 import { ReceivingAccountsCard } from './ReceivingAccountsCard';
@@ -29,6 +30,7 @@ interface PaymentsSectionProps {
   clients: ClientRecord[];
   receivingAccounts: ReceivingAccountRecord[];
   withdrawals: WithdrawalRecord[];
+  storeCheckouts: StoreCheckoutRecord[];
   onCreatePayment: (input: PaymentInput) => Promise<void>;
   onUpdatePayment: (id: string, input: PaymentInput) => Promise<void>;
   onDeletePayment: (id: string) => Promise<void>;
@@ -39,6 +41,7 @@ interface PaymentsSectionProps {
   onCreateWithdrawal: (input: WithdrawalInput) => Promise<void>;
   onCompleteWithdrawal: (id: string, notes: string) => Promise<void>;
   onDeleteWithdrawal: (id: string) => Promise<void>;
+  onSaveStoreCheckout: (input: StoreCheckoutInput) => Promise<void>;
 }
 
 const PAY_STATUS_COLOR: Record<PaymentStatus, string> = {
@@ -54,6 +57,7 @@ export function PaymentsSection({
   clients,
   receivingAccounts,
   withdrawals,
+  storeCheckouts,
   onCreatePayment,
   onUpdatePayment,
   onDeletePayment,
@@ -64,6 +68,7 @@ export function PaymentsSection({
   onCreateWithdrawal,
   onCompleteWithdrawal,
   onDeleteWithdrawal,
+  onSaveStoreCheckout,
 }: PaymentsSectionProps) {
   const [filter, setFilter] = useState<'all' | PaymentStatus>('all');
   const [modalOpen, setModalOpen] = useState(false);
@@ -229,10 +234,13 @@ export function PaymentsSection({
 
       <ReceivingAccountsCard
         accounts={receivingAccounts}
+        sites={sites}
+        storeCheckouts={storeCheckouts}
         onCreate={onCreateReceivingAccount}
         onUpdate={onUpdateReceivingAccount}
         onSetDefault={onSetDefaultReceivingAccount}
         onDelete={onDeleteReceivingAccount}
+        onSaveStoreCheckout={onSaveStoreCheckout}
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

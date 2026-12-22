@@ -15,6 +15,7 @@ export const COVER_PRESETS = [
 
 export const SITE_CATEGORIES = [
   'Apple (iOS) e iPhones',
+  'Moda Feminina e Vestidos',
   'iPhones Lacrados',
   'iPhones Seminovos',
   'Venda e Assistência Apple',
@@ -70,6 +71,21 @@ export const ACCENT_COLORS = [
 export const DEVICE_BRANDS: DeviceBrand[] = ['iOS'];
 
 export const STORAGE_OPTIONS = ['64GB', '128GB', '256GB', '512GB', '1TB'];
+
+export const PAYMENT_LINK_PLATFORMS = [
+  'Mercado Pago',
+  'InfinitePay',
+  'PagBank (PagSeguro)',
+  'Asaas',
+  'Stripe',
+  'Pagar.me',
+  'SumUp',
+  'Kiwify',
+  'Kirvano',
+  'Appmax',
+  'PicPay',
+  'Outra plataforma',
+];
 
 export const RECEIVING_INSTITUTIONS = [
   'Nubank',
