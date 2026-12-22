@@ -784,7 +784,11 @@ function IphoneStorefrontInner({
             ) : (
               <div className="overflow-hidden rounded-2xl border border-[#2C2820] bg-[#141411] aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
                 <ImageWithFallback
-                  src={site.coverImage || ASSET_IMAGES.electronicsHero}
+                  src={
+                    site.slug === 'bielcell' || site.slug === 'bielcell-oficial'
+                      ? '/assets/aistudio/AISelect_20261222_160626_Instagram_156869e2.jpg'
+                      : site.coverImage || ASSET_IMAGES.electronicsHero
+                  }
                   alt={`Vitrine de ${site.name}`}
                   className="w-full h-full object-cover"
                   fallbackLabel={site.name}
