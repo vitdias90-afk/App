@@ -26,6 +26,8 @@ const APPS_SHOWCASE_IMAGE = '/src/assets/images/mentoria_apps_showcase_179800933
 
 const WHATSAPP_NUMBER = '5521997857815';
 const INSTAGRAM_HANDLE = '@segredodosdevs';
+const ESSENCIAL_97_CHECKOUT_URL =
+  'https://pay.cakto.com.br/595d8tr_1537181?sck=pagina-de-vendas';
 const MENTORIA_297_CHECKOUT_URL =
   'https://pay.cakto.com.br/cr5z3tj_1535772?sck=pagina-de-vendas';
 
@@ -332,6 +334,7 @@ const PLANS = [
     ],
     cta: 'Garantir Acesso Essencial',
     featured: false,
+    checkoutUrl: ESSENCIAL_97_CHECKOUT_URL,
   },
   {
     id: 'mentoria',
@@ -856,7 +859,7 @@ export function TechMentorshipPage() {
                     href="/guia-termux"
                     className="text-[#A3A8B5] hover:text-white underline underline-offset-4 transition-colors"
                   >
-                    Todos os 7 PDFs e comandos
+                    Guia unificado + comandos (PT / ES)
                   </a>
                 </div>
               </div>
