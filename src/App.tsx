@@ -28,6 +28,7 @@ import { PlansSection } from './components/PlansSection';
 import { PublicStorefront } from './components/PublicStorefront';
 import { SiteEditorModal } from './components/SiteEditorModal';
 import { SitesSection } from './components/SitesSection';
+import { TechMentorshipPage } from './components/TechMentorshipPage';
 import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
 import { auth, googleProvider, testConnection } from './lib/firebase';
 import { getDefaultPublicSlug } from './lib/formatters';
@@ -114,6 +115,20 @@ const SECTION_TITLES: Record<AdminSection, string> = {
 const THEME_STORAGE_KEY = 'vitrinegestor_theme';
 
 const DEFAULT_PUBLIC_SLUG = getDefaultPublicSlug();
+
+const MENTORSHIP_SLUGS = new Set([
+  'mentoria',
+  'codigozero',
+  'codigo-zero',
+  'segredodosdevs',
+  'segredo-dos-devs',
+  'curso',
+]);
+
+function isMentorshipSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return MENTORSHIP_SLUGS.has(slug.trim().toLowerCase());
+}
 
 function resolvePublicSlugFromLocation(): string | null {
   const params = new URLSearchParams(window.location.search);
@@ -216,7 +231,10 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (!publicSlug) return;
+    if (!publicSlug || isMentorshipSlug(publicSlug)) {
+      setPublicLoading(false);
+      return;
+    }
     let active = true;
     setPublicLoading(true);
     fetchPublicSite(publicSlug)
@@ -579,6 +597,9 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isMentorshipSlug(publicSlug)) {
+      return <TechMentorshipPage />;
+    }
     if (publicLoading) {
       return (
         <div className="min-h-screen bg-[#070706] text-zinc-300 flex flex-col items-center justify-center gap-3">

@@ -50,6 +50,9 @@ export function getDefaultPublicSlug(): string {
     if (host.includes('doceflor') || host.includes('shana') || host.includes('nanna')) {
       return 'doceflorloja';
     }
+    if (host.includes('codigozero') || host.includes('segredodosdevs') || host.includes('mentoria')) {
+      return 'mentoria';
+    }
   }
   return 'nexusprime';
 }
@@ -63,6 +66,12 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   'loja-nanna': 'https://doceflorloja.vercel.app',
   lojashana: 'https://doceflorloja.vercel.app',
   'loja-shana': 'https://doceflorloja.vercel.app',
+  mentoria: 'https://segredodosdevs.vercel.app',
+  codigozero: 'https://segredodosdevs.vercel.app',
+  'codigo-zero': 'https://segredodosdevs.vercel.app',
+  segredodosdevs: 'https://segredodosdevs.vercel.app',
+  'segredo-dos-devs': 'https://segredodosdevs.vercel.app',
+  curso: 'https://segredodosdevs.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 

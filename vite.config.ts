@@ -204,6 +204,94 @@ export default defineConfig(() => {
               bielcellHtml,
               'utf-8',
             );
+
+            const mentoriaTitle = 'Código Zero Mentoria — Sites, Apps e Termux pelo Celular';
+            const mentoriaDescription =
+              'Aprenda do zero pelo celular a dominar o Termux, criar sites, painéis admin e apps até a Play Store, usar GitHub e Vercel grátis, estudar defesa contra phishing e vender com marketing digital.';
+            const mentoriaImage = 'https://segredodosdevs.vercel.app/og-mentoria.jpg';
+            const mentoriaUrl = 'https://segredodosdevs.vercel.app/';
+            const mentoriaJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Course',
+                name: 'Código Zero Mentoria',
+                url: mentoriaUrl,
+                inLanguage: 'pt-BR',
+                description: mentoriaDescription,
+                image: mentoriaImage,
+              },
+              null,
+              2,
+            );
+
+            const mentoriaHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${mentoriaTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${mentoriaDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#12141A" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${mentoriaUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="Código Zero Mentoria" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${mentoriaUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${mentoriaTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${mentoriaDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${mentoriaImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1200" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="675" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="Código Zero Mentoria — desenvolvimento de sites e aplicativos pelo celular" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${mentoriaTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${mentoriaDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${mentoriaImage}" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${mentoriaJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-mentoria.html'),
+              mentoriaHtml,
+              'utf-8',
+            );
           }
         },
       },

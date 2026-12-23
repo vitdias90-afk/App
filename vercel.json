@@ -30,6 +30,20 @@
       "dest": "/index-bielcell.html"
     },
     {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(codigozero|segredodosdevs|mentoria).*"
+        }
+      ],
+      "dest": "/index-mentoria.html"
+    },
+    {
+      "src": "^/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso)/?$",
+      "dest": "/index-mentoria.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -51,6 +65,16 @@
         }
       ],
       "dest": "/index-bielcell.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(codigozero|segredodosdevs|mentoria).*"
+        }
+      ],
+      "dest": "/index-mentoria.html"
     },
     {
       "src": "/(.*)",

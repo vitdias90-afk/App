@@ -7,6 +7,8 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-fashion-display: "Outfit", "DM Sans", ui-sans-serif, sans-serif;
   --font-fashion-serif: "Playfair Display", Georgia, serif;
+  --font-mentoria-display: "Oswald", "Barlow", ui-sans-serif, sans-serif;
+  --font-mentoria-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
