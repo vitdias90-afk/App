@@ -1,0 +1,323 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7583 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTORIA \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Guia: Dom\355nio, DNS & SEO) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Coloque o Site do Cliente com Dom\355nio Pr\363prio e no Google) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Aprenda a apontar DNS na Vercel, ativar HTTPS, configurar pr\351vias para WhatsApp/Instagram, sitemap e) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (otimizar velocidade.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (QUANTO MAIS PROFISSIONAL A ENTREGA, MAIOR O VALOR QUE VOC\312 COBRA) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Sair de "sualoja.vercel.app" para "sualoja.com.br" com cadeado HTTPS, pr\351via bonita no WhatsApp e indexa\347\343o no Google) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (transforma um site simples em entrega profissional.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASSO A PASSO: CONECTANDO DOM\315NIO PR\323PRIO NA VERCEL) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Adicionar o dom\355nio no painel da Vercel) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Acesse vercel.com > seu projeto > Settings > Domains e adicione os dois formatos:) Tj ET
+45.00 521.59 m 550.28 521.59 l 551.94 521.59 553.28 522.93 553.28 524.59 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 524.59 l 42.00 522.93 43.34 521.59 45.00 521.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (1. sualoja.com.br      \(dom\355nio principal / raiz\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 531.89 Tm (2. www.sualoja.com.br  \(recomendado: redirecionar para o principal\)) Tj ET
+44.50 497.59 m 59.50 497.59 l 60.88 497.59 62.00 498.71 62.00 500.09 c 62.00 510.09 l 62.00 511.47 60.88 512.59 59.50 512.59 c 44.50 512.59 l 43.12 512.59 42.00 511.47 42.00 510.09 c 42.00 500.09 l 42.00 498.71 43.12 497.59 44.50 497.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 501.79 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 501.39 Tm (Criar os registros DNS no registrador \(Registro.br, Hostinger, etc.\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 487.09 Tm (Apague registros A ou CNAME antigos que conflitem e adicione exatamente estes:) Tj ET
+45.00 444.09 m 550.28 444.09 l 551.94 444.09 553.28 445.43 553.28 447.09 c 553.28 476.99 l 553.28 478.65 551.94 479.99 550.28 479.99 c 45.00 479.99 l 43.34 479.99 42.00 478.65 42.00 476.99 c 42.00 447.09 l 42.00 445.43 43.34 444.09 45.00 444.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 464.59 Tm (Tipo: A      | Nome: @    | Valor: 76.76.21.21) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 454.39 Tm (Tipo: CNAME  | Nome: www  | Valor: cname.vercel-dns.com) Tj ET
+44.50 420.09 m 59.50 420.09 l 60.88 420.09 62.00 421.21 62.00 422.59 c 62.00 432.59 l 62.00 433.97 60.88 435.09 59.50 435.09 c 44.50 435.09 l 43.12 435.09 42.00 433.97 42.00 432.59 c 42.00 422.59 l 42.00 421.21 43.12 420.09 44.50 420.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 424.29 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 423.89 Tm (Testar a propaga\347\343o do DNS e o cadeado HTTPS pelo Termux) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 409.59 Tm (Pode levar de 5 minutos at\351 24 horas para propagar em todo o Brasil.) Tj ET
+45.00 346.19 m 550.28 346.19 l 551.94 346.19 553.28 347.53 553.28 349.19 c 553.28 399.49 l 553.28 401.15 551.94 402.49 550.28 402.49 c 45.00 402.49 l 43.34 402.49 42.00 401.15 42.00 399.49 c 42.00 349.19 l 42.00 347.53 43.34 346.19 45.00 346.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 387.09 Tm (# Conferir se o site responde HTTP 200 com HTTPS ativo:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 376.89 Tm (curl -I https://sualoja.com.br) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 366.69 Tm (# Conferir redirecionamento de www:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 356.49 Tm (curl -I https://www.sualoja.com.br) Tj ET
+44.50 322.19 m 59.50 322.19 l 60.88 322.19 62.00 323.31 62.00 324.69 c 62.00 334.69 l 62.00 336.07 60.88 337.19 59.50 337.19 c 44.50 337.19 l 43.12 337.19 42.00 336.07 42.00 334.69 c 42.00 324.69 l 42.00 323.31 43.12 322.19 44.50 322.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 326.39 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 325.99 Tm (Verificar se o IP responde corretamente \(opcional\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 311.69 Tm (Se o comando dig n\343o existir, instale com pkg install -y dnsutils.) Tj ET
+45.00 258.49 m 550.28 258.49 l 551.94 258.49 553.28 259.83 553.28 261.49 c 553.28 301.59 l 553.28 303.25 551.94 304.59 550.28 304.59 c 45.00 304.59 l 43.34 304.59 42.00 303.25 42.00 301.59 c 42.00 261.49 l 42.00 259.83 43.34 258.49 45.00 258.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 289.19 Tm (pkg install -y dnsutils) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 278.99 Tm (dig +short sualoja.com.br A) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 268.79 Tm (# Resposta esperada: 76.76.21.21) Tj ET
+45.00 199.29 m 550.28 199.29 l 551.94 199.29 553.28 200.63 553.28 202.29 c 553.28 246.49 l 553.28 248.15 551.94 249.49 550.28 249.49 c 45.00 249.49 l 43.34 249.49 42.00 248.15 42.00 246.49 c 42.00 202.29 l 42.00 200.63 43.34 199.29 45.00 199.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 232.99 Tm (Certificado SSL \(cadeado verde\) \351 autom\341tico na Vercel) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 220.99 Tm (Assim que o DNS apontar corretamente, a Vercel emite e renova o certificado HTTPS gratuito sem voc\352 precisar mexer em) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 210.39 Tm (mais nada.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Dom\355nio, DNS & SEO T\351cnico \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5821 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTORIA) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 469.86 816.89 Tm (SEO E REDES SOCIAIS) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Meta Tags, OpenGraph e Dados Estruturados) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Configure o <head> do index.html para o Google entender seu site e o WhatsApp exibir a capa certa.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Meta tags essenciais de SEO e idioma) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Use <html lang="pt-BR"> e t\355tulos claros \(50-60 caracteres\) + descri\347\343o \(140-160 caracteres\).) Tj ET
+45.00 647.99 m 550.28 647.99 l 551.94 647.99 553.28 649.33 553.28 650.99 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 650.99 l 42.00 649.33 43.34 647.99 45.00 647.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (<title>Nome da Loja | Produtos em Cidade - UF</title>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (<meta name="description" content="Cat\341logo oficial em Cidade. Fa\347a seu pedido pelo WhatsApp." />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (<link rel="canonical" href="https://sualoja.com.br/" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (<meta name="robots" content="index, follow" />) Tj ET
+44.50 623.99 m 59.50 623.99 l 60.88 623.99 62.00 625.11 62.00 626.49 c 62.00 636.49 l 62.00 637.87 60.88 638.99 59.50 638.99 c 44.50 638.99 l 43.12 638.99 42.00 637.87 42.00 636.49 c 42.00 626.49 l 42.00 625.11 43.12 623.99 44.50 623.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 628.19 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 627.79 Tm (OpenGraph \(pr\351via ao compartilhar no WhatsApp / Instagram / Facebook\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 613.49 Tm (A imagem og:image precisa ter URL completa com HTTPS e tamanho ideal de 1200x630 px.) Tj ET
+45.00 519.49 m 550.28 519.49 l 551.94 519.49 553.28 520.83 553.28 522.49 c 553.28 603.39 l 553.28 605.05 551.94 606.39 550.28 606.39 c 45.00 606.39 l 43.34 606.39 42.00 605.05 42.00 603.39 c 42.00 522.49 l 42.00 520.83 43.34 519.49 45.00 519.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 590.99 Tm (<meta property="og:type" content="website" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (<meta property="og:locale" content="pt_BR" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (<meta property="og:title" content="Nome da Loja | Cat\341logo Oficial" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (<meta property="og:description" content="Confira ofertas e pe\347a pelo WhatsApp." />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 550.19 Tm (<meta property="og:url" content="https://sualoja.com.br/" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 539.99 Tm (<meta property="og:image" content="https://sualoja.com.br/og-cover.jpg" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 529.79 Tm (<meta name="twitter:card" content="summary_large_image" />) Tj ET
+44.50 495.49 m 59.50 495.49 l 60.88 495.49 62.00 496.61 62.00 497.99 c 62.00 507.99 l 62.00 509.37 60.88 510.49 59.50 510.49 c 44.50 510.49 l 43.12 510.49 42.00 509.37 42.00 507.99 c 42.00 497.99 l 42.00 496.61 43.12 495.49 44.50 495.49 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 499.69 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 499.29 Tm (Conferir se a imagem de capa est\341 acess\355vel publicamente) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 484.99 Tm (Se n\343o retornar "HTTP/2 200" e "image/jpeg" \(ou png\), a pr\351via n\343o aparece no WhatsApp.) Tj ET
+45.00 452.19 m 550.28 452.19 l 551.94 452.19 553.28 453.53 553.28 455.19 c 553.28 474.89 l 553.28 476.55 551.94 477.89 550.28 477.89 c 45.00 477.89 l 43.34 477.89 42.00 476.55 42.00 474.89 c 42.00 455.19 l 42.00 453.53 43.34 452.19 45.00 452.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 462.49 Tm (curl -I https://sualoja.com.br/og-cover.jpg) Tj ET
+45.00 392.99 m 550.28 392.99 l 551.94 392.99 553.28 394.33 553.28 395.99 c 553.28 440.19 l 553.28 441.85 551.94 443.19 550.28 443.19 c 45.00 443.19 l 43.34 443.19 42.00 441.85 42.00 440.19 c 42.00 395.99 l 42.00 394.33 43.34 392.99 45.00 392.99 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 426.69 Tm (Cache do WhatsApp quando voc\352 troca a imagem) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 414.69 Tm (Se atualizou og-cover.jpg e ainda mostra a antiga, mude o nome do arquivo \(ex: og-cover-v2.jpg\) no index.html e fa\347a novo) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 404.09 Tm (deploy.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Dom\355nio, DNS & SEO T\351cnico \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6315 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTORIA) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 468.88 816.89 Tm (GOOGLE E ROTAS SPA) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Sitemap, Robots.txt e Corre\347\343o de Erro 404) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Ajude o Google a encontrar suas p\341ginas e garanta que rotas React n\343o quebrem ao recarregar.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Criar public/robots.txt) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Autoriza os buscadores a ler o site e aponta onde est\341 o sitemap.) Tj ET
+45.00 637.79 m 550.28 637.79 l 551.94 637.79 553.28 639.13 553.28 640.79 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 640.79 l 42.00 639.13 43.34 637.79 45.00 637.79 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (cat << 'EOF' > public/robots.txt) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (User-agent: *) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (Allow: /) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (Sitemap: https://sualoja.com.br/sitemap.xml) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (EOF) Tj ET
+44.50 613.79 m 59.50 613.79 l 60.88 613.79 62.00 614.91 62.00 616.29 c 62.00 626.29 l 62.00 627.67 60.88 628.79 59.50 628.79 c 44.50 628.79 l 43.12 628.79 42.00 627.67 42.00 626.29 c 42.00 616.29 l 42.00 614.91 43.12 613.79 44.50 613.79 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 617.99 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 617.59 Tm (Criar public/sitemap.xml) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 603.29 Tm (Liste as URLs p\372blicas importantes \(nunca inclua /admin no sitemap!\).) Tj ET
+45.00 509.29 m 550.28 509.29 l 551.94 509.29 553.28 510.63 553.28 512.29 c 553.28 593.19 l 553.28 594.85 551.94 596.19 550.28 596.19 c 45.00 596.19 l 43.34 596.19 42.00 594.85 42.00 593.19 c 42.00 512.29 l 42.00 510.63 43.34 509.29 45.00 509.29 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (cat << 'EOF' > public/sitemap.xml) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (<?xml version="1.0" encoding="UTF-8"?>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 550.19 Tm (  <url><loc>https://sualoja.com.br/</loc><priority>1.0</priority></url>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 539.99 Tm (  <url><loc>https://sualoja.com.br/sobre</loc><priority>0.8</priority></url>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 529.79 Tm (</urlset>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 519.59 Tm (EOF) Tj ET
+44.50 485.29 m 59.50 485.29 l 60.88 485.29 62.00 486.41 62.00 487.79 c 62.00 497.79 l 62.00 499.17 60.88 500.29 59.50 500.29 c 44.50 500.29 l 43.12 500.29 42.00 499.17 42.00 497.79 c 42.00 487.79 l 42.00 486.41 43.12 485.29 44.50 485.29 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 489.49 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 489.09 Tm (Evitar erro 404 ao recarregar rotas React \(vercel.json\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 474.79 Tm (Redireciona rotas internas para index.html mantendo arquivos reais \(PDF, imagens\) intactos.) Tj ET
+45.00 401.19 m 550.28 401.19 l 551.94 401.19 553.28 402.53 553.28 404.19 c 553.28 464.69 l 553.28 466.35 551.94 467.69 550.28 467.69 c 45.00 467.69 l 43.34 467.69 42.00 466.35 42.00 464.69 c 42.00 404.19 l 42.00 402.53 43.34 401.19 45.00 401.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 452.29 Tm ({) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 442.09 Tm (  "rewrites": [) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 431.89 Tm (    { "source": "/\(.*\)", "destination": "/index.html" }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 421.69 Tm (  ]) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 411.49 Tm (}) Tj ET
+44.50 377.19 m 59.50 377.19 l 60.88 377.19 62.00 378.31 62.00 379.69 c 62.00 389.69 l 62.00 391.07 60.88 392.19 59.50 392.19 c 44.50 392.19 l 43.12 392.19 42.00 391.07 42.00 389.69 c 42.00 379.69 l 42.00 378.31 43.12 377.19 44.50 377.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 381.39 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 380.99 Tm (Cadastrar no Google Search Console) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 366.69 Tm (Passos gratuitos em search.google.com/search-console:) Tj ET
+45.00 313.49 m 550.28 313.49 l 551.94 313.49 553.28 314.83 553.28 316.49 c 553.28 356.59 l 553.28 358.25 551.94 359.59 550.28 359.59 c 45.00 359.59 l 43.34 359.59 42.00 358.25 42.00 356.59 c 42.00 316.49 l 42.00 314.83 43.34 313.49 45.00 313.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 344.19 Tm (1. Adicionar propriedade -> informe https://sualoja.com.br) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 333.99 Tm (2. Valide por registro TXT no DNS \(ou meta tag HTML no index.html\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 323.79 Tm (3. Menu Sitemaps -> envie "sitemap.xml" e clique em Enviar) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Dom\355nio, DNS & SEO T\351cnico \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 8467 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTORIA) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 441.35 816.89 Tm (PERFORMANCE E CHECKLIST) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Velocidade, Imagens Leves e Checklist de Lan\347amento) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Sites lentos perdem clientes no 4G. Otimize antes de entregar para o cliente final.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (12) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Conferir tamanho dos arquivos da pasta dist/ e build) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Arquivos JS/imagens pesados atrasam o carregamento no celular.) Tj ET
+45.00 647.99 m 550.28 647.99 l 551.94 647.99 553.28 649.33 553.28 650.99 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 650.99 l 42.00 649.33 43.34 647.99 45.00 647.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (npm run build) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (du -sh dist/* dist/assets/*) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 668.49 Tm (# Teste r\341pido de resposta HTTPS e tempo total:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (curl -o /dev/null -s -w "HTTP %{http_code} | Tempo: %{time_total}s\\n" https://sualoja.com.br) Tj ET
+44.50 623.99 m 59.50 623.99 l 60.88 623.99 62.00 625.11 62.00 626.49 c 62.00 636.49 l 62.00 637.87 60.88 638.99 59.50 638.99 c 44.50 638.99 l 43.12 638.99 42.00 637.87 42.00 636.49 c 42.00 626.49 l 42.00 625.11 43.12 623.99 44.50 623.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 628.19 Tm (13) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 627.79 Tm (Boas pr\341ticas r\341pidas de imagem no React) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 613.49 Tm (Prefira formato WebP, defina width/height e carregue imagens fora da tela sob demanda.) Tj ET
+45.00 580.69 m 550.28 580.69 l 551.94 580.69 553.28 582.03 553.28 583.69 c 553.28 603.39 l 553.28 605.05 551.94 606.39 550.28 606.39 c 45.00 606.39 l 43.34 606.39 42.00 605.05 42.00 603.39 c 42.00 583.69 l 42.00 582.03 43.34 580.69 45.00 580.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 590.99 Tm (<img src="/produto.webp" alt="Camiseta preta" width="400" height="400" loading="lazy" />) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 558.69 Tm (Checklist Final de Dom\355nio & SEO) Tj ET
+45.20 539.19 m 52.30 539.19 l 52.96 539.19 53.50 539.73 53.50 540.39 c 53.50 547.49 l 53.50 548.15 52.96 548.69 52.30 548.69 c 45.20 548.69 l 44.54 548.69 44.00 548.15 44.00 547.49 c 44.00 540.39 l 44.00 539.73 44.54 539.19 45.20 539.19 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 540.69 Tm (Dom\355nio raiz e www apontados e validados no painel da Vercel) Tj ET
+45.20 521.69 m 52.30 521.69 l 52.96 521.69 53.50 522.23 53.50 522.89 c 53.50 529.99 l 53.50 530.65 52.96 531.19 52.30 531.19 c 45.20 531.19 l 44.54 531.19 44.00 530.65 44.00 529.99 c 44.00 522.89 l 44.00 522.23 44.54 521.69 45.20 521.69 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 523.19 Tm (Cadeado HTTPS ativo e HTTP redirecionando automaticamente para HTTPS) Tj ET
+45.20 504.19 m 52.30 504.19 l 52.96 504.19 53.50 504.73 53.50 505.39 c 53.50 512.49 l 53.50 513.15 52.96 513.69 52.30 513.69 c 45.20 513.69 l 44.54 513.69 44.00 513.15 44.00 512.49 c 44.00 505.39 l 44.00 504.73 44.54 504.19 45.20 504.19 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 505.69 Tm (Title, meta description, canonical e OpenGraph \(1200x630\) testados) Tj ET
+45.20 486.69 m 52.30 486.69 l 52.96 486.69 53.50 487.23 53.50 487.89 c 53.50 494.99 l 53.50 495.65 52.96 496.19 52.30 496.19 c 45.20 496.19 l 44.54 496.19 44.00 495.65 44.00 494.99 c 44.00 487.89 l 44.00 487.23 44.54 486.69 45.20 486.69 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 488.19 Tm (public/robots.txt e public/sitemap.xml abrindo com status 200) Tj ET
+45.20 469.19 m 52.30 469.19 l 52.96 469.19 53.50 469.73 53.50 470.39 c 53.50 477.49 l 53.50 478.15 52.96 478.69 52.30 478.69 c 45.20 478.69 l 44.54 478.69 44.00 478.15 44.00 477.49 c 44.00 470.39 l 44.00 469.73 44.54 469.19 45.20 469.19 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 470.69 Tm (vercel.json configurado para rotas internas n\343o retornarem erro 404) Tj ET
+45.20 451.69 m 52.30 451.69 l 52.96 451.69 53.50 452.23 53.50 452.89 c 53.50 459.99 l 53.50 460.65 52.96 461.19 52.30 461.19 c 45.20 461.19 l 44.54 461.19 44.00 460.65 44.00 459.99 c 44.00 452.89 l 44.00 452.23 44.54 451.69 45.20 451.69 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 453.19 Tm (Propriedade verificada no Google Search Console e sitemap enviado) Tj ET
+45.20 434.19 m 52.30 434.19 l 52.96 434.19 53.50 434.73 53.50 435.39 c 53.50 442.49 l 53.50 443.15 52.96 443.69 52.30 443.69 c 45.20 443.69 l 44.54 443.69 44.00 443.15 44.00 442.49 c 44.00 435.39 l 44.00 434.73 44.54 434.19 45.20 434.19 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 435.69 Tm (Nota conferida no pagespeed.web.dev \(mobile\) sem imagens gigantes) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 410.19 Tm (Erros Mais Comuns e Solu\347\365es) Tj ET
+45.00 356.19 m 550.28 356.19 l 551.94 356.19 553.28 357.53 553.28 359.19 c 553.28 398.19 l 553.28 399.85 551.94 401.19 550.28 401.19 c 45.00 401.19 l 43.34 401.19 42.00 399.85 42.00 398.19 c 42.00 359.19 l 42.00 357.53 43.34 356.19 45.00 356.19 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 386.69 Tm (Dom\355nio fica "Invalid Configuration" na Vercel) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 374.69 Tm (Remova registros A/AAAA antigos do registrador e confirme apenas A @ -> 76.76.21.21 e CNAME www ->) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 364.69 Tm (cname.vercel-dns.com.) Tj ET
+45.00 315.19 m 550.28 315.19 l 551.94 315.19 553.28 316.53 553.28 318.19 c 553.28 347.19 l 553.28 348.85 551.94 350.19 550.28 350.19 c 45.00 350.19 l 43.34 350.19 42.00 348.85 42.00 347.19 c 42.00 318.19 l 42.00 316.53 43.34 315.19 45.00 315.19 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 335.69 Tm (Pr\351via do WhatsApp n\343o exibe imagem) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 323.69 Tm (Use URL absoluta https://... em og:image, mantenha arquivo abaixo de 300 KB \(JPEG/PNG\) e verifique se retorna HTTP 200.) Tj ET
+45.50 241.19 m 549.78 241.19 l 551.71 241.19 553.28 242.76 553.28 244.69 c 553.28 301.69 l 553.28 303.62 551.71 305.19 549.78 305.19 c 45.50 305.19 l 43.57 305.19 42.00 303.62 42.00 301.69 c 42.00 244.69 l 42.00 242.76 43.57 241.19 45.50 241.19 c h
+0.071 0.078 0.102 rg f
+42.00 302.39 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 283.19 Tm (Entregue sites profissionais que ranqueiam e vendem todo dia) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 268.19 Tm (Na C\363digo Zero Mentoria voc\352 aprende Termux, Git, lojas reais, Firebase, apps e seguran\347a defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 253.19 Tm (Acesse: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Dom\355nio, DNS & SEO T\351cnico \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Guia Dom\355nio, DNS & SEO T\351cnico) /Author (CÛdigo Zero Mentoria) /Subject (Guia Pr·tico) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000008044 00000 n 
+0000008207 00000 n 
+0000014080 00000 n 
+0000014243 00000 n 
+0000020610 00000 n 
+0000020774 00000 n 
+0000029294 00000 n 
+0000029459 00000 n 
+0000029537 00000 n 
+0000029661 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+29712
+%%EOF

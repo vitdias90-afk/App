@@ -26,6 +26,8 @@ const APPS_SHOWCASE_IMAGE = '/src/assets/images/mentoria_apps_showcase_179800933
 
 const WHATSAPP_NUMBER = '5521997857815';
 const INSTAGRAM_HANDLE = '@segredodosdevs';
+const MENTORIA_297_CHECKOUT_URL =
+  'https://pay.cakto.com.br/cr5z3tj_1535772?sck=pagina-de-vendas';
 
 function waUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -182,6 +184,23 @@ const PROFILES = [
       'Você não precisa esperar comprar um notebook para aprender computação de verdade e publicar seu primeiro site.',
     recommendation:
       'Comece pela Trilha 01 (Termux do Zero) + Trilha 02 (GitHub e Vercel) e coloque sua primeira vitrine no ar em poucos dias.',
+    highlights: [
+      {
+        label: 'Comandos guiados no Termux',
+        detail:
+          'Instalação completa (Node.js, Git, SSH, nano), criação de projeto React/Vite, preview local e deploy automático no GitHub e Vercel.',
+      },
+      {
+        label: 'Aplicativos para Play Store',
+        detail:
+          'Transforme sites em apps Android reais com Capacitor, gere APK de teste e arquivo .aab assinado na nuvem via GitHub Actions.',
+      },
+      {
+        label: 'Painéis de vendas e admin',
+        detail:
+          'Monte lojas com carrinho no WhatsApp e painel com login para gerenciar produtos, pedidos, clientes, planos e cobranças.',
+      },
+    ],
   },
   {
     id: 'travado',
@@ -190,6 +209,23 @@ const PROFILES = [
       'Conteúdo solto ensina comandos desconexos. Aqui cada módulo termina em um projeto real rodando em link público.',
     recommendation:
       'Avance direto para a Trilha 03 (Sites e Vitrines Reais) e Trilha 04 (Painéis Admin) seguindo um roteiro passo a passo.',
+    highlights: [
+      {
+        label: 'Fluxo completo de comandos',
+        detail:
+          'Entenda para que serve cada comando (git branch, merge, build, rules e DNS) em vez de copiar sem saber corrigir erros.',
+      },
+      {
+        label: 'Do site ao app publicado',
+        detail:
+          'Empacote seu catálogo como PWA instalável ou aplicativo Android nativo com checklist de aprovação da Google Play Store.',
+      },
+      {
+        label: 'Painéis de gestão prontos',
+        detail:
+          'Integração com Firebase Auth e Firestore em tempo real para cadastrar itens, acompanhar vendas e controlar clientes.',
+      },
+    ],
   },
   {
     id: 'marketing',
@@ -198,6 +234,23 @@ const PROFILES = [
       'Pare de depender de terceiros e ferramentas caras. Domine a parte técnica para lançar páginas e vender soluções completas.',
     recommendation:
       'Combine a Trilha 06 (Automação) com a Trilha 08 (Marketing Digital Tech) para aumentar sua margem e fechar contratos maiores.',
+    highlights: [
+      {
+        label: 'Páginas e SEO sob controle',
+        detail:
+          'Comandos para domínio próprio, HTTPS, prévia OpenGraph no WhatsApp/Instagram, sitemap e carregamento rápido no 4G.',
+      },
+      {
+        label: 'Apps próprios para clientes',
+        detail:
+          'Ofereça catálogo em formato de aplicativo Android pronto para publicar na Play Store e aumente o ticket de cada contrato.',
+      },
+      {
+        label: 'Painéis de vendas recorrentes',
+        detail:
+          'Entregue vitrines com checkout no WhatsApp e painel administrativo completo para o lojista atualizar preços e acompanhar pedidos.',
+      },
+    ],
   },
   {
     id: 'seguranca',
@@ -206,6 +259,23 @@ const PROFILES = [
       'Entenda como falhas e engenharia social funcionam na prática para proteger seus próprios clientes e sistemas com responsabilidade.',
     recommendation:
       'Foque na Trilha 07 (Phishing Ético & Defesa) em laboratório controlado e integre auditoria de segurança em toda entrega.',
+    highlights: [
+      {
+        label: 'Comandos de auditoria defensiva',
+        detail:
+          'Verificação de pacotes (npm audit), proteção de arquivos .env fora do Git, cabeçalhos HTTP na Vercel e checagem DNS.',
+      },
+      {
+        label: 'Publicação segura na Play Store',
+        detail:
+          'Assinatura digital (.keystore) protegida em GitHub Secrets, build isolado na nuvem e checklist de privacidade e dados.',
+      },
+      {
+        label: 'Painéis admin blindados',
+        detail:
+          'Controle de acesso com autenticação, regras fechadas no Firestore, SPF/DMARC contra falsificação de e-mail e 2FA nas contas.',
+      },
+    ],
   },
 ];
 
@@ -281,6 +351,7 @@ const PLANS = [
     ],
     cta: 'Entrar na Mentoria Completa',
     featured: true,
+    checkoutUrl: MENTORIA_297_CHECKOUT_URL,
   },
 ];
 
@@ -766,6 +837,28 @@ export function TechMentorshipPage() {
                   </div>
                 </div>
                 <p className="mt-3 text-xs text-[#9CA3AF]">{activeTerminal.caption}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium">
+                  <a
+                    href="/guia-termux-codigo-zero.pdf"
+                    download="Guia-Termux-Codigo-Zero.pdf"
+                    className="text-[#D8B45A] hover:text-[#E5C978] underline underline-offset-4 transition-colors"
+                  >
+                    PDF Termux & Sites
+                  </a>
+                  <a
+                    href="/guia-app-playstore-codigo-zero.pdf"
+                    download="Guia-Apps-PlayStore-Codigo-Zero.pdf"
+                    className="text-[#D8B45A] hover:text-[#E5C978] underline underline-offset-4 transition-colors"
+                  >
+                    PDF Apps & Play Store
+                  </a>
+                  <a
+                    href="/guia-termux"
+                    className="text-[#A3A8B5] hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    Todos os 7 PDFs e comandos
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-6">
@@ -888,22 +981,46 @@ export function TechMentorshipPage() {
               })}
             </div>
 
-            <div className="p-6 rounded-[6px] bg-[#161922] border border-[#2D323E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold text-[#D8B45A] mb-1">
-                  Caminho recomendado para o seu perfil
-                </p>
-                <p className="text-sm sm:text-[15px] text-[#E5E7EB]">
-                  {activeProfile.recommendation}
-                </p>
+            <div className="p-6 sm:p-7 rounded-[6px] bg-[#161922] border border-[#2D323E] space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#252A36]">
+                <div>
+                  <p className="text-xs font-semibold text-[#D8B45A] mb-1">
+                    Caminho recomendado para o seu perfil
+                  </p>
+                  <p className="text-sm sm:text-[15px] text-[#E5E7EB]">
+                    {activeProfile.recommendation}
+                  </p>
+                </div>
+                <a
+                  href="#planos"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#14151A] bg-[#D8B45A] hover:bg-[#E5C978] rounded-[4px] whitespace-nowrap shrink-0 transition-colors"
+                >
+                  Ver planos
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
-              <a
-                href="#planos"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#14151A] bg-[#D8B45A] hover:bg-[#E5C978] rounded-[4px] whitespace-nowrap shrink-0"
-              >
-                Ver planos
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {activeProfile.highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-4 rounded-[4px] bg-[#12141A] border border-[#262B37]"
+                  >
+                    <div className="flex items-start gap-2.5 mb-1.5">
+                      <Check className="w-4 h-4 text-[#D8B45A] shrink-0 mt-0.5" />
+                      <h3
+                        className="text-sm font-semibold text-white leading-snug"
+                        style={{ fontFamily: 'var(--font-mentoria-display)' }}
+                      >
+                        {item.label}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#A3A8B5] leading-relaxed pl-6">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -1009,18 +1126,34 @@ export function TechMentorshipPage() {
                     ))}
                   </ul>
 
-                  <button
-                    type="button"
-                    onClick={() => handleOpenEnrollment(plan.name)}
-                    className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-[4px] transition-colors cursor-pointer whitespace-nowrap ${
-                      plan.featured
-                        ? 'bg-[#D8B45A] text-[#14151A] hover:bg-[#E5C978]'
-                        : 'bg-transparent text-white border border-[#3B4252] hover:border-[#D8B45A] hover:text-[#D8B45A]'
-                    }`}
-                  >
-                    {plan.cta}
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  {plan.checkoutUrl ? (
+                    <a
+                      href={plan.checkoutUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-[4px] transition-colors whitespace-nowrap ${
+                        plan.featured
+                          ? 'bg-[#D8B45A] text-[#14151A] hover:bg-[#E5C978]'
+                          : 'bg-transparent text-white border border-[#3B4252] hover:border-[#D8B45A] hover:text-[#D8B45A]'
+                      }`}
+                    >
+                      {plan.cta}
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEnrollment(plan.name)}
+                      className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-[4px] transition-colors cursor-pointer whitespace-nowrap ${
+                        plan.featured
+                          ? 'bg-[#D8B45A] text-[#14151A] hover:bg-[#E5C978]'
+                          : 'bg-transparent text-white border border-[#3B4252] hover:border-[#D8B45A] hover:text-[#D8B45A]'
+                      }`}
+                    >
+                      {plan.cta}
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
                 </article>
               ))}
             </div>
@@ -1092,14 +1225,15 @@ export function TechMentorshipPage() {
               trilhas, Termux, publicação de apps e laboratório ético.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => handleOpenEnrollment('Mentoria Completa')}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm font-semibold text-[#14151A] bg-[#D8B45A] hover:bg-[#E5C978] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap"
+              <a
+                href={MENTORIA_297_CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm font-semibold text-[#14151A] bg-[#D8B45A] hover:bg-[#E5C978] rounded-[4px] transition-colors whitespace-nowrap"
               >
                 Quero começar agora
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
               <a
                 href={waUrl(
                   'Olá! Vi a página da Código Zero Mentoria e quero tirar dúvidas sobre o passo a passo pelo celular.',
@@ -1142,6 +1276,11 @@ export function TechMentorshipPage() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="/guia-termux" className="hover:text-white transition-colors">
+                    Guia Termux (PDF)
+                  </a>
+                </li>
               </ul>
             </div>
             <div className="md:col-span-4">

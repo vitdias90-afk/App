@@ -1,0 +1,296 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 6957 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTOR\315A \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Gu\355a: Termux desde Cero) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Crea y Publica tu Primer Sitio Web desde el Celular) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Todos los comandos paso a paso para instalar las herramientas, crear un proyecto React + Vite y publicarlo gratis) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (en GitHub y Vercel.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (AVISO IMPORTANTE ANTES DE EMPEZAR) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Descarga Termux desde F-Droid o el GitHub oficial - NO uses la versi\363n antigua de Play Store porque falla al actualizar) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (los paquetes.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASO A PASO: PREPARANDO TU CELULAR) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Permitir acceso al almacenamiento) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Autoriza a Termux a leer y guardar archivos en Android. Pulsa "Permitir" en la ventana.) Tj ET
+45.00 531.79 m 550.28 531.79 l 551.94 531.79 553.28 533.13 553.28 534.79 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 534.79 l 42.00 533.13 43.34 531.79 45.00 531.79 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (termux-setup-storage) Tj ET
+44.50 507.79 m 59.50 507.79 l 60.88 507.79 62.00 508.91 62.00 510.29 c 62.00 520.29 l 62.00 521.67 60.88 522.79 59.50 522.79 c 44.50 522.79 l 43.12 522.79 42.00 521.67 42.00 520.29 c 42.00 510.29 l 42.00 508.91 43.12 507.79 44.50 507.79 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 511.99 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 511.59 Tm (Actualizar todos los paquetes de Termux) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 497.29 Tm (Garantiza repositorios actualizados antes de instalar Node.js y Git.) Tj ET
+45.00 464.49 m 550.28 464.49 l 551.94 464.49 553.28 465.83 553.28 467.49 c 553.28 487.19 l 553.28 488.85 551.94 490.19 550.28 490.19 c 45.00 490.19 l 43.34 490.19 42.00 488.85 42.00 487.19 c 42.00 467.49 l 42.00 465.83 43.34 464.49 45.00 464.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 474.79 Tm (pkg update -y && pkg upgrade -y) Tj ET
+44.50 440.49 m 59.50 440.49 l 60.88 440.49 62.00 441.61 62.00 442.99 c 62.00 452.99 l 62.00 454.37 60.88 455.49 59.50 455.49 c 44.50 455.49 l 43.12 455.49 42.00 454.37 42.00 452.99 c 42.00 442.99 l 42.00 441.61 43.12 440.49 44.50 440.49 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 444.69 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 444.29 Tm (Instalar todas las herramientas esenciales) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 429.99 Tm (Instala Git \(GitHub\), Node.js LTS \(React/Vite\), Nano \(editor\) y Curl \(pruebas/descargas\).) Tj ET
+45.00 397.19 m 550.28 397.19 l 551.94 397.19 553.28 398.53 553.28 400.19 c 553.28 419.89 l 553.28 421.55 551.94 422.89 550.28 422.89 c 45.00 422.89 l 43.34 422.89 42.00 421.55 42.00 419.89 c 42.00 400.19 l 42.00 398.53 43.34 397.19 45.00 397.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 407.49 Tm (pkg install -y git nodejs-lts nano curl) Tj ET
+44.50 373.19 m 59.50 373.19 l 60.88 373.19 62.00 374.31 62.00 375.69 c 62.00 385.69 l 62.00 387.07 60.88 388.19 59.50 388.19 c 44.50 388.19 l 43.12 388.19 42.00 387.07 42.00 385.69 c 42.00 375.69 l 42.00 374.31 43.12 373.19 44.50 373.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 377.39 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 376.99 Tm (Atajo: instalar todo con un solo comando) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 362.69 Tm (Puedes copiar y pegar esta \372nica l\355nea para ejecutar los pasos 01 al 03 de una vez.) Tj ET
+45.00 329.89 m 550.28 329.89 l 551.94 329.89 553.28 331.23 553.28 332.89 c 553.28 352.59 l 553.28 354.25 551.94 355.59 550.28 355.59 c 45.00 355.59 l 43.34 355.59 42.00 354.25 42.00 352.59 c 42.00 332.89 l 42.00 331.23 43.34 329.89 45.00 329.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 340.19 Tm (termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install -y git nodejs-lts nano curl) Tj ET
+44.50 305.89 m 59.50 305.89 l 60.88 305.89 62.00 307.01 62.00 308.39 c 62.00 318.39 l 62.00 319.77 60.88 320.89 59.50 320.89 c 44.50 320.89 l 43.12 320.89 42.00 319.77 42.00 318.39 c 42.00 308.39 l 42.00 307.01 43.12 305.89 44.50 305.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 310.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 309.69 Tm (Comprobar que todo qued\363 instalado) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 295.39 Tm (Si aparecen los n\372meros de versi\363n en pantalla, tu entorno est\341 listo.) Tj ET
+45.00 262.59 m 550.28 262.59 l 551.94 262.59 553.28 263.93 553.28 265.59 c 553.28 285.29 l 553.28 286.95 551.94 288.29 550.28 288.29 c 45.00 288.29 l 43.34 288.29 42.00 286.95 42.00 285.29 c 42.00 265.59 l 42.00 263.93 43.34 262.59 45.00 262.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 272.89 Tm (node -v && npm -v && git --version) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Termux & Sitios Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5547 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 450.74 816.89 Tm (CREANDO TU PRIMER SITIO) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Crear y Ejecutar el Sitio en el Navegador) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Crea la estructura moderna React + Vite y abre tu sitio en tiempo real en Chrome desde el celular.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Crear el proyecto React + Vite desde cero) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Crea la carpeta "mi-sitio" con toda la estructura lista e instala las librer\355as.) Tj ET
+45.00 658.19 m 550.28 658.19 l 551.94 658.19 553.28 659.53 553.28 661.19 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 661.19 l 42.00 659.53 43.34 658.19 45.00 658.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (npm create vite@latest mi-sitio -- --template react) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (cd mi-sitio) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (npm install) Tj ET
+44.50 634.19 m 59.50 634.19 l 60.88 634.19 62.00 635.31 62.00 636.69 c 62.00 646.69 l 62.00 648.07 60.88 649.19 59.50 649.19 c 44.50 649.19 l 43.12 649.19 42.00 648.07 42.00 646.69 c 42.00 636.69 l 42.00 635.31 43.12 634.19 44.50 634.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 638.39 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 637.99 Tm (Poner el sitio en marcha en el navegador) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 623.69 Tm (Deja Termux abierto, entra a Chrome y abre http://localhost:5173. Usa --host para probar en otro tel\351fono en el mismo Wi-Fi.) Tj ET
+45.00 590.89 m 550.28 590.89 l 551.94 590.89 553.28 592.23 553.28 593.89 c 553.28 613.59 l 553.28 615.25 551.94 616.59 550.28 616.59 c 45.00 616.59 l 43.34 616.59 42.00 615.25 42.00 613.59 c 42.00 593.89 l 42.00 592.23 43.34 590.89 45.00 590.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 601.19 Tm (npm run dev -- --host) Tj ET
+44.50 566.89 m 59.50 566.89 l 60.88 566.89 62.00 568.01 62.00 569.39 c 62.00 579.39 l 62.00 580.77 60.88 581.89 59.50 581.89 c 44.50 581.89 l 43.12 581.89 42.00 580.77 42.00 579.39 c 42.00 569.39 l 42.00 568.01 43.12 566.89 44.50 566.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 571.09 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 570.69 Tm (Editar textos o colores con Nano) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 556.39 Tm (Abre el archivo principal. Para guardar usa CTRL+O y Enter; para salir usa CTRL+X.) Tj ET
+45.00 523.59 m 550.28 523.59 l 551.94 523.59 553.28 524.93 553.28 526.59 c 553.28 546.29 l 553.28 547.95 551.94 549.29 550.28 549.29 c 45.00 549.29 l 43.34 549.29 42.00 547.95 42.00 546.29 c 42.00 526.59 l 42.00 524.93 43.34 523.59 45.00 523.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 533.89 Tm (nano src/App.jsx) Tj ET
+44.50 499.59 m 59.50 499.59 l 60.88 499.59 62.00 500.71 62.00 502.09 c 62.00 512.09 l 62.00 513.47 60.88 514.59 59.50 514.59 c 44.50 514.59 l 43.12 514.59 42.00 513.47 42.00 512.09 c 42.00 502.09 l 42.00 500.71 43.12 499.59 44.50 499.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 503.79 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 503.39 Tm (Generar la versi\363n final de producci\363n) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 489.09 Tm (Valida todo el c\363digo y crea la carpeta "dist" lista para subir a internet.) Tj ET
+45.00 446.09 m 550.28 446.09 l 551.94 446.09 553.28 447.43 553.28 449.09 c 553.28 478.99 l 553.28 480.65 551.94 481.99 550.28 481.99 c 45.00 481.99 l 43.34 481.99 42.00 480.65 42.00 478.99 c 42.00 449.09 l 42.00 447.43 43.34 446.09 45.00 446.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 466.59 Tm (npm run build) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 456.39 Tm (ls -la dist/) Tj ET
+45.00 397.49 m 550.28 397.49 l 551.94 397.49 553.28 398.83 553.28 400.49 c 553.28 434.09 l 553.28 435.75 551.94 437.09 550.28 437.09 c 45.00 437.09 l 43.34 437.09 42.00 435.75 42.00 434.09 c 42.00 400.49 l 42.00 398.83 43.34 397.49 45.00 397.49 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 420.59 Tm (Consejo para detener el servidor local) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 408.59 Tm (Cuando quieras volver al terminal de comandos en Termux, presiona CTRL+C.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Termux & Sitios Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5770 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 433.31 816.89 Tm (PUBLICANDO GRATIS EN L\315NEA) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Subir a GitHub y Publicar en Vercel) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Cada vez que actualices tu c\363digo y hagas git push, tu sitio se actualiza solo en segundos.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Configurar Git \(solo la primera vez\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Usa tu nombre y el mismo correo de tu cuenta gratuita de GitHub.) Tj ET
+45.00 668.39 m 550.28 668.39 l 551.94 668.39 553.28 669.73 553.28 671.39 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 671.39 l 42.00 669.73 43.34 668.39 45.00 668.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (git config --global user.name "Tu Nombre") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (git config --global user.email "tucorreo@gmail.com") Tj ET
+44.50 644.39 m 59.50 644.39 l 60.88 644.39 62.00 645.51 62.00 646.89 c 62.00 656.89 l 62.00 658.27 60.88 659.39 59.50 659.39 c 44.50 659.39 l 43.12 659.39 42.00 658.27 42.00 656.89 c 42.00 646.89 l 42.00 645.51 43.12 644.39 44.50 644.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 648.59 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 648.19 Tm (Enviar los archivos a GitHub) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 633.89 Tm (Crea un repositorio vac\355o en github.com, cambia TU-USUARIO y usa tu Personal Access Token como contrase\361a.) Tj ET
+45.00 560.29 m 550.28 560.29 l 551.94 560.29 553.28 561.63 553.28 563.29 c 553.28 623.79 l 553.28 625.45 551.94 626.79 550.28 626.79 c 45.00 626.79 l 43.34 626.79 42.00 625.45 42.00 623.79 c 42.00 563.29 l 42.00 561.63 43.34 560.29 45.00 560.29 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 611.39 Tm (git init && git add .) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 601.19 Tm (git commit -m "Primer sitio publicado") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 590.99 Tm (git branch -M main) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (git remote add origin https://github.com/TU-USUARIO/mi-sitio.git) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (git push -u origin main) Tj ET
+44.50 536.29 m 59.50 536.29 l 60.88 536.29 62.00 537.41 62.00 538.79 c 62.00 548.79 l 62.00 550.17 60.88 551.29 59.50 551.29 c 44.50 551.29 l 43.12 551.29 42.00 550.17 42.00 548.79 c 42.00 538.79 l 42.00 537.41 43.12 536.29 44.50 536.29 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 540.49 Tm (12) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 540.09 Tm (Conectar en Vercel y publicar gratis) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 525.79 Tm (En tu navegador sigue estos 4 pasos r\341pidos:) Tj ET
+45.00 462.39 m 550.28 462.39 l 551.94 462.39 553.28 463.73 553.28 465.39 c 553.28 515.69 l 553.28 517.35 551.94 518.69 550.28 518.69 c 45.00 518.69 l 43.34 518.69 42.00 517.35 42.00 515.69 c 42.00 465.39 l 42.00 463.73 43.34 462.39 45.00 462.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 503.29 Tm (1. Entra a vercel.com e inicia sesi\363n con GitHub) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 493.09 Tm (2. Pulsa "Add New" -> "Project") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 482.89 Tm (3. Selecciona el repositorio "mi-sitio" y pulsa "Import") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 472.69 Tm (4. Pulsa "Deploy" y en menos de 1 minuto tendr\341s tu enlace HTTPS) Tj ET
+44.50 438.39 m 59.50 438.39 l 60.88 438.39 62.00 439.51 62.00 440.89 c 62.00 450.89 l 62.00 452.27 60.88 453.39 59.50 453.39 c 44.50 453.39 l 43.12 453.39 42.00 452.27 42.00 450.89 c 42.00 440.89 l 42.00 439.51 43.12 438.39 44.50 438.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 442.59 Tm (13) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 442.19 Tm (Actualizar tu sitio ya publicado) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 427.89 Tm (Siempre que cambies alg\372n texto, color o imagen, ejecuta solo estas 3 l\355neas:) Tj ET
+45.00 374.69 m 550.28 374.69 l 551.94 374.69 553.28 376.03 553.28 377.69 c 553.28 417.79 l 553.28 419.45 551.94 420.79 550.28 420.79 c 45.00 420.79 l 43.34 420.79 42.00 419.45 42.00 417.79 c 42.00 377.69 l 42.00 376.03 43.34 374.69 45.00 374.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 405.39 Tm (git add .) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 395.19 Tm (git commit -m "Actualic\351 el sitio") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 384.99 Tm (git push) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Termux & Sitios Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 6200 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 450.99 816.89 Tm (CHECKLIST Y SOLUCIONES) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Checklist Final y Errores M\341s Comunes) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Revisa estos puntos antes de compartir tu sitio o entregarlo a un cliente.) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 723.89 Tm (Checklist de Primer Sitio Publicado) Tj ET
+45.20 704.39 m 52.30 704.39 l 52.96 704.39 53.50 704.93 53.50 705.59 c 53.50 712.69 l 53.50 713.35 52.96 713.89 52.30 713.89 c 45.20 713.89 l 44.54 713.89 44.00 713.35 44.00 712.69 c 44.00 705.59 l 44.00 704.93 44.54 704.39 45.20 704.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 705.89 Tm (Termux instalado desde F-Droid o GitHub oficial \(no Play Store\)) Tj ET
+45.20 685.89 m 52.30 685.89 l 52.96 685.89 53.50 686.43 53.50 687.09 c 53.50 694.19 l 53.50 694.85 52.96 695.39 52.30 695.39 c 45.20 695.39 l 44.54 695.39 44.00 694.85 44.00 694.19 c 44.00 687.09 l 44.00 686.43 44.54 685.89 45.20 685.89 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 687.39 Tm (Node.js LTS, Git, Nano y Curl mostrando versi\363n correctamente) Tj ET
+45.20 667.39 m 52.30 667.39 l 52.96 667.39 53.50 667.93 53.50 668.59 c 53.50 675.69 l 53.50 676.35 52.96 676.89 52.30 676.89 c 45.20 676.89 l 44.54 676.89 44.00 676.35 44.00 675.69 c 44.00 668.59 l 44.00 667.93 44.54 667.39 45.20 667.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 668.89 Tm (Proyecto React + Vite corriendo en http://localhost:5173) Tj ET
+45.20 648.89 m 52.30 648.89 l 52.96 648.89 53.50 649.43 53.50 650.09 c 53.50 657.19 l 53.50 657.85 52.96 658.39 52.30 658.39 c 45.20 658.39 l 44.54 658.39 44.00 657.85 44.00 657.19 c 44.00 650.09 l 44.00 649.43 44.54 648.89 45.20 648.89 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 650.39 Tm (Build final \(npm run build\) completado sin errores) Tj ET
+45.20 630.39 m 52.30 630.39 l 52.96 630.39 53.50 630.93 53.50 631.59 c 53.50 638.69 l 53.50 639.35 52.96 639.89 52.30 639.89 c 45.20 639.89 l 44.54 639.89 44.00 639.35 44.00 638.69 c 44.00 631.59 l 44.00 630.93 44.54 630.39 45.20 630.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 631.89 Tm (Repositorio sincronizado en GitHub sin node_modules) Tj ET
+45.20 611.89 m 52.30 611.89 l 52.96 611.89 53.50 612.43 53.50 613.09 c 53.50 620.19 l 53.50 620.85 52.96 621.39 52.30 621.39 c 45.20 621.39 l 44.54 621.39 44.00 620.85 44.00 620.19 c 44.00 613.09 l 44.00 612.43 44.54 611.89 45.20 611.89 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 613.39 Tm (Sitio publicado en Vercel con enlace HTTPS activo) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 580.89 Tm (Errores M\341s Comunes y Soluci\363n) Tj ET
+45.00 535.69 m 550.28 535.69 l 551.94 535.69 553.28 537.03 553.28 538.69 c 553.28 568.89 l 553.28 570.55 551.94 571.89 550.28 571.89 c 45.00 571.89 l 43.34 571.89 42.00 570.55 42.00 568.89 c 42.00 538.69 l 42.00 537.03 43.34 535.69 45.00 535.69 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 556.89 Tm (Error al actualizar paquetes en Termux) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 544.89 Tm (Si instalaste Termux desde Play Store, desinst\341lalo e instala la versi\363n oficial desde F-Droid.) Tj ET
+45.00 482.29 m 550.28 482.29 l 551.94 482.29 553.28 483.63 553.28 485.29 c 553.28 525.69 l 553.28 527.35 551.94 528.69 550.28 528.69 c 45.00 528.69 l 43.34 528.69 42.00 527.35 42.00 525.69 c 42.00 485.29 l 42.00 483.63 43.34 482.29 45.00 482.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 513.69 Tm (GitHub rechaza la contrase\361a al hacer git push) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 501.69 Tm (GitHub no acepta tu contrase\361a normal. Crea un Personal Access Token \(Settings > Developer settings > Tokens\) y p\351galo) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 491.49 Tm (cuando pida password.) Tj ET
+45.00 439.09 m 550.28 439.09 l 551.94 439.09 553.28 440.43 553.28 442.09 c 553.28 472.29 l 553.28 473.95 551.94 475.29 550.28 475.29 c 45.00 475.29 l 43.34 475.29 42.00 473.95 42.00 472.29 c 42.00 442.09 l 42.00 440.43 43.34 439.09 45.00 439.09 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 460.29 Tm (Pantalla en blanco al desplegar en Vercel) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 448.29 Tm (Ejecuta "npm run build" en Termux para ver la l\355nea exacta del error y corr\355gela antes de volver a hacer git push.) Tj ET
+45.50 363.09 m 549.78 363.09 l 551.71 363.09 553.28 364.66 553.28 366.59 c 553.28 423.59 l 553.28 425.52 551.71 427.09 549.78 427.09 c 45.50 427.09 l 43.57 427.09 42.00 425.52 42.00 423.59 c 42.00 366.59 l 42.00 364.66 43.57 363.09 45.50 363.09 c h
+0.071 0.078 0.102 rg f
+42.00 424.29 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 405.09 Tm (\277Quieres seguir todo paso a paso con proyectos reales?) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 390.09 Tm (En C\363digo Zero Mentor\355a aprendes Termux, Git, tiendas reales, Firebase, apps y seguridad defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 375.09 Tm (Accede a: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Termux & Sitios Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Gu\355a Termux & Sitios Web) /Author (CÛdigo Zero MentorÌa) /Subject (GuÌa Pr·ctica) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000007418 00000 n 
+0000007581 00000 n 
+0000013180 00000 n 
+0000013343 00000 n 
+0000019165 00000 n 
+0000019329 00000 n 
+0000025582 00000 n 
+0000025747 00000 n 
+0000025825 00000 n 
+0000025940 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+25991
+%%EOF

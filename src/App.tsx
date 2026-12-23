@@ -28,7 +28,11 @@ import { PlansSection } from './components/PlansSection';
 import { PublicStorefront } from './components/PublicStorefront';
 import { SiteEditorModal } from './components/SiteEditorModal';
 import { SitesSection } from './components/SitesSection';
+import { ReelRecorderPage } from './components/ReelRecorderPage';
+import { StoreDemoSimulatorPage } from './components/StoreDemoSimulatorPage';
 import { TechMentorshipPage } from './components/TechMentorshipPage';
+import { TermuxDemoRecorderPage } from './components/TermuxDemoRecorderPage';
+import { TermuxGuidePage } from './components/TermuxGuidePage';
 import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
 import { auth, googleProvider, testConnection } from './lib/firebase';
 import { getDefaultPublicSlug } from './lib/formatters';
@@ -124,6 +128,31 @@ const MENTORSHIP_SLUGS = new Set([
   'segredo-dos-devs',
   'curso',
 ]);
+
+const GUIDE_SLUGS = new Set(['guia-termux', 'guia', 'termux']);
+const REEL_SLUGS = new Set(['reel-gravacao', 'reel', 'estudio-reel']);
+const DEMO_SLUGS = new Set(['demo-loja', 'simulacao', 'reel-loja', 'demo']);
+const TERMUX_DEMO_SLUGS = new Set(['demo-termux', 'reel-termux', 'termux-simulacao']);
+
+function isGuideSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return GUIDE_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isReelSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return REEL_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isDemoSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return DEMO_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isTermuxDemoSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return TERMUX_DEMO_SLUGS.has(slug.trim().toLowerCase());
+}
 
 function isMentorshipSlug(slug: string | null): boolean {
   if (!slug) return false;
@@ -231,7 +260,14 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (!publicSlug || isMentorshipSlug(publicSlug)) {
+    if (
+      !publicSlug ||
+      isMentorshipSlug(publicSlug) ||
+      isGuideSlug(publicSlug) ||
+      isReelSlug(publicSlug) ||
+      isDemoSlug(publicSlug) ||
+      isTermuxDemoSlug(publicSlug)
+    ) {
       setPublicLoading(false);
       return;
     }
@@ -597,6 +633,18 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isTermuxDemoSlug(publicSlug)) {
+      return <TermuxDemoRecorderPage />;
+    }
+    if (isDemoSlug(publicSlug)) {
+      return <StoreDemoSimulatorPage />;
+    }
+    if (isReelSlug(publicSlug)) {
+      return <ReelRecorderPage />;
+    }
+    if (isGuideSlug(publicSlug)) {
+      return <TermuxGuidePage />;
+    }
     if (isMentorshipSlug(publicSlug)) {
       return <TechMentorshipPage />;
     }

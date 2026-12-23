@@ -1,0 +1,341 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7206 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTOR\315A \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Gu\355a: Git & GitHub) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Control de Versiones Profesional desde Termux) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Todos los comandos desde cero para configurar llave SSH, guardar versiones seguras, usar branches y deshacer) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (errores sin perder c\363digo.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (\277POR QU\311 USAR GIT Y SSH EN CADA PROYECTO?) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Git act\372a como una m\341quina del tiempo para tu c\363digo. Con llave SSH en Termux subes cambios a GitHub con un solo) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (comando - sin escribir tu token cada vez.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASO A PASO: CONFIGURACI\323N INICIAL Y LLAVE SSH) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Instalar Git y OpenSSH en Termux) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Asegura tener git y ssh-keygen actualizados en el celular.) Tj ET
+45.00 521.59 m 550.28 521.59 l 551.94 521.59 553.28 522.93 553.28 524.59 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 524.59 l 42.00 522.93 43.34 521.59 45.00 521.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (pkg update -y && pkg install -y git openssh) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 531.89 Tm (git --version && ssh -V) Tj ET
+44.50 497.59 m 59.50 497.59 l 60.88 497.59 62.00 498.71 62.00 500.09 c 62.00 510.09 l 62.00 511.47 60.88 512.59 59.50 512.59 c 44.50 512.59 l 43.12 512.59 42.00 511.47 42.00 510.09 c 42.00 500.09 l 42.00 498.71 43.12 497.59 44.50 497.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 501.79 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 501.39 Tm (Configurar tu nombre y correo de GitHub) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 487.09 Tm (Usa exactamente el correo asociado a tu cuenta gratuita de GitHub.) Tj ET
+45.00 433.89 m 550.28 433.89 l 551.94 433.89 553.28 435.23 553.28 436.89 c 553.28 476.99 l 553.28 478.65 551.94 479.99 550.28 479.99 c 45.00 479.99 l 43.34 479.99 42.00 478.65 42.00 476.99 c 42.00 436.89 l 42.00 435.23 43.34 433.89 45.00 433.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 464.59 Tm (git config --global user.name "Tu Nombre") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 454.39 Tm (git config --global user.email "tucorreo@gmail.com") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 444.19 Tm (git config --global init.defaultBranch main) Tj ET
+44.50 409.89 m 59.50 409.89 l 60.88 409.89 62.00 411.01 62.00 412.39 c 62.00 422.39 l 62.00 423.77 60.88 424.89 59.50 424.89 c 44.50 424.89 l 43.12 424.89 42.00 423.77 42.00 422.39 c 42.00 412.39 l 42.00 411.01 43.12 409.89 44.50 409.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 414.09 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 413.69 Tm (Generar tu llave SSH moderna \(ed25519\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 399.39 Tm (Pulsa Enter para usar la ruta por defecto y crea una contrase\361a opcional.) Tj ET
+45.00 346.19 m 550.28 346.19 l 551.94 346.19 553.28 347.53 553.28 349.19 c 553.28 389.29 l 553.28 390.95 551.94 392.29 550.28 392.29 c 45.00 392.29 l 43.34 392.29 42.00 390.95 42.00 389.29 c 42.00 349.19 l 42.00 347.53 43.34 346.19 45.00 346.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 376.89 Tm (ssh-keygen -t ed25519 -C "tucorreo@gmail.com") Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 366.69 Tm (# Mostrar la llave p\372blica para copiar:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 356.49 Tm (cat ~/.ssh/id_ed25519.pub) Tj ET
+44.50 322.19 m 59.50 322.19 l 60.88 322.19 62.00 323.31 62.00 324.69 c 62.00 334.69 l 62.00 336.07 60.88 337.19 59.50 337.19 c 44.50 337.19 l 43.12 337.19 42.00 336.07 42.00 334.69 c 42.00 324.69 l 42.00 323.31 43.12 322.19 44.50 322.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 326.39 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 325.99 Tm (Registrar la llave en GitHub y probar) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 311.69 Tm (Ve a github.com > Settings > SSH and GPG keys > New SSH key, pega el resultado y guarda.) Tj ET
+45.00 268.69 m 550.28 268.69 l 551.94 268.69 553.28 270.03 553.28 271.69 c 553.28 301.59 l 553.28 303.25 551.94 304.59 550.28 304.59 c 45.00 304.59 l 43.34 304.59 42.00 303.25 42.00 301.59 c 42.00 271.69 l 42.00 270.03 43.34 268.69 45.00 268.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 289.19 Tm (ssh -T git@github.com) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 278.99 Tm (# Esperado: "Hi TU-USUARIO! You've successfully authenticated") Tj ET
+45.00 220.09 m 550.28 220.09 l 551.94 220.09 553.28 221.43 553.28 223.09 c 553.28 256.69 l 553.28 258.35 551.94 259.69 550.28 259.69 c 45.00 259.69 l 43.34 259.69 42.00 258.35 42.00 256.69 c 42.00 223.09 l 42.00 221.43 43.34 220.09 45.00 220.09 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 243.19 Tm (Seguridad: nunca compartas el archivo id_ed25519 \(sin .pub\)) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 231.19 Tm (Solo la llave P\332BLICA \(id_ed25519.pub\) va a GitHub. La privada nunca sale de tu dispositivo.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Git & GitHub Profesional \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 7044 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 447.82 816.89 Tm (FLUJO DIARIO Y .GITIGNORE) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Rutina Real de Commits y Repositorios) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (El ciclo profesional para clonar, editar, ignorar archivos pesados/sensibles y subir cambios.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Clonar un repositorio o iniciar uno nuevo) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Usa git clone para descargar un proyecto existente, o git init en una carpeta nueva.) Tj ET
+45.00 637.79 m 550.28 637.79 l 551.94 637.79 553.28 639.13 553.28 640.79 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 640.79 l 42.00 639.13 43.34 637.79 45.00 637.79 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 688.89 Tm (# Opci\363n A: clonar proyecto por SSH) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (git clone git@github.com:TU-USUARIO/mi-proyecto.git) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (cd mi-proyecto) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 658.29 Tm (# Opci\363n B: iniciar Git en carpeta existente) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (git init && git remote add origin git@github.com:TU-USUARIO/mi-proyecto.git) Tj ET
+44.50 613.79 m 59.50 613.79 l 60.88 613.79 62.00 614.91 62.00 616.29 c 62.00 626.29 l 62.00 627.67 60.88 628.79 59.50 628.79 c 44.50 628.79 l 43.12 628.79 42.00 627.67 42.00 626.29 c 42.00 616.29 l 42.00 614.91 43.12 613.79 44.50 613.79 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 617.99 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 617.59 Tm (Crear un .gitignore antes del primer commit) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 603.29 Tm (Evita subir node_modules, archivos temporales y claves .env al repositorio.) Tj ET
+45.00 499.09 m 550.28 499.09 l 551.94 499.09 553.28 500.43 553.28 502.09 c 553.28 593.19 l 553.28 594.85 551.94 596.19 550.28 596.19 c 45.00 596.19 l 43.34 596.19 42.00 594.85 42.00 593.19 c 42.00 502.09 l 42.00 500.43 43.34 499.09 45.00 499.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (cat << 'EOF' > .gitignore) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (node_modules/) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (dist/) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 550.19 Tm (.env) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 539.99 Tm (.env.local) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 529.79 Tm (*.log) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 519.59 Tm (.DS_Store) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 509.39 Tm (EOF) Tj ET
+44.50 475.09 m 59.50 475.09 l 60.88 475.09 62.00 476.21 62.00 477.59 c 62.00 487.59 l 62.00 488.97 60.88 490.09 59.50 490.09 c 44.50 490.09 l 43.12 490.09 42.00 488.97 42.00 487.59 c 42.00 477.59 l 42.00 476.21 43.12 475.09 44.50 475.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 479.29 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 478.89 Tm (Revisar cambios antes de guardar) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 464.59 Tm (Revisa siempre qu\351 archivos cambiaron antes de confirmar.) Tj ET
+45.00 421.59 m 550.28 421.59 l 551.94 421.59 553.28 422.93 553.28 424.59 c 553.28 454.49 l 553.28 456.15 551.94 457.49 550.28 457.49 c 45.00 457.49 l 43.34 457.49 42.00 456.15 42.00 454.49 c 42.00 424.59 l 42.00 422.93 43.34 421.59 45.00 421.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 442.09 Tm (git status) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 431.89 Tm (git diff) Tj ET
+44.50 397.59 m 59.50 397.59 l 60.88 397.59 62.00 398.71 62.00 400.09 c 62.00 410.09 l 62.00 411.47 60.88 412.59 59.50 412.59 c 44.50 412.59 l 43.12 412.59 42.00 411.47 42.00 410.09 c 42.00 400.09 l 42.00 398.71 43.12 397.59 44.50 397.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 401.79 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 401.39 Tm (Guardar un commit ordenado \(est\341ndar profesional\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 387.09 Tm (Prefijos claros: feat \(novedad\), fix \(correcci\363n\), style \(dise\361o\), docs \(texto\).) Tj ET
+45.00 333.89 m 550.28 333.89 l 551.94 333.89 553.28 335.23 553.28 336.89 c 553.28 376.99 l 553.28 378.65 551.94 379.99 550.28 379.99 c 45.00 379.99 l 43.34 379.99 42.00 378.65 42.00 376.99 c 42.00 336.89 l 42.00 335.23 43.34 333.89 45.00 333.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 364.59 Tm (git add .) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 354.39 Tm (git commit -m "feat: agrega cat\341logo de productos y bot\363n de WhatsApp") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 344.19 Tm (git push -u origin main) Tj ET
+44.50 309.89 m 59.50 309.89 l 60.88 309.89 62.00 311.01 62.00 312.39 c 62.00 322.39 l 62.00 323.77 60.88 324.89 59.50 324.89 c 44.50 324.89 l 43.12 324.89 42.00 323.77 42.00 322.39 c 42.00 312.39 l 42.00 311.01 43.12 309.89 44.50 309.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 314.09 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 313.69 Tm (Traer cambios de la nube antes de editar) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 299.39 Tm (Mantiene sincronizado tu celular con cambios hechos en otro equipo o GitHub.) Tj ET
+45.00 256.39 m 550.28 256.39 l 551.94 256.39 553.28 257.73 553.28 259.39 c 553.28 289.29 l 553.28 290.95 551.94 292.29 550.28 292.29 c 45.00 292.29 l 43.34 292.29 42.00 290.95 42.00 289.29 c 42.00 259.39 l 42.00 257.73 43.34 256.39 45.00 256.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 276.89 Tm (git pull origin main) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 266.69 Tm (git log --oneline -n 10) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Git & GitHub Profesional \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6526 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 432.33 816.89 Tm (BRANCHES Y TRABAJO SEGURO) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Branches, Stash y Resoluci\363n de Conflictos) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Prueba cambios grandes sin arriesgar el sitio en producci\363n en Vercel.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Crear y cambiar a una branch separada) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Los cambios aqu\355 NO afectan a main hasta que decidas fusionarlos.) Tj ET
+45.00 668.39 m 550.28 668.39 l 551.94 668.39 553.28 669.73 553.28 671.39 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 671.39 l 42.00 669.73 43.34 668.39 45.00 668.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (git checkout -b feat/nuevo-banner) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (git branch -a) Tj ET
+44.50 644.39 m 59.50 644.39 l 60.88 644.39 62.00 645.51 62.00 646.89 c 62.00 656.89 l 62.00 658.27 60.88 659.39 59.50 659.39 c 44.50 659.39 l 43.12 659.39 42.00 658.27 42.00 656.89 c 42.00 646.89 l 42.00 645.51 43.12 644.39 44.50 644.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 648.59 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 648.19 Tm (Subir la branch a GitHub \(Preview autom\341tico\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 633.89 Tm (Vercel genera un enlace de prueba autom\341tico para cada branch.) Tj ET
+45.00 580.69 m 550.28 580.69 l 551.94 580.69 553.28 582.03 553.28 583.69 c 553.28 623.79 l 553.28 625.45 551.94 626.79 550.28 626.79 c 45.00 626.79 l 43.34 626.79 42.00 625.45 42.00 623.79 c 42.00 583.69 l 42.00 582.03 43.34 580.69 45.00 580.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 611.39 Tm (git add .) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 601.19 Tm (git commit -m "feat: nuevo banner principal") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 590.99 Tm (git push -u origin feat/nuevo-banner) Tj ET
+44.50 556.69 m 59.50 556.69 l 60.88 556.69 62.00 557.81 62.00 559.19 c 62.00 569.19 l 62.00 570.57 60.88 571.69 59.50 571.69 c 44.50 571.69 l 43.12 571.69 42.00 570.57 42.00 569.19 c 42.00 559.19 l 42.00 557.81 43.12 556.69 44.50 556.69 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 560.89 Tm (12) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 560.49 Tm (Unir \(merge\) tu branch con main) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 546.19 Tm (Cuando est\351 aprobada, vuelve a main y fusiona los cambios.) Tj ET
+45.00 482.79 m 550.28 482.79 l 551.94 482.79 553.28 484.13 553.28 485.79 c 553.28 536.09 l 553.28 537.75 551.94 539.09 550.28 539.09 c 45.00 539.09 l 43.34 539.09 42.00 537.75 42.00 536.09 c 42.00 485.79 l 42.00 484.13 43.34 482.79 45.00 482.79 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 523.69 Tm (git checkout main) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 513.49 Tm (git pull origin main) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 503.29 Tm (git merge feat/nuevo-banner) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 493.09 Tm (git push origin main) Tj ET
+44.50 458.79 m 59.50 458.79 l 60.88 458.79 62.00 459.91 62.00 461.29 c 62.00 471.29 l 62.00 472.67 60.88 473.79 59.50 473.79 c 44.50 473.79 l 43.12 473.79 42.00 472.67 42.00 471.29 c 42.00 461.29 l 42.00 459.91 43.12 458.79 44.50 458.79 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 462.99 Tm (13) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 462.59 Tm (Guardar avances temporales con git stash) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 448.29 Tm (\277Necesitas cambiar de branch sin terminar? Gu\341rdalo seguro y recup\351ralo despu\351s.) Tj ET
+45.00 395.09 m 550.28 395.09 l 551.94 395.09 553.28 396.43 553.28 398.09 c 553.28 438.19 l 553.28 439.85 551.94 441.19 550.28 441.19 c 45.00 441.19 l 43.34 441.19 42.00 439.85 42.00 438.19 c 42.00 398.09 l 42.00 396.43 43.34 395.09 45.00 395.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 425.79 Tm (git stash push -m "ajuste en pie de p\341gina") Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 415.59 Tm (# Para recuperarlo despu\351s:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 405.39 Tm (git stash pop) Tj ET
+44.50 371.09 m 59.50 371.09 l 60.88 371.09 62.00 372.21 62.00 373.59 c 62.00 383.59 l 62.00 384.97 60.88 386.09 59.50 386.09 c 44.50 386.09 l 43.12 386.09 42.00 384.97 42.00 383.59 c 42.00 373.59 l 42.00 372.21 43.12 371.09 44.50 371.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 375.29 Tm (14) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 374.89 Tm (Resolver conflictos de edici\363n en la misma l\355nea) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 360.59 Tm (Abre el archivo, borra las marcas <<<<<<<, ======= y >>>>>>>, guarda y confirma.) Tj ET
+45.00 317.59 m 550.28 317.59 l 551.94 317.59 553.28 318.93 553.28 320.59 c 553.28 350.49 l 553.28 352.15 551.94 353.49 550.28 353.49 c 45.00 353.49 l 43.34 353.49 42.00 352.15 42.00 350.49 c 42.00 320.59 l 42.00 318.93 43.34 317.59 45.00 317.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 338.09 Tm (nano src/App.jsx) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 327.89 Tm (git add src/App.jsx && git commit -m "fix: resuelve conflicto de merge") Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Git & GitHub Profesional \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 8402 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 440.55 816.89 Tm (RECUPERACI\323N Y CHECKLIST) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Deshacer Errores sin Perder tu C\363digo) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Comandos salvavidas cuando editas un archivo por error o necesitas revertir un commit.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (15) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Descartar cambios no guardados en un archivo) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Restaura el archivo exactamente al \372ltimo commit v\341lido.) Tj ET
+45.00 668.39 m 550.28 668.39 l 551.94 668.39 553.28 669.73 553.28 671.39 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 671.39 l 42.00 669.73 43.34 668.39 45.00 668.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (git restore src/App.jsx) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (git restore --staged src/App.jsx) Tj ET
+44.50 644.39 m 59.50 644.39 l 60.88 644.39 62.00 645.51 62.00 646.89 c 62.00 656.89 l 62.00 658.27 60.88 659.39 59.50 659.39 c 44.50 659.39 l 43.12 659.39 42.00 658.27 42.00 656.89 c 42.00 646.89 l 42.00 645.51 43.12 644.39 44.50 644.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 648.59 Tm (16) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 648.19 Tm (Deshacer el \372ltimo commit manteniendo los archivos) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 633.89 Tm (\332til cuando olvidaste un archivo o cometiste un error en el mensaje.) Tj ET
+45.00 590.89 m 550.28 590.89 l 551.94 590.89 553.28 592.23 553.28 593.89 c 553.28 623.79 l 553.28 625.45 551.94 626.79 550.28 626.79 c 45.00 626.79 l 43.34 626.79 42.00 625.45 42.00 623.79 c 42.00 593.89 l 42.00 592.23 43.34 590.89 45.00 590.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 611.39 Tm (git reset --soft HEAD~1) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 601.19 Tm (git commit --amend -m "fix: mensaje corregido") Tj ET
+44.50 566.89 m 59.50 566.89 l 60.88 566.89 62.00 568.01 62.00 569.39 c 62.00 579.39 l 62.00 580.77 60.88 581.89 59.50 581.89 c 44.50 581.89 l 43.12 581.89 42.00 580.77 42.00 579.39 c 42.00 569.39 l 42.00 568.01 43.12 566.89 44.50 566.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 571.09 Tm (17) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 570.69 Tm (Revertir de forma segura un commit ya publicado) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 556.39 Tm (Crea un commit inverso sin borrar historial - ideal para proyectos activos.) Tj ET
+45.00 503.19 m 550.28 503.19 l 551.94 503.19 553.28 504.53 553.28 506.19 c 553.28 546.29 l 553.28 547.95 551.94 549.29 550.28 549.29 c 45.00 549.29 l 43.34 549.29 42.00 547.95 42.00 546.29 c 42.00 506.19 l 42.00 504.53 43.34 503.19 45.00 503.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 533.89 Tm (git log --oneline -n 5) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 523.69 Tm (git revert CODIGO_DEL_COMMIT) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 513.49 Tm (git push origin main) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 481.19 Tm (Checklist de Git Profesional) Tj ET
+45.20 461.69 m 52.30 461.69 l 52.96 461.69 53.50 462.23 53.50 462.89 c 53.50 469.99 l 53.50 470.65 52.96 471.19 52.30 471.19 c 45.20 471.19 l 44.54 471.19 44.00 470.65 44.00 469.99 c 44.00 462.89 l 44.00 462.23 44.54 461.69 45.20 461.69 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 463.19 Tm (Llave SSH configurada y probada con ssh -T git@github.com) Tj ET
+45.20 444.19 m 52.30 444.19 l 52.96 444.19 53.50 444.73 53.50 445.39 c 53.50 452.49 l 53.50 453.15 52.96 453.69 52.30 453.69 c 45.20 453.69 l 44.54 453.69 44.00 453.15 44.00 452.49 c 44.00 445.39 l 44.00 444.73 44.54 444.19 45.20 444.19 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 445.69 Tm (.gitignore creado antes del primer commit \(sin node_modules ni .env\)) Tj ET
+45.20 426.69 m 52.30 426.69 l 52.96 426.69 53.50 427.23 53.50 427.89 c 53.50 434.99 l 53.50 435.65 52.96 436.19 52.30 436.19 c 45.20 436.19 l 44.54 436.19 44.00 435.65 44.00 434.99 c 44.00 427.89 l 44.00 427.23 44.54 426.69 45.20 426.69 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 428.19 Tm (Mensajes de commit claros y cortos \(feat:, fix:, style:\)) Tj ET
+45.20 409.19 m 52.30 409.19 l 52.96 409.19 53.50 409.73 53.50 410.39 c 53.50 417.49 l 53.50 418.15 52.96 418.69 52.30 418.69 c 45.20 418.69 l 44.54 418.69 44.00 418.15 44.00 417.49 c 44.00 410.39 l 44.00 409.73 44.54 409.19 45.20 409.19 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 410.69 Tm (Cambios grandes probados en branch separada antes de main) Tj ET
+45.20 391.69 m 52.30 391.69 l 52.96 391.69 53.50 392.23 53.50 392.89 c 53.50 399.99 l 53.50 400.65 52.96 401.19 52.30 401.19 c 45.20 401.19 l 44.54 401.19 44.00 400.65 44.00 399.99 c 44.00 392.89 l 44.00 392.23 44.54 391.69 45.20 391.69 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 393.19 Tm (Ning\372n token, contrase\361a o llave privada dentro del repositorio) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 367.69 Tm (Errores M\341s Comunes y Soluci\363n) Tj ET
+45.00 323.69 m 550.28 323.69 l 551.94 323.69 553.28 325.03 553.28 326.69 c 553.28 355.69 l 553.28 357.35 551.94 358.69 550.28 358.69 c 45.00 358.69 l 43.34 358.69 42.00 357.35 42.00 355.69 c 42.00 326.69 l 42.00 325.03 43.34 323.69 45.00 323.69 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 344.19 Tm (Error "Permission denied \(publickey\)") Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 332.19 Tm (Verifica haber pegado el contenido completo de ~/.ssh/id_ed25519.pub en la misma cuenta due\361a del repositorio.) Tj ET
+45.00 282.19 m 550.28 282.19 l 551.94 282.19 553.28 283.53 553.28 285.19 c 553.28 314.19 l 553.28 315.85 551.94 317.19 550.28 317.19 c 45.00 317.19 l 43.34 317.19 42.00 315.85 42.00 314.19 c 42.00 285.19 l 42.00 283.53 43.34 282.19 45.00 282.19 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 302.69 Tm (Error "rejected - non-fast-forward" al hacer push) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 290.69 Tm (Hay commits m\341s recientes en GitHub. Ejecuta "git pull --rebase origin main" y luego "git push origin main".) Tj ET
+45.50 208.19 m 549.78 208.19 l 551.71 208.19 553.28 209.76 553.28 211.69 c 553.28 268.69 l 553.28 270.62 551.71 272.19 549.78 272.19 c 45.50 272.19 l 43.57 272.19 42.00 270.62 42.00 268.69 c 42.00 211.69 l 42.00 209.76 43.57 208.19 45.50 208.19 c h
+0.071 0.078 0.102 rg f
+42.00 269.39 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 250.19 Tm (\277Quieres dominar Git y proyectos reales paso a paso?) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 235.19 Tm (En C\363digo Zero Mentor\355a aprendes Termux, Git, tiendas reales, Firebase, apps y seguridad defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 220.19 Tm (Accede a: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Git & GitHub Profesional \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Gu\355a Git & GitHub Profesional) /Author (CÛdigo Zero MentorÌa) /Subject (GuÌa Pr·ctica) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000007667 00000 n 
+0000007830 00000 n 
+0000014926 00000 n 
+0000015089 00000 n 
+0000021667 00000 n 
+0000021831 00000 n 
+0000030286 00000 n 
+0000030451 00000 n 
+0000030529 00000 n 
+0000030649 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+30700
+%%EOF

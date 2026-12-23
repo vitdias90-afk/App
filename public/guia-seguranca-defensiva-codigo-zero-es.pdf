@@ -1,0 +1,302 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 6814 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTOR\315A \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Gu\355a: Seguridad Defensiva Web) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Protege tus Sitios, Apps y Dominios contra Phishing) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Comandos pr\341cticos para blindar lo que T\332 construyes: secretos fuera de Git, npm audit, cabeceras HTTP,) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (SPF/DMARC, 2FA y checklist OWASP.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (USO RESPONSABLE - 100% ENFOCADO EN DEFENSA) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Esta gu\355a ense\361a \372nicamente a PROTEGER tus propios proyectos, cuentas y dominios de clientes. Nunca realices pruebas) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (en sistemas de terceros sin autorizaci\363n escrita.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASO A PASO: PROTEGIENDO C\323DIGO Y PAQUETES) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Auditar dependencias con fallos conocidos \(npm audit\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Comprueba si alguna librer\355a de tu proyecto tiene vulnerabilidades publicadas.) Tj ET
+45.00 511.39 m 550.28 511.39 l 551.94 511.39 553.28 512.73 553.28 514.39 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 514.39 l 42.00 512.73 43.34 511.39 45.00 511.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (cd mi-sitio) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 531.89 Tm (npm audit) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 521.69 Tm (npm audit fix) Tj ET
+44.50 487.39 m 59.50 487.39 l 60.88 487.39 62.00 488.51 62.00 489.89 c 62.00 499.89 l 62.00 501.27 60.88 502.39 59.50 502.39 c 44.50 502.39 l 43.12 502.39 42.00 501.27 42.00 499.89 c 42.00 489.89 l 42.00 488.51 43.12 487.39 44.50 487.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 491.59 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 491.19 Tm (Confirmar que ning\372n archivo .env est\351 en GitHub) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 476.89 Tm (Si aparece alg\372n .env o .keystore, s\341calo de Git y ROTA las claves inmediatamente.) Tj ET
+45.00 423.69 m 550.28 423.69 l 551.94 423.69 553.28 425.03 553.28 426.69 c 553.28 466.79 l 553.28 468.45 551.94 469.79 550.28 469.79 c 45.00 469.79 l 43.34 469.79 42.00 468.45 42.00 466.79 c 42.00 426.69 l 42.00 425.03 43.34 423.69 45.00 423.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 454.39 Tm (git ls-files | grep -E "\(\\.env|keystore|\\.pem|secret\)") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 444.19 Tm (git rm --cached .env.local) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 433.99 Tm (echo ".env.local" >> .gitignore && git commit -m "chore: quita env de git") Tj ET
+44.50 399.69 m 59.50 399.69 l 60.88 399.69 62.00 400.81 62.00 402.19 c 62.00 412.19 l 62.00 413.57 60.88 414.69 59.50 414.69 c 44.50 414.69 l 43.12 414.69 42.00 413.57 42.00 412.19 c 42.00 402.19 l 42.00 400.81 43.12 399.69 44.50 399.69 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 403.89 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 403.49 Tm (Buscar secretos olvidados en el c\363digo) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 389.19 Tm (Revisa patrones t\355picos dentro de src/ antes de publicar.) Tj ET
+45.00 356.39 m 550.28 356.39 l 551.94 356.39 553.28 357.73 553.28 359.39 c 553.28 379.09 l 553.28 380.75 551.94 382.09 550.28 382.09 c 45.00 382.09 l 43.34 382.09 42.00 380.75 42.00 379.09 c 42.00 359.39 l 42.00 357.73 43.34 356.39 45.00 356.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 366.69 Tm (grep -rnIE "\(sk-|AKIA|PRIVATE KEY|password\\s*=\)" src/ || echo "\241Limpio!") Tj ET
+44.50 332.39 m 59.50 332.39 l 60.88 332.39 62.00 333.51 62.00 334.89 c 62.00 344.89 l 62.00 346.27 60.88 347.39 59.50 347.39 c 44.50 347.39 l 43.12 347.39 42.00 346.27 42.00 344.89 c 42.00 334.89 l 42.00 333.51 43.12 332.39 44.50 332.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 336.59 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 336.19 Tm (Crear .env.example \(solo nombres, sin valores\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 321.89 Tm (Documenta las variables necesarias sin exponer contrase\361as ni claves.) Tj ET
+45.00 248.29 m 550.28 248.29 l 551.94 248.29 553.28 249.63 553.28 251.29 c 553.28 311.79 l 553.28 313.45 551.94 314.79 550.28 314.79 c 45.00 314.79 l 43.34 314.79 42.00 313.45 42.00 311.79 c 42.00 251.29 l 42.00 249.63 43.34 248.29 45.00 248.29 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 299.39 Tm (cat << 'EOF' > .env.example) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 289.19 Tm (VITE_FIREBASE_API_KEY=) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 278.99 Tm (VITE_FIREBASE_AUTH_DOMAIN=) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 268.79 Tm (VITE_FIREBASE_PROJECT_ID=) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 258.59 Tm (EOF) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Seguridad Defensiva Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4959 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 448.00 816.89 Tm (CABECERAS HTTP Y HTTPS) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Blindando las Respuestas en Vercel) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Las cabeceras HTTP ordenan al navegador bloquear clickjacking, MIME-sniffing y accesos inseguros.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Agregar cabeceras defensivas en vercel.json) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Protege todas las rutas de TU propio sitio.) Tj ET
+45.00 545.99 m 550.28 545.99 l 551.94 545.99 553.28 547.33 553.28 548.99 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 548.99 l 42.00 547.33 43.34 545.99 45.00 545.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm ({) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (  "headers": [) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (    {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (      "source": "/\(.*\)",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (      "headers": [) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (        { "key": "X-Content-Type-Options", "value": "nosniff" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (        { "key": "X-Frame-Options", "value": "DENY" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 617.49 Tm (        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 607.29 Tm (        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 597.09 Tm (        { "key": "Permissions-Policy", "value": "camera=\(\), microphone=\(\), geolocation=\(\)" }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 586.89 Tm (      ]) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 576.69 Tm (    }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 566.49 Tm (  ]) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 556.29 Tm (}) Tj ET
+44.50 521.99 m 59.50 521.99 l 60.88 521.99 62.00 523.11 62.00 524.49 c 62.00 534.49 l 62.00 535.87 60.88 536.99 59.50 536.99 c 44.50 536.99 l 43.12 536.99 42.00 535.87 42.00 534.49 c 42.00 524.49 l 42.00 523.11 43.12 521.99 44.50 521.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 526.19 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 525.79 Tm (Publicar y comprobar en TU propio dominio) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 511.49 Tm (Sustituye por tu dominio despu\351s del despliegue.) Tj ET
+45.00 458.29 m 550.28 458.29 l 551.94 458.29 553.28 459.63 553.28 461.29 c 553.28 501.39 l 553.28 503.05 551.94 504.39 550.28 504.39 c 45.00 504.39 l 43.34 504.39 42.00 503.05 42.00 501.39 c 42.00 461.29 l 42.00 459.63 43.34 458.29 45.00 458.29 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 488.99 Tm (git add vercel.json && git commit -m "chore: cabeceras de seguridad") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 478.79 Tm (git push origin main) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 468.59 Tm (curl -sI https://tutienda.com | grep -iE "\(strict-transport|x-frame|x-content|referrer|permissions\)") Tj ET
+45.00 409.69 m 550.28 409.69 l 551.94 409.69 553.28 411.03 553.28 412.69 c 553.28 446.29 l 553.28 447.95 551.94 449.29 550.28 449.29 c 45.00 449.29 l 43.34 449.29 42.00 447.95 42.00 446.29 c 42.00 412.69 l 42.00 411.03 43.34 409.69 45.00 409.69 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 432.79 Tm (Si tu sitio necesita embeber iframes de confianza) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 420.79 Tm (Cambia X-Frame-Options a SAMEORIGIN solo si necesitas que tu propio dominio pueda embeber la p\341gina.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Seguridad Defensiva Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5595 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 445.77 816.89 Tm (DEFENSA CONTRA PHISHING) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Protecci\363n de Dominio, Correo y Cuentas) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Configura registros DNS defensivos para dificultar la suplantaci\363n de la marca de tu cliente.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Configurar registros TXT SPF y DMARC) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Evita que terceros env\355en correos falsos usando @tutienda.com.) Tj ET
+45.00 617.39 m 550.28 617.39 l 551.94 617.39 553.28 618.73 553.28 620.39 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 620.39 l 42.00 618.73 43.34 617.39 45.00 617.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 688.89 Tm (# Si el dominio NO env\355a correo \(solo web\):) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (Tipo: TXT | Nombre: @      | Valor: v=spf1 -all) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (Tipo: TXT | Nombre: _dmarc | Valor: v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm () Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 648.09 Tm (# Si usa Google Workspace:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (Tipo: TXT | Nombre: @      | Valor: v=spf1 include:_spf.google.com ~all) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (Tipo: TXT | Nombre: _dmarc | Valor: v=DMARC1; p=quarantine; rua=mailto:seguridad@tutienda.com) Tj ET
+44.50 593.39 m 59.50 593.39 l 60.88 593.39 62.00 594.51 62.00 595.89 c 62.00 605.89 l 62.00 607.27 60.88 608.39 59.50 608.39 c 44.50 608.39 l 43.12 608.39 42.00 607.27 42.00 605.89 c 42.00 595.89 l 42.00 594.51 43.12 593.39 44.50 593.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 597.59 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 597.19 Tm (Verificar SPF y DMARC en TU dominio) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 582.89 Tm (Confirma propagaci\363n DNS \(requiere dnsutils\).) Tj ET
+45.00 539.89 m 550.28 539.89 l 551.94 539.89 553.28 541.23 553.28 542.89 c 553.28 572.79 l 553.28 574.45 551.94 575.79 550.28 575.79 c 45.00 575.79 l 43.34 575.79 42.00 574.45 42.00 572.79 c 42.00 542.89 l 42.00 541.23 43.34 539.89 45.00 539.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (dig +short TXT tutienda.com) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 550.19 Tm (dig +short TXT _dmarc.tutienda.com) Tj ET
+44.50 515.89 m 59.50 515.89 l 60.88 515.89 62.00 517.01 62.00 518.39 c 62.00 528.39 l 62.00 529.77 60.88 530.89 59.50 530.89 c 44.50 530.89 l 43.12 530.89 42.00 529.77 42.00 528.39 c 42.00 518.39 l 42.00 517.01 43.12 515.89 44.50 515.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 520.09 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 519.69 Tm (Activar 2FA en las 4 cuentas cr\355ticas) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 505.39 Tm (Usa app autenticadora \(Google Authenticator / Authy\) mejor que SMS:) Tj ET
+45.00 441.99 m 550.28 441.99 l 551.94 441.99 553.28 443.33 553.28 444.99 c 553.28 495.29 l 553.28 496.95 551.94 498.29 550.28 498.29 c 45.00 498.29 l 43.34 498.29 42.00 496.95 42.00 495.29 c 42.00 444.99 l 42.00 443.33 43.34 441.99 45.00 441.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 482.89 Tm (1. Registrador del dominio) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 472.69 Tm (2. GitHub \(Settings > Two-factor authentication\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 462.49 Tm (3. Vercel \(Account Settings > Two-Factor Authentication\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 452.29 Tm (4. Firebase / Google Cloud y correo principal) Tj ET
+45.00 382.79 m 550.28 382.79 l 551.94 382.79 553.28 384.13 553.28 385.79 c 553.28 429.99 l 553.28 431.65 551.94 432.99 550.28 432.99 c 45.00 432.99 l 43.34 432.99 42.00 431.65 42.00 429.99 c 42.00 385.79 l 42.00 384.13 43.34 382.79 45.00 382.79 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 416.49 Tm (C\363mo educar a tu cliente contra phishing) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 404.49 Tm (Revisar siempre el dominio exacto en la barra del navegador, desconfiar de urgencia extrema y no compartir nunca c\363digos) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 393.89 Tm (2FA por chat.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Seguridad Defensiva Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 7649 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 447.64 816.89 Tm (OWASP Y CHECKLIST FINAL) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Buenas Pr\341cticas OWASP y Checklist de Seguridad) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Revisa estos puntos antes de lanzar cualquier sitio, tienda o panel administrativo.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Reglas defensivas clave en React) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (No insertes HTML sin sanitizar y protege siempre enlaces externos.) Tj ET
+45.00 637.79 m 550.28 637.79 l 551.94 637.79 553.28 639.13 553.28 640.79 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 640.79 l 42.00 639.13 43.34 637.79 45.00 637.79 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 688.89 Tm (# EVITA:) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 678.69 Tm (# <div dangerouslySetInnerHTML={{ __html: textoUsuario }} />) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 668.49 Tm (# PREFIERE \(React escapa autom\341ticamente contra XSS\):) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (<div>{textoUsuario}</div>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (<a href={url} target="_blank" rel="noopener noreferrer">Abrir</a>) Tj ET
+44.50 613.79 m 59.50 613.79 l 60.88 613.79 62.00 614.91 62.00 616.29 c 62.00 626.29 l 62.00 627.67 60.88 628.79 59.50 628.79 c 44.50 628.79 l 43.12 628.79 42.00 627.67 42.00 626.29 c 42.00 616.29 l 42.00 614.91 43.12 613.79 44.50 613.79 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 617.99 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 617.59 Tm (Mantenimiento continuo de tu proyecto) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 603.29 Tm (Mant\351n Node en versi\363n LTS y revisa dependencias con frecuencia.) Tj ET
+45.00 570.49 m 550.28 570.49 l 551.94 570.49 553.28 571.83 553.28 573.49 c 553.28 593.19 l 553.28 594.85 551.94 596.19 550.28 596.19 c 45.00 596.19 l 43.34 596.19 42.00 594.85 42.00 593.19 c 42.00 573.49 l 42.00 571.83 43.34 570.49 45.00 570.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (node -v && npm outdated && git status) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 548.49 Tm (Checklist de Blindaje Previo al Lanzamiento) Tj ET
+45.20 528.99 m 52.30 528.99 l 52.96 528.99 53.50 529.53 53.50 530.19 c 53.50 537.29 l 53.50 537.95 52.96 538.49 52.30 538.49 c 45.20 538.49 l 44.54 538.49 44.00 537.95 44.00 537.29 c 44.00 530.19 l 44.00 529.53 44.54 528.99 45.20 528.99 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 530.49 Tm (npm audit sin vulnerabilidades cr\355ticas o altas pendientes) Tj ET
+45.20 511.49 m 52.30 511.49 l 52.96 511.49 53.50 512.03 53.50 512.69 c 53.50 519.79 l 53.50 520.45 52.96 520.99 52.30 520.99 c 45.20 520.99 l 44.54 520.99 44.00 520.45 44.00 519.79 c 44.00 512.69 l 44.00 512.03 44.54 511.49 45.20 511.49 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 512.99 Tm (.env, .env.local y llaves .keystore fuera de GitHub) Tj ET
+45.20 493.99 m 52.30 493.99 l 52.96 493.99 53.50 494.53 53.50 495.19 c 53.50 502.29 l 53.50 502.95 52.96 503.49 52.30 503.49 c 45.20 503.49 l 44.54 503.49 44.00 502.95 44.00 502.29 c 44.00 495.19 l 44.00 494.53 44.54 493.99 45.20 493.99 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 495.49 Tm (Cabeceras HTTP de seguridad activas y comprobadas con curl -sI) Tj ET
+45.20 476.49 m 52.30 476.49 l 52.96 476.49 53.50 477.03 53.50 477.69 c 53.50 484.79 l 53.50 485.45 52.96 485.99 52.30 485.99 c 45.20 485.99 l 44.54 485.99 44.00 485.45 44.00 484.79 c 44.00 477.69 l 44.00 477.03 44.54 476.49 45.20 476.49 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 477.99 Tm (Firestore Rules cerradas por defecto \(solo admin autenticado escribe\)) Tj ET
+45.20 458.99 m 52.30 458.99 l 52.96 458.99 53.50 459.53 53.50 460.19 c 53.50 467.29 l 53.50 467.95 52.96 468.49 52.30 468.49 c 45.20 468.49 l 44.54 468.49 44.00 467.95 44.00 467.29 c 44.00 460.19 l 44.00 459.53 44.54 458.99 45.20 458.99 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 460.49 Tm (Registros SPF y DMARC configurados en DNS) Tj ET
+45.20 441.49 m 52.30 441.49 l 52.96 441.49 53.50 442.03 53.50 442.69 c 53.50 449.79 l 53.50 450.45 52.96 450.99 52.30 450.99 c 45.20 450.99 l 44.54 450.99 44.00 450.45 44.00 449.79 c 44.00 442.69 l 44.00 442.03 44.54 441.49 45.20 441.49 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 442.99 Tm (2FA activo en GitHub, Vercel, Firebase y registrador) Tj ET
+45.20 423.99 m 52.30 423.99 l 52.96 423.99 53.50 424.53 53.50 425.19 c 53.50 432.29 l 53.50 432.95 52.96 433.49 52.30 433.49 c 45.20 433.49 l 44.54 433.49 44.00 432.95 44.00 432.29 c 44.00 425.19 l 44.00 424.53 44.54 423.99 45.20 423.99 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 425.49 Tm (Sin uso de dangerouslySetInnerHTML con texto no confiable) Tj ET
+45.00 373.99 m 550.28 373.99 l 551.94 373.99 553.28 375.33 553.28 376.99 c 553.28 405.99 l 553.28 407.65 551.94 408.99 550.28 408.99 c 45.00 408.99 l 43.34 408.99 42.00 407.65 42.00 405.99 c 42.00 376.99 l 42.00 375.33 43.34 373.99 45.00 373.99 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 394.49 Tm (\277Se filtr\363 una clave en GitHub por accidente?) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 382.49 Tm (Borrar el archivo no basta: revoca y genera una NUEVA clave inmediatamente en el proveedor antes de limpiar el repositorio.) Tj ET
+45.50 299.99 m 549.78 299.99 l 551.71 299.99 553.28 301.56 553.28 303.49 c 553.28 360.49 l 553.28 362.42 551.71 363.99 549.78 363.99 c 45.50 363.99 l 43.57 363.99 42.00 362.42 42.00 360.49 c 42.00 303.49 l 42.00 301.56 43.57 299.99 45.50 299.99 c h
+0.071 0.078 0.102 rg f
+42.00 361.19 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 341.99 Tm (Construye, publica y protege proyectos reales con C\363digo Zero) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 326.99 Tm (En C\363digo Zero Mentor\355a aprendes Termux, Git, tiendas reales, Firebase, apps y seguridad defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 311.99 Tm (Accede a: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Seguridad Defensiva Web \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Gu\355a Seguridad Defensiva Web) /Author (CÛdigo Zero MentorÌa) /Subject (GuÌa Pr·ctica) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000007275 00000 n 
+0000007438 00000 n 
+0000012449 00000 n 
+0000012612 00000 n 
+0000018259 00000 n 
+0000018423 00000 n 
+0000026125 00000 n 
+0000026290 00000 n 
+0000026368 00000 n 
+0000026487 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+26538
+%%EOF

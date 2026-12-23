@@ -1,0 +1,336 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7998 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTOR\315A \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Gu\355a: Panel Admin + Firebase) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Inicio de Sesi\363n Seguro y Base en Tiempo Real) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Agrega autenticaci\363n, gesti\363n de productos \(CRUD\) y reglas de seguridad en Firestore - sin mantener un servidor) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (propio.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (\277POR QU\311 EMPEZAR CON FIREBASE AUTHENTICATION + FIRESTORE?) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Cuenta con plan gratuito amplio, actualiza tu cat\341logo en tiempo real al guardar un producto y se integra directo con) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (React y Vercel en minutos.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASO A PASO: CREANDO Y CONECTANDO FIREBASE) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Instalar el SDK oficial de Firebase) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Ejec\372talo dentro de la carpeta de tu proyecto React/Vite.) Tj ET
+45.00 521.59 m 550.28 521.59 l 551.94 521.59 553.28 522.93 553.28 524.59 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 524.59 l 42.00 522.93 43.34 521.59 45.00 521.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (cd mi-tienda) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 531.89 Tm (npm install firebase) Tj ET
+44.50 497.59 m 59.50 497.59 l 60.88 497.59 62.00 498.71 62.00 500.09 c 62.00 510.09 l 62.00 511.47 60.88 512.59 59.50 512.59 c 44.50 512.59 l 43.12 512.59 42.00 511.47 42.00 510.09 c 42.00 500.09 l 42.00 498.71 43.12 497.59 44.50 497.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 501.79 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 501.39 Tm (Crear el proyecto en Firebase Console) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 487.09 Tm (Pasos r\341pidos en console.firebase.google.com:) Tj ET
+45.00 413.49 m 550.28 413.49 l 551.94 413.49 553.28 414.83 553.28 416.49 c 553.28 476.99 l 553.28 478.65 551.94 479.99 550.28 479.99 c 45.00 479.99 l 43.34 479.99 42.00 478.65 42.00 476.99 c 42.00 416.49 l 42.00 414.83 43.34 413.49 45.00 413.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 464.59 Tm (1. Crear proyecto -> escribe el nombre de tu tienda) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 454.39 Tm (2. Build > Authentication > Activar "Correo electr\363nico/Contrase\361a") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 444.19 Tm (3. En Users, agrega el correo y contrase\361a fuerte del administrador) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 433.99 Tm (4. Build > Firestore Database > Crear en modo producci\363n) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 423.79 Tm (5. Configuraci\363n > Agregar app Web \(</>\) -> copia firebaseConfig) Tj ET
+44.50 389.49 m 59.50 389.49 l 60.88 389.49 62.00 390.61 62.00 391.99 c 62.00 401.99 l 62.00 403.37 60.88 404.49 59.50 404.49 c 44.50 404.49 l 43.12 404.49 42.00 403.37 42.00 401.99 c 42.00 391.99 l 42.00 390.61 43.12 389.49 44.50 389.49 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 393.69 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 393.29 Tm (Guardar credenciales en .env.local \(fuera de Git\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 378.99 Tm (En Vite, las variables p\372blicas del navegador empiezan con VITE_.) Tj ET
+45.00 284.99 m 550.28 284.99 l 551.94 284.99 553.28 286.33 553.28 287.99 c 553.28 368.89 l 553.28 370.55 551.94 371.89 550.28 371.89 c 45.00 371.89 l 43.34 371.89 42.00 370.55 42.00 368.89 c 42.00 287.99 l 42.00 286.33 43.34 284.99 45.00 284.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 356.49 Tm (cat << 'EOF' > .env.local) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 346.29 Tm (VITE_FIREBASE_API_KEY=TU_API_KEY) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 336.09 Tm (VITE_FIREBASE_AUTH_DOMAIN=tu-proyecto.firebaseapp.com) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 325.89 Tm (VITE_FIREBASE_PROJECT_ID=tu-proyecto) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 315.69 Tm (VITE_FIREBASE_STORAGE_BUCKET=tu-proyecto.appspot.com) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 305.49 Tm (VITE_FIREBASE_APP_ID=1:000000:web:abc123) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 295.29 Tm (EOF) Tj ET
+44.50 260.99 m 59.50 260.99 l 60.88 260.99 62.00 262.11 62.00 263.49 c 62.00 273.49 l 62.00 274.87 60.88 275.99 59.50 275.99 c 44.50 275.99 l 43.12 275.99 42.00 274.87 42.00 273.49 c 42.00 263.49 l 42.00 262.11 43.12 260.99 44.50 260.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 265.19 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 264.79 Tm (Confirmar que .env.local est\351 en .gitignore) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 250.49 Tm (En Vercel agrega estas mismas claves en Settings > Environment Variables.) Tj ET
+45.00 207.49 m 550.28 207.49 l 551.94 207.49 553.28 208.83 553.28 210.49 c 553.28 240.39 l 553.28 242.05 551.94 243.39 550.28 243.39 c 45.00 243.39 l 43.34 243.39 42.00 242.05 42.00 240.39 c 42.00 210.49 l 42.00 208.83 43.34 207.49 45.00 207.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 227.99 Tm (echo ".env.local" >> .gitignore) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 217.79 Tm (git status  # .env.local NO debe aparecer en la lista) Tj ET
+45.00 148.29 m 550.28 148.29 l 551.94 148.29 553.28 149.63 553.28 151.29 c 553.28 195.49 l 553.28 197.15 551.94 198.49 550.28 198.49 c 45.00 198.49 l 43.34 198.49 42.00 197.15 42.00 195.49 c 42.00 151.29 l 42.00 149.63 43.34 148.29 45.00 148.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 181.99 Tm (\277Por qu\351 apiKey va en el frontend pero exige Reglas?) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 169.99 Tm (Solo identifica tu proyecto. Quien protege realmente tus datos son las Firestore Security Rules \(p\341gina 4\) - nunca uses allow) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 159.39 Tm (read, write: if true;) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Panel Admin + Firebase \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 6086 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 455.96 816.89 Tm (CONEXI\323N Y LOGIN ADMIN) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Inicializando Firebase y Protegiendo el Acceso) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Crea un m\363dulo centralizado para autenticaci\363n y base de datos.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Crear src/lib/firebase.js) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Inicializa app, auth y db usando las variables de entorno de Vite.) Tj ET
+45.00 545.99 m 550.28 545.99 l 551.94 545.99 553.28 547.33 553.28 548.99 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 548.99 l 42.00 547.33 43.34 545.99 45.00 545.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (import { initializeApp } from "firebase/app";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (import { getAuth } from "firebase/auth";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (import { getFirestore } from "firebase/firestore";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (const firebaseConfig = {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 617.49 Tm (  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 607.29 Tm (  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 597.09 Tm (  appId: import.meta.env.VITE_FIREBASE_APP_ID,) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 586.89 Tm (};) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 576.69 Tm (const app = initializeApp\(firebaseConfig\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 566.49 Tm (export const auth = getAuth\(app\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 556.29 Tm (export const db = getFirestore\(app\);) Tj ET
+44.50 521.99 m 59.50 521.99 l 60.88 521.99 62.00 523.11 62.00 524.49 c 62.00 534.49 l 62.00 535.87 60.88 536.99 59.50 536.99 c 44.50 536.99 l 43.12 536.99 42.00 535.87 42.00 534.49 c 42.00 524.49 l 42.00 523.11 43.12 521.99 44.50 521.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 526.19 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 525.79 Tm (Funciones de inicio y cierre de sesi\363n) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 511.49 Tm (Usa signInWithEmailAndPassword en el formulario de /admin.) Tj ET
+45.00 427.69 m 550.28 427.69 l 551.94 427.69 553.28 429.03 553.28 430.69 c 553.28 501.39 l 553.28 503.05 551.94 504.39 550.28 504.39 c 45.00 504.39 l 43.34 504.39 42.00 503.05 42.00 501.39 c 42.00 430.69 l 42.00 429.03 43.34 427.69 45.00 427.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 488.99 Tm (import { signInWithEmailAndPassword, signOut } from "firebase/auth";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 478.79 Tm (import { auth } from "./firebase";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 468.59 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 458.39 Tm (export const entrarAdmin = \(email, clave\) =>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 448.19 Tm (  signInWithEmailAndPassword\(auth, email, clave\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 437.99 Tm (export const salirAdmin = \(\) => signOut\(auth\);) Tj ET
+44.50 403.69 m 59.50 403.69 l 60.88 403.69 62.00 404.81 62.00 406.19 c 62.00 416.19 l 62.00 417.57 60.88 418.69 59.50 418.69 c 44.50 418.69 l 43.12 418.69 42.00 417.57 42.00 416.19 c 42.00 406.19 l 42.00 404.81 43.12 403.69 44.50 403.69 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 407.89 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 407.49 Tm (Escuchar la sesi\363n con onAuthStateChanged) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 393.19 Tm (Si user es null, muestra \372nicamente la pantalla de inicio de sesi\363n.) Tj ET
+45.00 319.59 m 550.28 319.59 l 551.94 319.59 553.28 320.93 553.28 322.59 c 553.28 383.09 l 553.28 384.75 551.94 386.09 550.28 386.09 c 45.00 386.09 l 43.34 386.09 42.00 384.75 42.00 383.09 c 42.00 322.59 l 42.00 320.93 43.34 319.59 45.00 319.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 370.69 Tm (import { onAuthStateChanged } from "firebase/auth";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 360.49 Tm (useEffect\(\(\) => {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 350.29 Tm (  const unsub = onAuthStateChanged\(auth, \(u\) => setUser\(u\)\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 340.09 Tm (  return \(\) => unsub\(\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 329.89 Tm (}, []\);) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Panel Admin + Firebase \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6098 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 465.43 816.89 Tm (CRUD EN TIEMPO REAL) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Crear, Listar, Editar y Eliminar Productos) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Todas las operaciones reales de Firestore en src/lib/productosService.js.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Escuchar productos en tiempo real \(onSnapshot\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Cada cambio en el panel aparece al instante en la tienda p\372blica.) Tj ET
+45.00 596.99 m 550.28 596.99 l 551.94 596.99 553.28 598.33 553.28 599.99 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 599.99 l 42.00 598.33 43.34 596.99 45.00 596.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (import { collection, onSnapshot, query, orderBy } from "firebase/firestore";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (import { db } from "./firebase";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (export function observarProductos\(alActualizar\) {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (  const q = query\(collection\(db, "productos"\), orderBy\("nombre"\)\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (  return onSnapshot\(q, \(snap\) => {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (    alActualizar\(snap.docs.map\(\(d\) => \({ id: d.id, ...d.data\(\) }\)\)\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 617.49 Tm (  }\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 607.29 Tm (}) Tj ET
+44.50 572.99 m 59.50 572.99 l 60.88 572.99 62.00 574.11 62.00 575.49 c 62.00 585.49 l 62.00 586.87 60.88 587.99 59.50 587.99 c 44.50 587.99 l 43.12 587.99 42.00 586.87 42.00 585.49 c 42.00 575.49 l 42.00 574.11 43.12 572.99 44.50 572.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 577.19 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 576.79 Tm (Crear nuevo producto \(addDoc\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 562.49 Tm (Valida siempre nombre y precio positivo antes de guardar.) Tj ET
+45.00 427.69 m 550.28 427.69 l 551.94 427.69 553.28 429.03 553.28 430.69 c 553.28 552.39 l 553.28 554.05 551.94 555.39 550.28 555.39 c 45.00 555.39 l 43.34 555.39 42.00 554.05 42.00 552.39 c 42.00 430.69 l 42.00 429.03 43.34 427.69 45.00 427.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 539.99 Tm (import { addDoc, serverTimestamp } from "firebase/firestore";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 529.79 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 519.59 Tm (export async function crearProducto\(datos\) {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 509.39 Tm (  return addDoc\(collection\(db, "productos"\), {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 499.19 Tm (    nombre: datos.nombre.trim\(\),) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 488.99 Tm (    precio: Number\(datos.precio\),) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 478.79 Tm (    categoria: datos.categoria.trim\(\),) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 468.59 Tm (    activo: true,) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 458.39 Tm (    creadoEn: serverTimestamp\(\),) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 448.19 Tm (  }\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 437.99 Tm (}) Tj ET
+44.50 403.69 m 59.50 403.69 l 60.88 403.69 62.00 404.81 62.00 406.19 c 62.00 416.19 l 62.00 417.57 60.88 418.69 59.50 418.69 c 44.50 418.69 l 43.12 418.69 42.00 417.57 42.00 416.19 c 42.00 406.19 l 42.00 404.81 43.12 403.69 44.50 403.69 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 407.89 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 407.49 Tm (Editar y eliminar producto \(updateDoc / deleteDoc\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 393.19 Tm (Pasa el ID del documento obtenido de Firestore.) Tj ET
+45.00 309.39 m 550.28 309.39 l 551.94 309.39 553.28 310.73 553.28 312.39 c 553.28 383.09 l 553.28 384.75 551.94 386.09 550.28 386.09 c 45.00 386.09 l 43.34 386.09 42.00 384.75 42.00 383.09 c 42.00 312.39 l 42.00 310.73 43.34 309.39 45.00 309.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 370.69 Tm (import { doc, updateDoc, deleteDoc } from "firebase/firestore";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 360.49 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 350.29 Tm (export const editarProducto = \(id, campos\) =>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 340.09 Tm (  updateDoc\(doc\(db, "productos", id\), campos\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 329.89 Tm (export const eliminarProducto = \(id\) =>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 319.69 Tm (  deleteDoc\(doc\(db, "productos", id\)\);) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Panel Admin + Firebase \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 7998 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 468.78 816.89 Tm (REGLAS Y SEGURIDAD) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Firestore Rules Seguras + Checklist) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Sin reglas estrictas, cualquier persona podr\355a borrar o modificar tu cat\341logo.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Reglas seguras \(Firestore > Reglas\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Cualquiera puede LEER el cat\341logo, pero SOLO el administrador puede escribir.) Tj ET
+45.00 525.59 m 550.28 525.59 l 551.94 525.59 553.28 526.93 553.28 528.59 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 528.59 l 42.00 526.93 43.34 525.59 45.00 525.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (rules_version = "2";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (service cloud.firestore {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (  match /databases/{database}/documents {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (    match /productos/{docId} {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (      allow read: if true;) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (      allow create, update: if request.auth != null) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (        && request.auth.token.email == "TU-ADMIN@CORREO.COM") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 617.49 Tm (        && request.resource.data.nombre is string) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 607.29 Tm (        && request.resource.data.precio is number) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 597.09 Tm (        && request.resource.data.precio > 0;) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 586.89 Tm (      allow delete: if request.auth != null) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 576.69 Tm (        && request.auth.token.email == "TU-ADMIN@CORREO.COM";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 566.49 Tm (    }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 556.29 Tm (    match /{document=**} { allow read, write: if false; }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 546.09 Tm (  }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 535.89 Tm (}) Tj ET
+44.50 501.59 m 59.50 501.59 l 60.88 501.59 62.00 502.71 62.00 504.09 c 62.00 514.09 l 62.00 515.47 60.88 516.59 59.50 516.59 c 44.50 516.59 l 43.12 516.59 42.00 515.47 42.00 514.09 c 42.00 504.09 l 42.00 502.71 43.12 501.59 44.50 501.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 505.79 Tm (12) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 505.39 Tm (Autorizar tu dominio en Authentication) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 491.09 Tm (Authentication > Settings > Authorized domains > a\361ade tu dominio de Vercel:) Tj ET
+45.00 448.09 m 550.28 448.09 l 551.94 448.09 553.28 449.43 553.28 451.09 c 553.28 480.99 l 553.28 482.65 551.94 483.99 550.28 483.99 c 45.00 483.99 l 43.34 483.99 42.00 482.65 42.00 480.99 c 42.00 451.09 l 42.00 449.43 43.34 448.09 45.00 448.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 468.59 Tm (tutienda.vercel.app) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 458.39 Tm (www.tutienda.com) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 426.09 Tm (Checklist Antes de Entregar el Panel) Tj ET
+45.20 406.59 m 52.30 406.59 l 52.96 406.59 53.50 407.13 53.50 407.79 c 53.50 414.89 l 53.50 415.55 52.96 416.09 52.30 416.09 c 45.20 416.09 l 44.54 416.09 44.00 415.55 44.00 414.89 c 44.00 407.79 l 44.00 407.13 44.54 406.59 45.20 406.59 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 408.09 Tm (Variables VITE_FIREBASE_* cargadas en Vercel \(Environment Variables\)) Tj ET
+45.20 388.59 m 52.30 388.59 l 52.96 388.59 53.50 389.13 53.50 389.79 c 53.50 396.89 l 53.50 397.55 52.96 398.09 52.30 398.09 c 45.20 398.09 l 44.54 398.09 44.00 397.55 44.00 396.89 c 44.00 389.79 l 44.00 389.13 44.54 388.59 45.20 388.59 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 390.09 Tm (.env.local incluido en .gitignore y fuera de GitHub) Tj ET
+45.20 370.59 m 52.30 370.59 l 52.96 370.59 53.50 371.13 53.50 371.79 c 53.50 378.89 l 53.50 379.55 52.96 380.09 52.30 380.09 c 45.20 380.09 l 44.54 380.09 44.00 379.55 44.00 378.89 c 44.00 371.79 l 44.00 371.13 44.54 370.59 45.20 370.59 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 372.09 Tm (Inicio de sesi\363n activo con contrase\361a fuerte del administrador) Tj ET
+45.20 352.59 m 52.30 352.59 l 52.96 352.59 53.50 353.13 53.50 353.79 c 53.50 360.89 l 53.50 361.55 52.96 362.09 52.30 362.09 c 45.20 362.09 l 44.54 362.09 44.00 361.55 44.00 360.89 c 44.00 353.79 l 44.00 353.13 44.54 352.59 45.20 352.59 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 354.09 Tm (Firestore Rules publicadas bloqueando escritura a visitantes) Tj ET
+45.20 334.59 m 52.30 334.59 l 52.96 334.59 53.50 335.13 53.50 335.79 c 53.50 342.89 l 53.50 343.55 52.96 344.09 52.30 344.09 c 45.20 344.09 l 44.54 344.09 44.00 343.55 44.00 342.89 c 44.00 335.79 l 44.00 335.13 44.54 334.59 45.20 334.59 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 336.09 Tm (Flujo completo probado: crear, editar, recargar y eliminar producto) Tj ET
+45.00 286.09 m 550.28 286.09 l 551.94 286.09 553.28 287.43 553.28 289.09 c 553.28 318.09 l 553.28 319.75 551.94 321.09 550.28 321.09 c 45.00 321.09 l 43.34 321.09 42.00 319.75 42.00 318.09 c 42.00 289.09 l 42.00 287.43 43.34 286.09 45.00 286.09 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 306.59 Tm (Error "Missing or insufficient permissions") Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 294.59 Tm (Comprueba que iniciaste sesi\363n con el correo exacto autorizado en Firestore Rules y que pulsaste "Publicar".) Tj ET
+45.50 212.09 m 549.78 212.09 l 551.71 212.09 553.28 213.66 553.28 215.59 c 553.28 272.59 l 553.28 274.52 551.71 276.09 549.78 276.09 c 45.50 276.09 l 43.57 276.09 42.00 274.52 42.00 272.59 c 42.00 215.59 l 42.00 213.66 43.57 212.09 45.50 212.09 c h
+0.071 0.078 0.102 rg f
+42.00 273.29 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 254.09 Tm (Aprende a crear y vender sistemas reales con panel admin) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 239.09 Tm (En C\363digo Zero Mentor\355a aprendes Termux, Git, tiendas reales, Firebase, apps y seguridad defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 224.09 Tm (Accede a: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Panel Admin + Firebase \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Gu\355a Panel Admin + Firebase) /Author (CÛdigo Zero MentorÌa) /Subject (GuÌa Pr·ctica) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000008459 00000 n 
+0000008622 00000 n 
+0000014760 00000 n 
+0000014923 00000 n 
+0000021073 00000 n 
+0000021237 00000 n 
+0000029288 00000 n 
+0000029453 00000 n 
+0000029531 00000 n 
+0000029649 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+29700
+%%EOF

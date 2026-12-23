@@ -1,0 +1,341 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7625 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTOR\315A \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Gu\355a: Apps en Play Store) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Crea, Genera APK/AAB y Publica desde el Celular) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Todos los comandos desde cero para convertir tu proyecto React/Vite en app Android usando Termux + Capacitor) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (+ GitHub Actions en la nube.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (EL SECRETO PARA COMPILAR SIN COMPUTADORA) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Compilar Android pesado en el celular se traba por falta de memoria. Usamos Capacitor en Termux para estructurar el) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (app y GitHub Actions \(gratis\) para generar el .apk/.aab en la nube.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASO A PASO: CONVIRTIENDO EL SITIO EN APP ANDROID) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Preparar Termux y entrar a tu proyecto) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Si ya instalaste Git y Node.js LTS, entra a la carpeta de tu sitio \(o crea una nueva\).) Tj ET
+45.00 511.39 m 550.28 511.39 l 551.94 511.39 553.28 512.73 553.28 514.39 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 514.39 l 42.00 512.73 43.34 511.39 45.00 511.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (pkg update -y && pkg install -y git nodejs-lts openjdk-17 nano) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 531.89 Tm (npm create vite@latest mi-app -- --template react) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 521.69 Tm (cd mi-app && npm install) Tj ET
+44.50 487.39 m 59.50 487.39 l 60.88 487.39 62.00 488.51 62.00 489.89 c 62.00 499.89 l 62.00 501.27 60.88 502.39 59.50 502.39 c 44.50 502.39 l 43.12 502.39 42.00 501.27 42.00 499.89 c 42.00 489.89 l 42.00 488.51 43.12 487.39 44.50 487.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 491.59 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 491.19 Tm (Instalar Capacitor \(convierte tu web en app nativa\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 476.89 Tm (Empaqueta tu proyecto React/Vite dentro de una aplicaci\363n Android real.) Tj ET
+45.00 433.89 m 550.28 433.89 l 551.94 433.89 553.28 435.23 553.28 436.89 c 553.28 466.79 l 553.28 468.45 551.94 469.79 550.28 469.79 c 45.00 469.79 l 43.34 469.79 42.00 468.45 42.00 466.79 c 42.00 436.89 l 42.00 435.23 43.34 433.89 45.00 433.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 454.39 Tm (npm install @capacitor/core @capacitor/android) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 444.19 Tm (npm install -D @capacitor/cli) Tj ET
+44.50 409.89 m 59.50 409.89 l 60.88 409.89 62.00 411.01 62.00 412.39 c 62.00 422.39 l 62.00 423.77 60.88 424.89 59.50 424.89 c 44.50 424.89 l 43.12 424.89 42.00 423.77 42.00 422.39 c 42.00 412.39 l 42.00 411.01 43.12 409.89 44.50 409.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 414.09 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 413.69 Tm (Inicializar la configuraci\363n del aplicativo) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 399.39 Tm (Cambia "Mi App" por tu nombre y "com.tuproyecto.app" por un ID \372nico en min\372sculas.) Tj ET
+45.00 356.39 m 550.28 356.39 l 551.94 356.39 553.28 357.73 553.28 359.39 c 553.28 389.29 l 553.28 390.95 551.94 392.29 550.28 392.29 c 45.00 392.29 l 43.34 392.29 42.00 390.95 42.00 389.29 c 42.00 359.39 l 42.00 357.73 43.34 356.39 45.00 356.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 376.89 Tm (npx cap init "Mi App" "com.tuproyecto.app" --web-dir dist) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 366.69 Tm (npm run build) Tj ET
+44.50 332.39 m 59.50 332.39 l 60.88 332.39 62.00 333.51 62.00 334.89 c 62.00 344.89 l 62.00 346.27 60.88 347.39 59.50 347.39 c 44.50 347.39 l 43.12 347.39 42.00 346.27 42.00 344.89 c 42.00 334.89 l 42.00 333.51 43.12 332.39 44.50 332.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 336.59 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 336.19 Tm (Crear la carpeta nativa Android) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 321.89 Tm (Genera la estructura oficial Android \(Gradle, AndroidManifest, \355conos\) lista para compilar.) Tj ET
+45.00 278.89 m 550.28 278.89 l 551.94 278.89 553.28 280.23 553.28 281.89 c 553.28 311.79 l 553.28 313.45 551.94 314.79 550.28 314.79 c 45.00 314.79 l 43.34 314.79 42.00 313.45 42.00 311.79 c 42.00 281.89 l 42.00 280.23 43.34 278.89 45.00 278.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 299.39 Tm (npx cap add android) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 289.19 Tm (npx cap sync android) Tj ET
+44.50 254.89 m 59.50 254.89 l 60.88 254.89 62.00 256.01 62.00 257.39 c 62.00 267.39 l 62.00 268.77 60.88 269.89 59.50 269.89 c 44.50 269.89 l 43.12 269.89 42.00 268.77 42.00 267.39 c 42.00 257.39 l 42.00 256.01 43.12 254.89 44.50 254.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 259.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 258.69 Tm (Comprobar capacitor.config.json) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 244.39 Tm (Verifica que "webDir" apunte a "dist" y que el appId sea definitivo.) Tj ET
+45.00 201.39 m 550.28 201.39 l 551.94 201.39 553.28 202.73 553.28 204.39 c 553.28 234.29 l 553.28 235.95 551.94 237.29 550.28 237.29 c 45.00 237.29 l 43.34 237.29 42.00 235.95 42.00 234.29 c 42.00 204.39 l 42.00 202.73 43.34 201.39 45.00 201.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 221.89 Tm (cat capacitor.config.json) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 211.69 Tm (# Esperado: "appId": "com.tuproyecto.app", "webDir": "dist") Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Apps & Play Store \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 7311 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 452.17 816.89 Tm (BUILD GRATIS EN LA NUBE) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Generando el APK de Prueba \(GitHub Actions\)) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (En lugar de instalar Android Studio \(+10 GB\), deja que los servidores gratuitos de GitHub compilen tu app.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Crear la carpeta del flujo autom\341tico) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (GitHub busca aqu\355 las instrucciones de compilaci\363n en la nube.) Tj ET
+45.00 668.39 m 550.28 668.39 l 551.94 668.39 553.28 669.73 553.28 671.39 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 671.39 l 42.00 669.73 43.34 668.39 45.00 668.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (mkdir -p .github/workflows) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (nano .github/workflows/android.yml) Tj ET
+44.50 644.39 m 59.50 644.39 l 60.88 644.39 62.00 645.51 62.00 646.89 c 62.00 656.89 l 62.00 658.27 60.88 659.39 59.50 659.39 c 44.50 659.39 l 43.12 659.39 42.00 658.27 42.00 656.89 c 42.00 646.89 l 42.00 645.51 43.12 644.39 44.50 644.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 648.59 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 648.19 Tm (Pegar el archivo android.yml) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 633.89 Tm (Respeta exactamente los espacios, guarda con CTRL+O + Enter y sal con CTRL+X.) Tj ET
+45.00 397.09 m 550.28 397.09 l 551.94 397.09 553.28 398.43 553.28 400.09 c 553.28 623.79 l 553.28 625.45 551.94 626.79 550.28 626.79 c 45.00 626.79 l 43.34 626.79 42.00 625.45 42.00 623.79 c 42.00 400.09 l 42.00 398.43 43.34 397.09 45.00 397.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 611.39 Tm (name: Build Android App) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 601.19 Tm (on:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 590.99 Tm (  push:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (    branches: [main]) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (  workflow_dispatch:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (jobs:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 550.19 Tm (  build:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 539.99 Tm (    runs-on: ubuntu-latest) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 529.79 Tm (    steps:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 519.59 Tm (      - uses: actions/checkout@v4) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 509.39 Tm (      - uses: actions/setup-node@v4) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 499.19 Tm (        with: { node-version: 20 }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 488.99 Tm (      - uses: actions/setup-java@v4) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 478.79 Tm (        with: { distribution: temurin, java-version: 17 }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 468.59 Tm (      - run: npm install && npm run build) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 458.39 Tm (      - run: npx cap sync android) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 448.19 Tm (      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 437.99 Tm (      - uses: actions/upload-artifact@v4) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 427.79 Tm (        with:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 417.59 Tm (          name: app-prueba-apk) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 407.39 Tm (          path: android/app/build/outputs/apk/debug/app-debug.apk) Tj ET
+44.50 373.09 m 59.50 373.09 l 60.88 373.09 62.00 374.21 62.00 375.59 c 62.00 385.59 l 62.00 386.97 60.88 388.09 59.50 388.09 c 44.50 388.09 l 43.12 388.09 42.00 386.97 42.00 385.59 c 42.00 375.59 l 42.00 374.21 43.12 373.09 44.50 373.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 377.29 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 376.89 Tm (Subir a GitHub e iniciar la compilaci\363n) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 362.59 Tm (Crea un repositorio vac\355o en github.com y ejecuta dentro de mi-app:) Tj ET
+45.00 288.99 m 550.28 288.99 l 551.94 288.99 553.28 290.33 553.28 291.99 c 553.28 352.49 l 553.28 354.15 551.94 355.49 550.28 355.49 c 45.00 355.49 l 43.34 355.49 42.00 354.15 42.00 352.49 c 42.00 291.99 l 42.00 290.33 43.34 288.99 45.00 288.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 340.09 Tm (git init && git add .) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 329.89 Tm (git commit -m "Primer app Android") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 319.69 Tm (git branch -M main) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 309.49 Tm (git remote add origin https://github.com/TU-USUARIO/mi-app.git) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 299.29 Tm (git push -u origin main) Tj ET
+44.50 264.99 m 59.50 264.99 l 60.88 264.99 62.00 266.11 62.00 267.49 c 62.00 277.49 l 62.00 278.87 60.88 279.99 59.50 279.99 c 44.50 279.99 l 43.12 279.99 42.00 278.87 42.00 277.49 c 42.00 267.49 l 42.00 266.11 43.12 264.99 44.50 264.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 269.19 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 268.79 Tm (Descargar e instalar el APK en tu celular) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 254.49 Tm (En github.com entra a la pesta\361a "Actions" > build verde > baja hasta "Artifacts":) Tj ET
+45.00 211.49 m 550.28 211.49 l 551.94 211.49 553.28 212.83 553.28 214.49 c 553.28 244.39 l 553.28 246.05 551.94 247.39 550.28 247.39 c 45.00 247.39 l 43.34 247.39 42.00 246.05 42.00 244.39 c 42.00 214.49 l 42.00 212.83 43.34 211.49 45.00 211.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 231.99 Tm (1. Pulsa "app-prueba-apk" para descargar el .zip) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 221.79 Tm (2. Extrae "app-debug.apk" e inst\341lalo en Android) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Apps & Play Store \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7544 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 436.05 816.89 Tm (FIRMA DIGITAL Y PUBLICACI\323N) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Archivo Oficial \(.AAB\) y Env\355o a Play Store) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Google Play exige un Android App Bundle \(.aab\) firmado con tu llave digital exclusiva.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Generar tu llave de firma \(.keystore\) en Termux) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (\241Guarda este archivo y sus contrase\361as para siempre! Sin ella no podr\341s actualizar el mismo app.) Tj ET
+45.00 647.99 m 550.28 647.99 l 551.94 647.99 553.28 649.33 553.28 650.99 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 650.99 l 42.00 649.33 43.34 647.99 45.00 647.99 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (keytool -genkey -v -keystore release.keystore \\) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (  -alias mi-llave -keyalg RSA -keysize 2048 -validity 10000) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 668.49 Tm (# Convertir a texto para pegar en GitHub Secrets:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (base64 -w 0 release.keystore > keystore.txt && cat keystore.txt) Tj ET
+44.50 623.99 m 59.50 623.99 l 60.88 623.99 62.00 625.11 62.00 626.49 c 62.00 636.49 l 62.00 637.87 60.88 638.99 59.50 638.99 c 44.50 638.99 l 43.12 638.99 42.00 637.87 42.00 636.49 c 42.00 626.49 l 42.00 625.11 43.12 623.99 44.50 623.99 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 628.19 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 627.79 Tm (Guardar la llave en GitHub Secrets) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 613.49 Tm (En tu repositorio: Settings > Secrets and variables > Actions > New repository secret:) Tj ET
+45.00 550.09 m 550.28 550.09 l 551.94 550.09 553.28 551.43 553.28 553.09 c 553.28 603.39 l 553.28 605.05 551.94 606.39 550.28 606.39 c 45.00 606.39 l 43.34 606.39 42.00 605.05 42.00 603.39 c 42.00 553.09 l 42.00 551.43 43.34 550.09 45.00 550.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 590.99 Tm (KEYSTORE_BASE64   -> pega todo el texto de keystore.txt) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 580.79 Tm (KEYSTORE_PASSWORD -> contrase\361a del archivo release.keystore) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (KEY_ALIAS         -> mi-llave) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (KEY_PASSWORD      -> contrase\361a de la llave) Tj ET
+44.50 526.09 m 59.50 526.09 l 60.88 526.09 62.00 527.21 62.00 528.59 c 62.00 538.59 l 62.00 539.97 60.88 541.09 59.50 541.09 c 44.50 541.09 l 43.12 541.09 42.00 539.97 42.00 538.59 c 42.00 528.59 l 42.00 527.21 43.12 526.09 44.50 526.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 530.29 Tm (12) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 529.89 Tm (Cambiar el paso a bundleRelease \(.aab\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 515.59 Tm (En .github/workflows/android.yml reemplaza assembleDebug por:) Tj ET
+45.00 319.59 m 550.28 319.59 l 551.94 319.59 553.28 320.93 553.28 322.59 c 553.28 505.49 l 553.28 507.15 551.94 508.49 550.28 508.49 c 45.00 508.49 l 43.34 508.49 42.00 507.15 42.00 505.49 c 42.00 322.59 l 42.00 320.93 43.34 319.59 45.00 319.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 493.09 Tm (- name: Generar App Bundle Firmado \(.aab\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 482.89 Tm (  env:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 472.69 Tm (    KS: ${{ secrets.KEYSTORE_BASE64 }}) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 462.49 Tm (    KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 452.29 Tm (    ALIAS: ${{ secrets.KEY_ALIAS }}) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 442.09 Tm (    KEY_PASS: ${{ secrets.KEY_PASSWORD }}) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 431.89 Tm (  run: |) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 421.69 Tm (    echo "$KS" | base64 -d > android/app/release.keystore) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 411.49 Tm (    cd android && ./gradlew bundleRelease \\) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 401.29 Tm (      -Pandroid.injected.signing.store.file=release.keystore \\) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 391.09 Tm (      -Pandroid.injected.signing.store.password="$KS_PASS" \\) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 380.89 Tm (      -Pandroid.injected.signing.key.alias="$ALIAS" \\) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 370.69 Tm (      -Pandroid.injected.signing.key.password="$KEY_PASS") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 360.49 Tm (- uses: actions/upload-artifact@v4) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 350.29 Tm (  with:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 340.09 Tm (    name: app-playstore-aab) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 329.89 Tm (    path: android/app/build/outputs/bundle/release/app-release.aab) Tj ET
+44.50 295.59 m 59.50 295.59 l 60.88 295.59 62.00 296.71 62.00 298.09 c 62.00 308.09 l 62.00 309.47 60.88 310.59 59.50 310.59 c 44.50 310.59 l 43.12 310.59 42.00 309.47 42.00 308.09 c 42.00 298.09 l 42.00 296.71 43.12 295.59 44.50 295.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 299.79 Tm (13) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 299.39 Tm (Subir a Google Play Console) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 285.09 Tm (Accede a play.google.com/console \(pago \372nico de US$ 25 a Google\):) Tj ET
+45.00 231.89 m 550.28 231.89 l 551.94 231.89 553.28 233.23 553.28 234.89 c 553.28 274.99 l 553.28 276.65 551.94 277.99 550.28 277.99 c 45.00 277.99 l 43.34 277.99 42.00 276.65 42.00 274.99 c 42.00 234.89 l 42.00 233.23 43.34 231.89 45.00 231.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 262.59 Tm (1. "Crear app" -> nombre, idioma y gratis/de pago) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 252.39 Tm (2. Completa Pol\355tica de Privacidad, Seguridad de Datos y Clasificaci\363n) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 242.19 Tm (3. En "Prueba cerrada" o "Producci\363n", sube app-release.aab) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Apps & Play Store \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 7097 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTOR\315A) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 458.34 816.89 Tm (CHECKLIST PLAY STORE) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Checklist de Aprobaci\363n en Google Play Store) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Prepara todos estos elementos antes de enviar a revisi\363n para evitar rechazos:) Tj ET
+45.20 726.39 m 52.30 726.39 l 52.96 726.39 53.50 726.93 53.50 727.59 c 53.50 734.69 l 53.50 735.35 52.96 735.89 52.30 735.89 c 45.20 735.89 l 44.54 735.89 44.00 735.35 44.00 734.69 c 44.00 727.59 l 44.00 726.93 44.54 726.39 45.20 726.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 727.89 Tm (\315cono cuadrado del aplicativo en PNG: 512 x 512 p\355xeles) Tj ET
+45.20 707.89 m 52.30 707.89 l 52.96 707.89 53.50 708.43 53.50 709.09 c 53.50 716.19 l 53.50 716.85 52.96 717.39 52.30 717.39 c 45.20 717.39 l 44.54 717.39 44.00 716.85 44.00 716.19 c 44.00 709.09 l 44.00 708.43 44.54 707.89 45.20 707.89 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 709.39 Tm (Gr\341fico de funci\363n \(banner de tienda\): 1024 x 500 p\355xeles) Tj ET
+45.20 689.39 m 52.30 689.39 l 52.96 689.39 53.50 689.93 53.50 690.59 c 53.50 697.69 l 53.50 698.35 52.96 698.89 52.30 698.89 c 45.20 698.89 l 44.54 698.89 44.00 698.35 44.00 697.69 c 44.00 690.59 l 44.00 689.93 44.54 689.39 45.20 689.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 690.89 Tm (Al menos 2 capturas de pantalla reales del app en celular) Tj ET
+45.20 670.89 m 52.30 670.89 l 52.96 670.89 53.50 671.43 53.50 672.09 c 53.50 679.19 l 53.50 679.85 52.96 680.39 52.30 680.39 c 45.20 680.39 l 44.54 680.39 44.00 679.85 44.00 679.19 c 44.00 672.09 l 44.00 671.43 44.54 670.89 45.20 670.89 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 672.39 Tm (P\341gina p\372blica de Pol\355tica de Privacidad \(puedes alojarla gratis en Vercel\)) Tj ET
+45.20 652.39 m 52.30 652.39 l 52.96 652.39 53.50 652.93 53.50 653.59 c 53.50 660.69 l 53.50 661.35 52.96 661.89 52.30 661.89 c 45.20 661.89 l 44.54 661.89 44.00 661.35 44.00 660.69 c 44.00 653.59 l 44.00 652.93 44.54 652.39 45.20 652.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 653.89 Tm (Formularios de Seguridad de Datos y Clasificaci\363n de Contenido listos) Tj ET
+45.20 633.89 m 52.30 633.89 l 52.96 633.89 53.50 634.43 53.50 635.09 c 53.50 642.19 l 53.50 642.85 52.96 643.39 52.30 643.39 c 45.20 643.39 l 44.54 643.39 44.00 642.85 44.00 642.19 c 44.00 635.09 l 44.00 634.43 44.54 633.89 45.20 633.89 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 635.39 Tm (Archivo app-release.aab firmado con tu llave .keystore exclusiva) Tj ET
+45.20 615.39 m 52.30 615.39 l 52.96 615.39 53.50 615.93 53.50 616.59 c 53.50 623.69 l 53.50 624.35 52.96 624.89 52.30 624.89 c 45.20 624.89 l 44.54 624.89 44.00 624.35 44.00 623.69 c 44.00 616.59 l 44.00 615.93 44.54 615.39 45.20 615.39 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 616.89 Tm (Backup seguro del archivo release.keystore y sus contrase\361as) Tj ET
+45.00 519.79 m 550.28 519.79 l 551.94 519.79 553.28 521.13 553.28 522.79 c 553.28 596.39 l 553.28 598.05 551.94 599.39 550.28 599.39 c 45.00 599.39 l 43.34 599.39 42.00 598.05 42.00 596.39 c 42.00 522.79 l 42.00 521.13 43.34 519.79 45.00 519.79 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 519.79 m 44.00 519.79 l 44.55 519.79 45.00 520.24 45.00 520.79 c 45.00 598.39 l 45.00 598.94 44.55 599.39 44.00 599.39 c 43.00 599.39 l 42.45 599.39 42.00 598.94 42.00 598.39 c 42.00 520.79 l 42.00 520.24 42.45 519.79 43.00 519.79 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 583.39 Tm (REGLAS ESENCIALES DE PLAY STORE) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 570.39 Tm (\267 Cuentas personales nuevas: Google exige una Prueba Cerrada con al menos 12 probadores durante 14 d\355as seguidos) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 558.99 Tm (antes de abrir Producci\363n.) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 547.59 Tm (\267 Futuras actualizaciones: incrementa siempre "versionCode" \(ej: de 1 a 2\) en android/app/build.gradle antes de hacer git) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 536.19 Tm (push.) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 496.79 Tm (Errores M\341s Comunes y Soluci\363n) Tj ET
+45.00 452.79 m 550.28 452.79 l 551.94 452.79 553.28 454.13 553.28 455.79 c 553.28 484.79 l 553.28 486.45 551.94 487.79 550.28 487.79 c 45.00 487.79 l 43.34 487.79 42.00 486.45 42.00 484.79 c 42.00 455.79 l 42.00 454.13 43.34 452.79 45.00 452.79 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 473.29 Tm (Error "SDK location not found" o fallo en Gradle) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 461.29 Tm (Confirma que android.yml use "actions/setup-java@v4" con Java 17 y "chmod +x gradlew" antes de compilar.) Tj ET
+45.00 411.29 m 550.28 411.29 l 551.94 411.29 553.28 412.63 553.28 414.29 c 553.28 443.29 l 553.28 444.95 551.94 446.29 550.28 446.29 c 45.00 446.29 l 43.34 446.29 42.00 444.95 42.00 443.29 c 42.00 414.29 l 42.00 412.63 43.34 411.29 45.00 411.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 431.79 Tm (El app abre en pantalla blanca) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 419.79 Tm (Ejecuta "npm run build && npx cap sync android" antes del commit y verifica que "webDir" sea "dist".) Tj ET
+45.50 337.29 m 549.78 337.29 l 551.71 337.29 553.28 338.86 553.28 340.79 c 553.28 397.79 l 553.28 399.72 551.71 401.29 549.78 401.29 c 45.50 401.29 l 43.57 401.29 42.00 399.72 42.00 397.79 c 42.00 340.79 l 42.00 338.86 43.57 337.29 45.50 337.29 c h
+0.071 0.078 0.102 rg f
+42.00 398.49 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 379.29 Tm (\277Quieres publicar tus propios apps guiado paso a paso?) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 364.29 Tm (En C\363digo Zero Mentor\355a aprendes Termux, Git, tiendas reales, Firebase, apps y seguridad defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 349.29 Tm (Accede a: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentor\355a \267 Gu\355a Apps & Play Store \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Gu\355a Apps & Play Store) /Author (CÛdigo Zero MentorÌa) /Subject (GuÌa Pr·ctica) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000008086 00000 n 
+0000008249 00000 n 
+0000015612 00000 n 
+0000015775 00000 n 
+0000023371 00000 n 
+0000023535 00000 n 
+0000030685 00000 n 
+0000030850 00000 n 
+0000030928 00000 n 
+0000031041 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+31092
+%%EOF

@@ -1,0 +1,345 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7456 >>
+stream
+0.00 693.89 595.28 148.00 re
+0.071 0.078 0.102 rg f
+0.00 690.69 595.28 3.20 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 807.89 Tm (C\323DIGO ZERO MENTORIA \267 @SEGREDODOSDEVS) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 773.89 Tm (Guia: Loja WhatsApp + PWA) Tj ET
+BT /F2 13.00 Tf 0.847 0.706 0.353 rg 1 0 0 1 42.00 749.89 Tm (Crie um Cat\341logo Profissional que Instala como App) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 727.89 Tm (Monte uma loja r\341pida com React, Tailwind, busca, carrinho direto para o WhatsApp e modo PWA - pronta para) Tj ET
+BT /F1 9.30 Tf 0.831 0.847 0.882 rg 1 0 0 1 42.00 714.89 Tm (vender a com\351rcios locais.) Tj ET
+45.00 619.09 m 550.28 619.09 l 551.94 619.09 553.28 620.43 553.28 622.09 c 553.28 672.89 l 553.28 674.55 551.94 675.89 550.28 675.89 c 45.00 675.89 l 43.34 675.89 42.00 674.55 42.00 672.89 c 42.00 622.09 l 42.00 620.43 43.34 619.09 45.00 619.09 c h
+0.90 w 0.988 0.973 0.933 rg 0.890 0.796 0.525 RG B
+43.00 619.09 m 44.00 619.09 l 44.55 619.09 45.00 619.54 45.00 620.09 c 45.00 674.89 l 45.00 675.44 44.55 675.89 44.00 675.89 c 43.00 675.89 l 42.45 675.89 42.00 675.44 42.00 674.89 c 42.00 620.09 l 42.00 619.54 42.45 619.09 43.00 619.09 c h
+0.847 0.706 0.353 rg f
+BT /F2 7.90 Tf 0.604 0.471 0.137 rg 1 0 0 1 56.00 659.89 Tm (PROJETO DE ALTO VALOR PARA VENDER A CLIENTES LOCAIS) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 646.89 Tm (Lojas de roupa, barbearias, celulares, marmitarias e cosm\351ticos precisam de cat\341logo r\341pido com pedido no WhatsApp.) Tj ET
+BT /F1 8.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 56.00 635.49 Tm (Com PWA, o cliente ainda adiciona a loja \340 tela inicial como aplicativo.) Tj ET
+BT /F2 8.00 Tf 0.604 0.471 0.137 rg 1 0 0 1 42.00 599.09 Tm (PASSO A PASSO: ESTRUTURA DO PROJETO) Tj ET
+44.50 575.09 m 59.50 575.09 l 60.88 575.09 62.00 576.21 62.00 577.59 c 62.00 587.59 l 62.00 588.97 60.88 590.09 59.50 590.09 c 44.50 590.09 l 43.12 590.09 42.00 588.97 42.00 587.59 c 42.00 577.59 l 42.00 576.21 43.12 575.09 44.50 575.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 579.29 Tm (01) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 578.89 Tm (Criar projeto React + Vite e instalar bibliotecas) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 564.59 Tm (Instala Tailwind CSS v4 \(visual moderno\) e lucide-react \(\355cones profissionais\).) Tj ET
+45.00 511.39 m 550.28 511.39 l 551.94 511.39 553.28 512.73 553.28 514.39 c 553.28 554.49 l 553.28 556.15 551.94 557.49 550.28 557.49 c 45.00 557.49 l 43.34 557.49 42.00 556.15 42.00 554.49 c 42.00 514.39 l 42.00 512.73 43.34 511.39 45.00 511.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 542.09 Tm (npm create vite@latest minha-loja -- --template react) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 531.89 Tm (cd minha-loja) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 521.69 Tm (npm install tailwindcss @tailwindcss/vite lucide-react) Tj ET
+44.50 487.39 m 59.50 487.39 l 60.88 487.39 62.00 488.51 62.00 489.89 c 62.00 499.89 l 62.00 501.27 60.88 502.39 59.50 502.39 c 44.50 502.39 l 43.12 502.39 42.00 501.27 42.00 499.89 c 42.00 489.89 l 42.00 488.51 43.12 487.39 44.50 487.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 491.59 Tm (02) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 491.19 Tm (Ativar o plugin do Tailwind no vite.config.js) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 476.89 Tm (Abra com nano vite.config.js e deixe exatamente com o plugin tailwindcss\(\).) Tj ET
+45.00 403.29 m 550.28 403.29 l 551.94 403.29 553.28 404.63 553.28 406.29 c 553.28 466.79 l 553.28 468.45 551.94 469.79 550.28 469.79 c 45.00 469.79 l 43.34 469.79 42.00 468.45 42.00 466.79 c 42.00 406.29 l 42.00 404.63 43.34 403.29 45.00 403.29 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 454.39 Tm (import { defineConfig } from "vite";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 444.19 Tm (import react from "@vitejs/plugin-react";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 433.99 Tm (import tailwindcss from "@tailwindcss/vite";) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 423.79 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 413.59 Tm (export default defineConfig\({ plugins: [react\(\), tailwindcss\(\)] }\);) Tj ET
+44.50 379.29 m 59.50 379.29 l 60.88 379.29 62.00 380.41 62.00 381.79 c 62.00 391.79 l 62.00 393.17 60.88 394.29 59.50 394.29 c 44.50 394.29 l 43.12 394.29 42.00 393.17 42.00 391.79 c 42.00 381.79 l 42.00 380.41 43.12 379.29 44.50 379.29 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 383.49 Tm (03) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 383.09 Tm (Importar o Tailwind no CSS principal) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 368.79 Tm (Substitua o conte\372do de src/index.css por esta linha e salve.) Tj ET
+45.00 325.79 m 550.28 325.79 l 551.94 325.79 553.28 327.13 553.28 328.79 c 553.28 358.69 l 553.28 360.35 551.94 361.69 550.28 361.69 c 45.00 361.69 l 43.34 361.69 42.00 360.35 42.00 358.69 c 42.00 328.79 l 42.00 327.13 43.34 325.79 45.00 325.79 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 346.29 Tm (echo '@import "tailwindcss";' > src/index.css) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 336.09 Tm (mkdir -p src/data src/components public/icons) Tj ET
+44.50 301.79 m 59.50 301.79 l 60.88 301.79 62.00 302.91 62.00 304.29 c 62.00 314.29 l 62.00 315.67 60.88 316.79 59.50 316.79 c 44.50 316.79 l 43.12 316.79 42.00 315.67 42.00 314.29 c 42.00 304.29 l 42.00 302.91 43.12 301.79 44.50 301.79 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 305.99 Tm (04) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 305.59 Tm (Testar o servidor local no navegador do celular) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 291.29 Tm (Mantenha o Termux aberto e abra http://localhost:5173 no Chrome.) Tj ET
+45.00 258.49 m 550.28 258.49 l 551.94 258.49 553.28 259.83 553.28 261.49 c 553.28 281.19 l 553.28 282.85 551.94 284.19 550.28 284.19 c 45.00 284.19 l 43.34 284.19 42.00 282.85 42.00 281.19 c 42.00 261.49 l 42.00 259.83 43.34 258.49 45.00 258.49 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 268.79 Tm (npm run dev -- --host) Tj ET
+45.00 199.29 m 550.28 199.29 l 551.94 199.29 553.28 200.63 553.28 202.29 c 553.28 246.49 l 553.28 248.15 551.94 249.49 550.28 249.49 c 45.00 249.49 l 43.34 249.49 42.00 248.15 42.00 246.49 c 42.00 202.29 l 42.00 200.63 43.34 199.29 45.00 199.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 232.99 Tm (Dica para vender mais f\341cil) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 220.99 Tm (Troque nome, logo, cores e 6 produtos reais antes da reuni\343o. Mostrar o cat\341logo funcionando no celular do cliente fecha) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 210.39 Tm (venda muito mais r\341pido.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Loja WhatsApp + PWA \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 1 de 4) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 7831 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTORIA) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 433.31 816.89 Tm (PRODUTOS, BUSCA E CARRINHO) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Cat\341logo Din\342mico com Filtro em Tempo Real) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Organize os produtos em um arquivo limpo para atualizar pre\347o e estoque em segundos.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (05) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Criar a base de produtos \(src/data/produtos.js\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Guarde ID, nome, categoria, pre\347o e link da imagem \(use fotos em public/ ou URLs HTTPS\).) Tj ET
+45.00 627.59 m 550.28 627.59 l 551.94 627.59 553.28 628.93 553.28 630.59 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 630.59 l 42.00 628.93 43.34 627.59 45.00 627.59 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (export const LOJA = { nome: "Minha Loja", whatsapp: "5521999999999" };) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (export const PRODUTOS = [) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (  { id: 1, nome: "Camiseta Oversized", categoria: "Roupas", preco: 89.9, img: "/p1.jpg" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (  { id: 2, nome: "Fone Bluetooth Pro", categoria: "Eletr\364nicos", preco: 149.0, img: "/p2.jpg" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (  { id: 3, nome: "Perfume Importado", categoria: "Beleza", preco: 199.0, img: "/p3.jpg" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (];) Tj ET
+44.50 603.59 m 59.50 603.59 l 60.88 603.59 62.00 604.71 62.00 606.09 c 62.00 616.09 l 62.00 617.47 60.88 618.59 59.50 618.59 c 44.50 618.59 l 43.12 618.59 42.00 617.47 42.00 616.09 c 42.00 606.09 l 42.00 604.71 43.12 603.59 44.50 603.59 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 607.79 Tm (06) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 607.39 Tm (Criar fun\347\343o de moeda brasileira \(R$\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 593.09 Tm (Formata valores automaticamente com v\355rgula e duas casas decimais.) Tj ET
+45.00 550.09 m 550.28 550.09 l 551.94 550.09 553.28 551.43 553.28 553.09 c 553.28 582.99 l 553.28 584.65 551.94 585.99 550.28 585.99 c 45.00 585.99 l 43.34 585.99 42.00 584.65 42.00 582.99 c 42.00 553.09 l 42.00 551.43 43.34 550.09 45.00 550.09 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 570.59 Tm (export const formatarPreco = \(valor\) =>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 560.39 Tm (  valor.toLocaleString\("pt-BR", { style: "currency", currency: "BRL" }\);) Tj ET
+44.50 526.09 m 59.50 526.09 l 60.88 526.09 62.00 527.21 62.00 528.59 c 62.00 538.59 l 62.00 539.97 60.88 541.09 59.50 541.09 c 44.50 541.09 l 43.12 541.09 42.00 539.97 42.00 538.59 c 42.00 528.59 l 42.00 527.21 43.12 526.09 44.50 526.09 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 530.29 Tm (07) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 529.89 Tm (L\363gica de busca, categoria e carrinho no App.jsx) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 515.59 Tm (Estado React simples para filtrar produtos e somar itens no carrinho.) Tj ET
+45.00 401.19 m 550.28 401.19 l 551.94 401.19 553.28 402.53 553.28 404.19 c 553.28 505.49 l 553.28 507.15 551.94 508.49 550.28 508.49 c 45.00 508.49 l 43.34 508.49 42.00 507.15 42.00 505.49 c 42.00 404.19 l 42.00 402.53 43.34 401.19 45.00 401.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 493.09 Tm (const [busca, setBusca] = useState\(""\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 482.89 Tm (const [cat, setCat] = useState\("Todos"\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 472.69 Tm (const [carrinho, setCarrinho] = useState\([]\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 462.49 Tm () Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 452.29 Tm (const filtrados = PRODUTOS.filter\(\(p\) =>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 442.09 Tm (  \(cat === "Todos" || p.categoria === cat\) &&) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 431.89 Tm (  p.nome.toLowerCase\(\).includes\(busca.toLowerCase\(\)\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 421.69 Tm (\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 411.49 Tm (const total = carrinho.reduce\(\(s, item\) => s + item.preco * item.qtd, 0\);) Tj ET
+44.50 377.19 m 59.50 377.19 l 60.88 377.19 62.00 378.31 62.00 379.69 c 62.00 389.69 l 62.00 391.07 60.88 392.19 59.50 392.19 c 44.50 392.19 l 43.12 392.19 42.00 391.07 42.00 389.69 c 42.00 379.69 l 42.00 378.31 43.12 377.19 44.50 377.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 381.39 Tm (08) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 380.99 Tm (Adicionar ou aumentar quantidade no carrinho) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 366.69 Tm (Evita duplicar o mesmo produto quando o cliente toca em "Adicionar" duas vezes.) Tj ET
+45.00 272.69 m 550.28 272.69 l 551.94 272.69 553.28 274.03 553.28 275.69 c 553.28 356.59 l 553.28 358.25 551.94 359.59 550.28 359.59 c 45.00 359.59 l 43.34 359.59 42.00 358.25 42.00 356.59 c 42.00 275.69 l 42.00 274.03 43.34 272.69 45.00 272.69 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 344.19 Tm (function adicionar\(produto\) {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 333.99 Tm (  setCarrinho\(\(atual\) => {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 323.79 Tm (    const existe = atual.find\(\(i\) => i.id === produto.id\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 313.59 Tm (    if \(existe\) return atual.map\(\(i\) => i.id === produto.id ? { ...i, qtd: i.qtd + 1 } : i\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 303.39 Tm (    return [...atual, { ...produto, qtd: 1 }];) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 293.19 Tm (  }\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 282.99 Tm (}) Tj ET
+45.00 213.49 m 550.28 213.49 l 551.94 213.49 553.28 214.83 553.28 216.49 c 553.28 260.69 l 553.28 262.35 551.94 263.69 550.28 263.69 c 45.00 263.69 l 43.34 263.69 42.00 262.35 42.00 260.69 c 42.00 216.49 l 42.00 214.83 43.34 213.49 45.00 213.49 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 247.19 Tm (Organize em componentes menores) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 235.19 Tm (Separe Header.jsx, ProdutoCard.jsx e CarrinhoDrawer.jsx. Assim fica f\341cil reaproveitar a mesma loja para v\341rios clientes) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 224.59 Tm (mudando s\363 as cores e o arquivo produtos.js.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Loja WhatsApp + PWA \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 2 de 4) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6295 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTORIA) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 453.92 816.89 Tm (WHATSAPP E OPENGRAPH) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Fechamento no WhatsApp e Pr\351via Profissional) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Transforme o carrinho em uma mensagem organizada e garanta link bonito ao compartilhar no WhatsApp.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (09) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Gerar o link do pedido direto para o WhatsApp) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (encodeURIComponent garante que acentos, quebras de linha e R$ cheguem perfeitos no app.) Tj ET
+45.00 607.19 m 550.28 607.19 l 551.94 607.19 553.28 608.53 553.28 610.19 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 610.19 l 42.00 608.53 43.34 607.19 45.00 607.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm (function finalizarNoWhatsApp\(carrinho, total, nomeCliente\) {) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (  const itens = carrinho) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (    .map\(\(i\) => `- ${i.qtd}x ${i.nome} \(${formatarPreco\(i.preco * i.qtd\)}\)`\)) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (    .join\("\\n"\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (  const msg = `Ol\341! Pedido de ${nomeCliente}:\\n${itens}\\n\\nTotal: ${formatarPreco\(total\)}`;) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (  const url = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent\(msg\)}`;) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (  window.open\(url, "_blank", "noopener,noreferrer"\);) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 617.49 Tm (}) Tj ET
+44.50 583.19 m 59.50 583.19 l 60.88 583.19 62.00 584.31 62.00 585.69 c 62.00 595.69 l 62.00 597.07 60.88 598.19 59.50 598.19 c 44.50 598.19 l 43.12 598.19 42.00 597.07 42.00 595.69 c 42.00 585.69 l 42.00 584.31 43.12 583.19 44.50 583.19 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 587.39 Tm (10) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 586.99 Tm (Configurar pr\351via bonita no index.html \(OpenGraph\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 572.69 Tm (Use uma imagem 1200x630 salva em public/og-loja.jpg para aparecer ao enviar o link.) Tj ET
+45.00 488.89 m 550.28 488.89 l 551.94 488.89 553.28 490.23 553.28 491.89 c 553.28 562.59 l 553.28 564.25 551.94 565.59 550.28 565.59 c 45.00 565.59 l 43.34 565.59 42.00 564.25 42.00 562.59 c 42.00 491.89 l 42.00 490.23 43.34 488.89 45.00 488.89 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 550.19 Tm (<title>Minha Loja \267 Cat\341logo Oficial</title>) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 539.99 Tm (<meta name="description" content="Pe\347a pelo WhatsApp com entrega r\341pida." />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 529.79 Tm (<meta property="og:title" content="Minha Loja \267 Cat\341logo Oficial" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 519.59 Tm (<meta property="og:description" content="Confira ofertas e pe\347a pelo WhatsApp." />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 509.39 Tm (<meta property="og:image" content="https://sualoja.vercel.app/og-loja.jpg" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 499.19 Tm (<meta property="og:type" content="website" />) Tj ET
+44.50 464.89 m 59.50 464.89 l 60.88 464.89 62.00 466.01 62.00 467.39 c 62.00 477.39 l 62.00 478.77 60.88 479.89 59.50 479.89 c 44.50 479.89 l 43.12 479.89 42.00 478.77 42.00 477.39 c 42.00 467.39 l 42.00 466.01 43.12 464.89 44.50 464.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 469.09 Tm (11) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 468.69 Tm (Testar o build de produ\347\343o antes de publicar) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 454.39 Tm (Se aparecer algum erro de importa\347\343o ou sintaxe, o terminal mostra exatamente a linha.) Tj ET
+45.00 401.19 m 550.28 401.19 l 551.94 401.19 553.28 402.53 553.28 404.19 c 553.28 444.29 l 553.28 445.95 551.94 447.29 550.28 447.29 c 45.00 447.29 l 43.34 447.29 42.00 445.95 42.00 444.29 c 42.00 404.19 l 42.00 402.53 43.34 401.19 45.00 401.19 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 431.89 Tm (npm run build) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 421.69 Tm (# Conferir arquivos gerados na pasta dist/) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 411.49 Tm (ls -la dist/) Tj ET
+45.00 341.99 m 550.28 341.99 l 551.94 341.99 553.28 343.33 553.28 344.99 c 553.28 389.19 l 553.28 390.85 551.94 392.19 550.28 392.19 c 45.00 392.19 l 43.34 392.19 42.00 390.85 42.00 389.19 c 42.00 344.99 l 42.00 343.33 43.34 341.99 45.00 341.99 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 375.69 Tm (Dica para o bot\343o de WhatsApp converter mais) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 363.69 Tm (Coloque um bot\343o flutuante ou barra fixa no rodap\351 do celular mostrando a quantidade de itens e o valor total - o usu\341rio) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 353.09 Tm (compra com 2 toques.) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Loja WhatsApp + PWA \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 3 de 4) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 9130 >>
+stream
+0.00 801.89 595.28 40.00 re
+0.071 0.078 0.102 rg f
+0.00 799.09 595.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 816.89 Tm (C\323DIGO ZERO MENTORIA) Tj ET
+BT /F2 7.50 Tf 0.847 0.706 0.353 rg 1 0 0 1 442.52 816.89 Tm (PWA E ENTREGA AO CLIENTE) Tj ET
+BT /F2 16.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 772.89 Tm (Transformando em PWA + Publica\347\343o na Vercel) Tj ET
+BT /F1 8.80 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 756.89 Tm (Permita instalar a loja na tela inicial do Android e iPhone sem pagar taxa de loja de aplicativos.) Tj ET
+44.50 721.89 m 59.50 721.89 l 60.88 721.89 62.00 723.01 62.00 724.39 c 62.00 734.39 l 62.00 735.77 60.88 736.89 59.50 736.89 c 44.50 736.89 l 43.12 736.89 42.00 735.77 42.00 734.39 c 42.00 724.39 l 42.00 723.01 43.12 721.89 44.50 721.89 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 726.09 Tm (12) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 725.69 Tm (Criar o manifesto PWA \(public/manifest.webmanifest\)) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 711.39 Tm (Salve \355cones PNG quadrados em public/icons/icon-192.png e public/icons/icon-512.png.) Tj ET
+45.00 566.39 m 550.28 566.39 l 551.94 566.39 553.28 567.73 553.28 569.39 c 553.28 701.29 l 553.28 702.95 551.94 704.29 550.28 704.29 c 45.00 704.29 l 43.34 704.29 42.00 702.95 42.00 701.29 c 42.00 569.39 l 42.00 567.73 43.34 566.39 45.00 566.39 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 688.89 Tm ({) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 678.69 Tm (  "name": "Minha Loja",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 668.49 Tm (  "short_name": "Loja",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 658.29 Tm (  "start_url": "/",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 648.09 Tm (  "display": "standalone",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 637.89 Tm (  "background_color": "#12141A",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 627.69 Tm (  "theme_color": "#D8B45A",) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 617.49 Tm (  "icons": [) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 607.29 Tm (    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 597.09 Tm (    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 586.89 Tm (  ]) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 576.69 Tm (}) Tj ET
+44.50 542.39 m 59.50 542.39 l 60.88 542.39 62.00 543.51 62.00 544.89 c 62.00 554.89 l 62.00 556.27 60.88 557.39 59.50 557.39 c 44.50 557.39 l 43.12 557.39 42.00 556.27 42.00 554.89 c 42.00 544.89 l 42.00 543.51 43.12 542.39 44.50 542.39 c h
+0.071 0.078 0.102 rg f
+BT /F2 7.80 Tf 0.847 0.706 0.353 rg 1 0 0 1 47.40 546.59 Tm (13) Tj ET
+BT /F2 10.20 Tf 0.094 0.106 0.133 rg 1 0 0 1 69.00 546.19 Tm (Ligar o manifesto no <head> do index.html e publicar) Tj ET
+BT /F1 8.10 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 531.89 Tm (Depois suba no GitHub e conecte em vercel.com \(Add New > Project > Import > Deploy\).) Tj ET
+45.00 458.29 m 550.28 458.29 l 551.94 458.29 553.28 459.63 553.28 461.29 c 553.28 521.79 l 553.28 523.45 551.94 524.79 550.28 524.79 c 45.00 524.79 l 43.34 524.79 42.00 523.45 42.00 521.79 c 42.00 461.29 l 42.00 459.63 43.34 458.29 45.00 458.29 c h
+0.051 0.059 0.078 rg f
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 509.39 Tm (<link rel="manifest" href="/manifest.webmanifest" />) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 499.19 Tm (<meta name="theme-color" content="#D8B45A" />) Tj ET
+BT /F3 7.40 Tf 0.847 0.706 0.353 rg 1 0 0 1 54.00 488.99 Tm (# Enviar para o GitHub:) Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 478.79 Tm (git init && git add . && git commit -m "feat: loja whatsapp pwa") Tj ET
+BT /F3 7.40 Tf 0.953 0.957 0.965 rg 1 0 0 1 54.00 468.59 Tm (git push -u origin main) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 436.29 Tm (Checklist de Entrega para Cliente Local) Tj ET
+45.20 416.79 m 52.30 416.79 l 52.96 416.79 53.50 417.33 53.50 417.99 c 53.50 425.09 l 53.50 425.75 52.96 426.29 52.30 426.29 c 45.20 426.29 l 44.54 426.29 44.00 425.75 44.00 425.09 c 44.00 417.99 l 44.00 417.33 44.54 416.79 45.20 416.79 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 418.29 Tm (Cat\341logo responsivo testado no celular real \(sem rolagem horizontal\)) Tj ET
+45.20 399.29 m 52.30 399.29 l 52.96 399.29 53.50 399.83 53.50 400.49 c 53.50 407.59 l 53.50 408.25 52.96 408.79 52.30 408.79 c 45.20 408.79 l 44.54 408.79 44.00 408.25 44.00 407.59 c 44.00 400.49 l 44.00 399.83 44.54 399.29 45.20 399.29 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 400.79 Tm (Busca e filtro por categoria funcionando instantaneamente) Tj ET
+45.20 381.79 m 52.30 381.79 l 52.96 381.79 53.50 382.33 53.50 382.99 c 53.50 390.09 l 53.50 390.75 52.96 391.29 52.30 391.29 c 45.20 391.29 l 44.54 391.29 44.00 390.75 44.00 390.09 c 44.00 382.99 l 44.00 382.33 44.54 381.79 45.20 381.79 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 383.29 Tm (Bot\343o Finalizar envia resumo formatado para o WhatsApp correto \(com 55 + DDD\)) Tj ET
+45.20 364.29 m 52.30 364.29 l 52.96 364.29 53.50 364.83 53.50 365.49 c 53.50 372.59 l 53.50 373.25 52.96 373.79 52.30 373.79 c 45.20 373.79 l 44.54 373.79 44.00 373.25 44.00 372.59 c 44.00 365.49 l 44.00 364.83 44.54 364.29 45.20 364.29 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 365.79 Tm (Pr\351via OpenGraph \(og:image\) conferida ao colar link em conversa) Tj ET
+45.20 346.79 m 52.30 346.79 l 52.96 346.79 53.50 347.33 53.50 347.99 c 53.50 355.09 l 53.50 355.75 52.96 356.29 52.30 356.29 c 45.20 356.29 l 44.54 356.29 44.00 355.75 44.00 355.09 c 44.00 347.99 l 44.00 347.33 44.54 346.79 45.20 346.79 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 348.29 Tm (Manifest PWA e \355cones 192/512 carregando sem erro no DevTools) Tj ET
+45.20 329.29 m 52.30 329.29 l 52.96 329.29 53.50 329.83 53.50 330.49 c 53.50 337.59 l 53.50 338.25 52.96 338.79 52.30 338.79 c 45.20 338.79 l 44.54 338.79 44.00 338.25 44.00 337.59 c 44.00 330.49 l 44.00 329.83 44.54 329.29 45.20 329.29 c h
+0.85 w 1.000 1.000 1.000 rg 0.094 0.106 0.133 RG B
+BT /F1 8.50 Tf 0.094 0.106 0.133 rg 1 0 0 1 60.00 330.79 Tm (Site publicado na Vercel com HTTPS ativo e build sem avisos cr\355ticos) Tj ET
+BT /F2 12.00 Tf 0.094 0.106 0.133 rg 1 0 0 1 42.00 305.29 Tm (Erros Mais Comuns e Solu\347\365es) Tj ET
+45.00 261.29 m 550.28 261.29 l 551.94 261.29 553.28 262.63 553.28 264.29 c 553.28 293.29 l 553.28 294.95 551.94 296.29 550.28 296.29 c 45.00 296.29 l 43.34 296.29 42.00 294.95 42.00 293.29 c 42.00 264.29 l 42.00 262.63 43.34 261.29 45.00 261.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 281.79 Tm (Link do WhatsApp abre n\372mero errado ou sem mensagem) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 269.79 Tm (Confirme DDI + DDD + n\372mero apenas com d\355gitos \(ex: 5521999999999\) e envolva o texto com encodeURIComponent\(\).) Tj ET
+45.00 220.29 m 550.28 220.29 l 551.94 220.29 553.28 221.63 553.28 223.29 c 553.28 252.29 l 553.28 253.95 551.94 255.29 550.28 255.29 c 45.00 255.29 l 43.34 255.29 42.00 253.95 42.00 252.29 c 42.00 223.29 l 42.00 221.63 43.34 220.29 45.00 220.29 c h
+0.70 w 0.957 0.961 0.969 rg 0.875 0.890 0.918 RG B
+BT /F2 8.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 54.00 240.79 Tm (Imagem do produto n\343o aparece depois do deploy) Tj ET
+BT /F1 8.00 Tf 0.333 0.361 0.420 rg 1 0 0 1 54.00 228.79 Tm (Salve arquivos locais dentro de public/ e referencie com barra inicial \(ex: /p1.jpg\), respeitando mai\372sculas/min\372sculas.) Tj ET
+45.50 146.29 m 549.78 146.29 l 551.71 146.29 553.28 147.86 553.28 149.79 c 553.28 206.79 l 553.28 208.72 551.71 210.29 549.78 210.29 c 45.50 210.29 l 43.57 210.29 42.00 208.72 42.00 206.79 c 42.00 149.79 l 42.00 147.86 43.57 146.29 45.50 146.29 c h
+0.071 0.078 0.102 rg f
+42.00 207.49 511.28 2.80 re
+0.847 0.706 0.353 rg f
+BT /F2 11.40 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 188.29 Tm (Quer o modelo pronto e aulas gravadas para fechar clientes?) Tj ET
+BT /F1 8.00 Tf 0.831 0.847 0.882 rg 1 0 0 1 58.00 173.29 Tm (Na C\363digo Zero Mentoria voc\352 aprende Termux, Git, lojas reais, Firebase, apps e seguran\347a defensiva.) Tj ET
+BT /F2 8.20 Tf 0.847 0.706 0.353 rg 1 0 0 1 58.00 158.29 Tm (Acesse: segredodosdevs.vercel.app   \267   Instagram: @segredodosdevs) Tj ET
+0.60 w 0.847 0.863 0.890 RG 42.00 55.89 m 553.28 55.89 l S
+BT /F1 7.40 Tf 0.333 0.361 0.420 rg 1 0 0 1 42.00 43.89 Tm (C\363digo Zero Mentoria \267 Guia Loja WhatsApp + PWA \267 segredodosdevs.vercel.app) Tj ET
+BT /F2 7.40 Tf 0.094 0.106 0.133 rg 1 0 0 1 505.11 43.89 Tm (P\341gina 4 de 4) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Guia Loja WhatsApp + PWA) /Author (CÛdigo Zero Mentoria) /Subject (Guia Pr·tico) >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000409 00000 n 
+0000007917 00000 n 
+0000008080 00000 n 
+0000015963 00000 n 
+0000016126 00000 n 
+0000022473 00000 n 
+0000022637 00000 n 
+0000031820 00000 n 
+0000031985 00000 n 
+0000032063 00000 n 
+0000032174 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R /Info 14 0 R >>
+startxref
+32225
+%%EOF

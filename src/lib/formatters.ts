@@ -53,6 +53,9 @@ export function getDefaultPublicSlug(): string {
     if (host.includes('codigozero') || host.includes('segredodosdevs') || host.includes('mentoria')) {
       return 'mentoria';
     }
+    if (host.endsWith('.run.app') || host === 'localhost' || host === '127.0.0.1') {
+      return 'mentoria';
+    }
   }
   return 'nexusprime';
 }
