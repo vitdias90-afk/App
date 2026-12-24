@@ -50,11 +50,28 @@ export function getDefaultPublicSlug(): string {
     if (host.includes('doceflor') || host.includes('shana') || host.includes('nanna')) {
       return 'doceflorloja';
     }
+    if (
+      host.includes('victordias') ||
+      host.includes('victor-dias') ||
+      host.includes('victordev') ||
+      host.includes('criacaodesites')
+    ) {
+      return 'victor-dias';
+    }
+    if (
+      host.includes('academiapro') ||
+      host.includes('formacaopro') ||
+      host.includes('codigozeropro') ||
+      host.includes('metodopro') ||
+      host.includes('devmobile')
+    ) {
+      return 'formacao-pro';
+    }
     if (host.includes('codigozero') || host.includes('segredodosdevs') || host.includes('mentoria')) {
       return 'mentoria';
     }
     if (host.endsWith('.run.app') || host === 'localhost' || host === '127.0.0.1') {
-      return 'mentoria';
+      return 'formacao-pro';
     }
   }
   return 'nexusprime';

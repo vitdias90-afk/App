@@ -34,6 +34,26 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(victordias|victor-dias|victordev|criacaodesites).*"
+        }
+      ],
+      "dest": "/index-servicos.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(academiapro|formacaopro|codigozeropro|metodopro|devmobile).*"
+        }
+      ],
+      "dest": "/index-academia.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(codigozero|segredodosdevs|mentoria).*"
         }
       ],
@@ -42,6 +62,10 @@
     {
       "src": "^/(servicos|victor-dias|victordias|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)/?$",
       "dest": "/index-servicos.html"
+    },
+    {
+      "src": "^/(formacao-pro|codigo-zero-pro|academia|academia-pro|metodo-pro|metodo|plano-30-dias|dev-mobile)/?$",
+      "dest": "/index-academia.html"
     },
     {
       "src": "^/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso|guia-termux|guia|termux|reel-gravacao|reel|estudio-reel|demo-loja|simulacao|reel-loja|demo|demo-termux|reel-termux|termux-simulacao)/?$",
@@ -69,6 +93,26 @@
         }
       ],
       "dest": "/index-bielcell.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(victordias|victor-dias|victordev|criacaodesites).*"
+        }
+      ],
+      "dest": "/index-servicos.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(academiapro|formacaopro|codigozeropro|metodopro|devmobile).*"
+        }
+      ],
+      "dest": "/index-academia.html"
     },
     {
       "src": "/(.*)",

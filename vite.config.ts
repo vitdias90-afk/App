@@ -381,6 +381,94 @@ export default defineConfig(() => {
               servicosHtml,
               'utf-8',
             );
+
+            const academiaTitle = 'Código Zero Pro — Sites, Bots Pix e Apps pelo Celular';
+            const academiaDescription =
+              'Aprenda em 30 dias pelo celular: Termux, sites comerciais, bots de atendimento que geram pagamento Pix e aplicativos Android para Play Store.';
+            const academiaImage = 'https://segredodosdevs.vercel.app/og-academia.jpg';
+            const academiaUrl = 'https://segredodosdevs.vercel.app/formacao-pro';
+            const academiaJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Course',
+                name: 'Código Zero Academia Pro',
+                url: academiaUrl,
+                inLanguage: 'pt-BR',
+                description: academiaDescription,
+                image: academiaImage,
+              },
+              null,
+              2,
+            );
+
+            const academiaHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${academiaTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${academiaDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#090B10" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${academiaUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="Código Zero · Academia Pro" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${academiaUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${academiaTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${academiaDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${academiaImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1200" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="630" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="Código Zero Pro — Programação de sites, bots Pix e apps Android pelo celular" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${academiaTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${academiaDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${academiaImage}" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${academiaJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-academia.html'),
+              academiaHtml,
+              'utf-8',
+            );
           }
         },
       },

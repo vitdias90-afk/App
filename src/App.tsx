@@ -18,6 +18,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { AcademyMentorshipPage } from './components/AcademyMentorshipPage';
 import { ClientsSection } from './components/ClientsSection';
 import { DeveloperStudioPage } from './components/DeveloperStudioPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -148,6 +149,17 @@ const DEV_STUDIO_SLUGS = new Set([
   'studio',
 ]);
 
+const ACADEMY_SLUGS = new Set([
+  'formacao-pro',
+  'codigo-zero-pro',
+  'academia',
+  'metodo',
+  'academia-pro',
+  'metodo-pro',
+  'plano-30-dias',
+  'dev-mobile',
+]);
+
 function isGuideSlug(slug: string | null): boolean {
   if (!slug) return false;
   return GUIDE_SLUGS.has(slug.trim().toLowerCase());
@@ -171,6 +183,11 @@ function isTermuxDemoSlug(slug: string | null): boolean {
 function isDevStudioSlug(slug: string | null): boolean {
   if (!slug) return false;
   return DEV_STUDIO_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isAcademySlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return ACADEMY_SLUGS.has(slug.trim().toLowerCase());
 }
 
 function isMentorshipSlug(slug: string | null): boolean {
@@ -286,7 +303,8 @@ function AppContent() {
       isReelSlug(publicSlug) ||
       isDemoSlug(publicSlug) ||
       isTermuxDemoSlug(publicSlug) ||
-      isDevStudioSlug(publicSlug)
+      isDevStudioSlug(publicSlug) ||
+      isAcademySlug(publicSlug)
     ) {
       setPublicLoading(false);
       return;
@@ -653,6 +671,9 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isAcademySlug(publicSlug)) {
+      return <AcademyMentorshipPage />;
+    }
     if (isDevStudioSlug(publicSlug)) {
       return <DeveloperStudioPage />;
     }
