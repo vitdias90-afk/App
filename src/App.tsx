@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { ClientsSection } from './components/ClientsSection';
+import { DeveloperStudioPage } from './components/DeveloperStudioPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LoginView } from './components/LoginView';
 import { OrdersSection } from './components/OrdersSection';
@@ -133,6 +134,19 @@ const GUIDE_SLUGS = new Set(['guia-termux', 'guia', 'termux']);
 const REEL_SLUGS = new Set(['reel-gravacao', 'reel', 'estudio-reel']);
 const DEMO_SLUGS = new Set(['demo-loja', 'simulacao', 'reel-loja', 'demo']);
 const TERMUX_DEMO_SLUGS = new Set(['demo-termux', 'reel-termux', 'termux-simulacao']);
+const DEV_STUDIO_SLUGS = new Set([
+  'servicos',
+  'victor-dias',
+  'victordias',
+  'solucoes',
+  'criacao-de-sites',
+  'desenvolvedor',
+  'dev',
+  'portfolio',
+  'agencia',
+  'automacao',
+  'studio',
+]);
 
 function isGuideSlug(slug: string | null): boolean {
   if (!slug) return false;
@@ -152,6 +166,11 @@ function isDemoSlug(slug: string | null): boolean {
 function isTermuxDemoSlug(slug: string | null): boolean {
   if (!slug) return false;
   return TERMUX_DEMO_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isDevStudioSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return DEV_STUDIO_SLUGS.has(slug.trim().toLowerCase());
 }
 
 function isMentorshipSlug(slug: string | null): boolean {
@@ -266,7 +285,8 @@ function AppContent() {
       isGuideSlug(publicSlug) ||
       isReelSlug(publicSlug) ||
       isDemoSlug(publicSlug) ||
-      isTermuxDemoSlug(publicSlug)
+      isTermuxDemoSlug(publicSlug) ||
+      isDevStudioSlug(publicSlug)
     ) {
       setPublicLoading(false);
       return;
@@ -633,6 +653,9 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isDevStudioSlug(publicSlug)) {
+      return <DeveloperStudioPage />;
+    }
     if (isTermuxDemoSlug(publicSlug)) {
       return <TermuxDemoRecorderPage />;
     }

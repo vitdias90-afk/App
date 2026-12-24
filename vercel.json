@@ -40,6 +40,10 @@
       "dest": "/index-mentoria.html"
     },
     {
+      "src": "^/(servicos|victor-dias|victordias|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)/?$",
+      "dest": "/index-servicos.html"
+    },
+    {
       "src": "^/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso|guia-termux|guia|termux|reel-gravacao|reel|estudio-reel|demo-loja|simulacao|reel-loja|demo|demo-termux|reel-termux|termux-simulacao)/?$",
       "dest": "/index-mentoria.html"
     },

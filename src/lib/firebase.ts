@@ -10,10 +10,7 @@ export const FIRESTORE_REST_BASE = `https://firestore.googleapis.com/v1/projects
 export const db = initializeFirestore(
   app,
   {
-    experimentalForceLongPolling: true,
-    experimentalLongPollingOptions: {
-      timeoutSeconds: 8,
-    },
+    experimentalAutoDetectLongPolling: true,
   },
   firebaseConfig.firestoreDatabaseId,
 );

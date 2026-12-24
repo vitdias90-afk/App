@@ -292,6 +292,95 @@ export default defineConfig(() => {
               mentoriaHtml,
               'utf-8',
             );
+
+            const servicosTitle = 'Victor Dias — Criação de Sites e Robô WhatsApp 24h';
+            const servicosDescription =
+              'Desenvolvedor certificado: sites rápidos para empresas integrados a robô no WhatsApp que responde valores, qualifica leads e gera vendas 24h.';
+            const servicosImage = 'https://nexus-prime-store.vercel.app/og-servicos.jpg';
+            const servicosUrl = 'https://nexus-prime-store.vercel.app/servicos';
+            const servicosJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'ProfessionalService',
+                name: 'Victor Dias — Engenharia Web & Automação WhatsApp',
+                url: servicosUrl,
+                inLanguage: 'pt-BR',
+                description: servicosDescription,
+                image: servicosImage,
+                areaServed: 'BR',
+              },
+              null,
+              2,
+            );
+
+            const servicosHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${servicosTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${servicosDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#0B1220" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${servicosUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="Victor Dias · Engenharia Web" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${servicosUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${servicosTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${servicosDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${servicosImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1200" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="630" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="Victor Dias — Criação de sites empresariais com robô de atendimento no WhatsApp 24h" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${servicosTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${servicosDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${servicosImage}" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${servicosJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-servicos.html'),
+              servicosHtml,
+              'utf-8',
+            );
           }
         },
       },
