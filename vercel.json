@@ -96,7 +96,11 @@
       "dest": "/index-noticias.html"
     },
     {
-      "src": "^/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso|guia-termux|guia|termux|reel-gravacao|reel|estudio-reel|demo-loja|simulacao|reel-loja|demo|demo-termux|reel-termux|termux-simulacao)/?$",
+      "src": "^/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso)/?$",
+      "dest": "/index-mentoria.html"
+    },
+    {
+      "src": "^/(guia-termux|guia|termux|reel-gravacao|reel|estudio-reel|demo-loja|simulacao|reel-loja|demo|demo-termux|reel-termux|termux-simulacao)/?$",
       "dest": "/index.html"
     },
     {

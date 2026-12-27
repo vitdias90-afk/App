@@ -119,6 +119,19 @@ async function synthesizeCueWav(
   // If voice is Puck and we have the calibrated audio on disk, serve it immediately with 0ms latency
   if (voice === 'Puck') {
     const cueName = cueId || '';
+    if (/^reel25[-_]?/i.test(cueName)) {
+      const match25 = cueName.match(/\d+/);
+      if (match25) {
+        const local25Path = path.resolve(
+          __dirname,
+          'public/assets/audio/puck-25s',
+          `cena-${match25[0]}.wav`,
+        );
+        if (fs.existsSync(local25Path)) {
+          return fs.readFileSync(local25Path);
+        }
+      }
+    }
     const match = cueName.match(/\d+/);
     const candidateFiles = [
       cueName ? `${cueName}.wav` : null,
@@ -371,9 +384,14 @@ function getRequestOrigin(req: Request): string {
 }
 
 function injectSyncedPortalMeta(html: string, req: Request): string {
+  const host = (req.headers.host || '').toLowerCase();
+  const isDedicatedNonPortalHost =
+    /(academiapro|formacaopro|codigozeropro|metodopro|devmobile|codigozero|segredodosdevs|mentoria|doceflor|nanna|shana|bielcell|victordias|victor-dias|victordev|criacaodesites|mirante|lojamirante|camiseta)/.test(
+      host,
+    );
   const reqPath = (req.path || '/').replace(/\/+$/, '') || '/';
   const match = reqPath.match(GCM_PORTAL_ROUTE_RE);
-  const isPortalRequest = reqPath === '/' || Boolean(match);
+  const isPortalRequest = (reqPath === '/' && !isDedicatedNonPortalHost) || Boolean(match);
   if (!isPortalRequest) return html;
 
   const origin = getRequestOrigin(req);
@@ -461,6 +479,24 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/(gcmemfoco|gcm-em-foco)/.test(host)) {
     return pickFile('index-noticias.html');
   }
+  if (/(academiapro|formacaopro|codigozeropro|metodopro|devmobile)/.test(host)) {
+    return pickFile('index-academia.html');
+  }
+  if (/(codigozero|segredodosdevs|mentoria)/.test(host)) {
+    return pickFile('index-mentoria.html');
+  }
+  if (/(victordias|victor-dias|victordev|criacaodesites)/.test(host)) {
+    return pickFile('index-servicos.html');
+  }
+  if (/(doceflor|nanna|shana)/.test(host)) {
+    return pickFile('index-fashion.html');
+  }
+  if (/bielcell/.test(host)) {
+    return pickFile('index-bielcell.html');
+  }
+  if (/(mirante|lojamirante|camiseta)/.test(host)) {
+    return pickFile('index-mirante.html');
+  }
   if (/^\/(doceflorloja|doce-flor-loja|lojashana|lojananna|loja-shana|loja-nanna)\/?$/.test(reqPath)) {
     return pickFile('index-fashion.html');
   }
@@ -472,6 +508,9 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   }
   if (/^\/(formacaopro|formacao-pro|codigo-zero-pro|academia|academia-pro|metodo-pro|metodo|plano-30-dias|dev-mobile|demonstracao|estudio-video|video-demo|criador-video|video)\/?$/.test(reqPath)) {
     return pickFile('index-academia.html');
+  }
+  if (/^\/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso)\/?$/.test(reqPath)) {
+    return pickFile('index-mentoria.html');
   }
   if (/^\/(mirante|lojamirante|loja-mirante|camisetas|camiseta)\/?$/.test(reqPath)) {
     return pickFile('index-mirante.html');
@@ -674,6 +713,20 @@ async function startServer() {
   // 3. Direct MP4 Download (Attachment) & Streaming (Inline Range)
   app.get('/api/video/download/:file', (req: Request, res: Response) => {
     const rawFile = String(req.params.file || '');
+    if (rawFile === 'crie-site-app-celular-25s.mp4' || rawFile === 'reel25s.mp4') {
+      const publicReel25 = path.resolve(__dirname, 'public/crie-site-app-celular-25s.mp4');
+      if (fs.existsSync(publicReel25)) {
+        res.download(publicReel25, 'crie-site-app-celular-25s.mp4');
+        return;
+      }
+    }
+    if (rawFile === 'capa-crie-site-app-25s.jpg') {
+      const publicCover25 = path.resolve(__dirname, 'public/capa-crie-site-app-25s.jpg');
+      if (fs.existsSync(publicCover25)) {
+        res.download(publicCover25, 'capa-crie-site-app-25s.jpg');
+        return;
+      }
+    }
     if (rawFile === 'dev-celular-pdf-40s.mp4' || rawFile === 'mobilepdf.mp4') {
       const publicMobilePdf = path.resolve(__dirname, 'public/dev-celular-pdf-40s.mp4');
       if (fs.existsSync(publicMobilePdf)) {

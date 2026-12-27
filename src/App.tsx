@@ -269,7 +269,31 @@ function resolvePublicSlugFromLocation(): string | null {
     return decodeURIComponent(path).trim();
   }
 
-  // Root (/) opens the domain's main public storefront cleanly without slug suffix
+  // Root (/) resolves by domain host first so each Vercel domain opens its dedicated site
+  const host = window.location.hostname.toLowerCase();
+  if (/(gcmemfoco|gcm-em-foco)/.test(host)) {
+    return 'gcmemfoco';
+  }
+  if (/(academiapro|formacaopro|codigozeropro|metodopro|devmobile)/.test(host)) {
+    return 'formacaopro';
+  }
+  if (/(codigozero|segredodosdevs|mentoria)/.test(host)) {
+    return 'mentoria';
+  }
+  if (/(victordias|victor-dias|victordev|criacaodesites)/.test(host)) {
+    return 'victor-dias';
+  }
+  if (/(doceflor|nanna|shana)/.test(host)) {
+    return 'doceflorloja';
+  }
+  if (/bielcell/.test(host)) {
+    return 'bielcell-oficial';
+  }
+  if (/(mirante|lojamirante|camiseta)/.test(host)) {
+    return 'mirante';
+  }
+
+  // Default domain root opens GCM em Foco cleanly without slug suffix
   return DEFAULT_PUBLIC_SLUG;
 }
 
