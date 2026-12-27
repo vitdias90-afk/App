@@ -6,6 +6,16 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(gcmemfoco|gcm-em-foco).*"
+        }
+      ],
+      "dest": "/index-noticias.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(doceflor|nanna|shana).*"
         }
       ],
@@ -64,12 +74,30 @@
       "dest": "/index-servicos.html"
     },
     {
-      "src": "^/(formacao-pro|codigo-zero-pro|academia|academia-pro|metodo-pro|metodo|plano-30-dias|dev-mobile)/?$",
+      "src": "^/(formacaopro|formacao-pro|codigo-zero-pro|academia|academia-pro|metodo-pro|metodo|plano-30-dias|dev-mobile|demonstracao|estudio-video|video-demo|criador-video|video)/?$",
       "dest": "/index-academia.html"
     },
     {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(mirante|lojamirante|camiseta).*"
+        }
+      ],
+      "dest": "/index-mirante.html"
+    },
+    {
+      "src": "^/(mirante|lojamirante|loja-mirante|camisetas|camiseta)/?$",
+      "dest": "/index-mirante.html"
+    },
+    {
+      "src": "^/(gcmemfoco|gcm-em-foco|noticias|portal|jornal)(/[^/]+)?/?$",
+      "dest": "/index-noticias.html"
+    },
+    {
       "src": "^/(mentoria|codigozero|codigo-zero|segredodosdevs|segredo-dos-devs|curso|guia-termux|guia|termux|reel-gravacao|reel|estudio-reel|demo-loja|simulacao|reel-loja|demo|demo-termux|reel-termux|termux-simulacao)/?$",
-      "dest": "/index-mentoria.html"
+      "dest": "/index.html"
     },
     {
       "handle": "filesystem"
@@ -123,6 +151,26 @@
         }
       ],
       "dest": "/index-mentoria.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(mirante|lojamirante|camiseta).*"
+        }
+      ],
+      "dest": "/index-mirante.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(gcmemfoco|gcm-em-foco).*"
+        }
+      ],
+      "dest": "/index-noticias.html"
     },
     {
       "src": "/(.*)",

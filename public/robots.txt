@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexus-prime-store.vercel.app/sitemap.xml
+Sitemap: https://gcmemfoco.vercel.app/sitemap.xml

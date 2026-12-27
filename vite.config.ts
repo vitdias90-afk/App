@@ -385,8 +385,8 @@ export default defineConfig(() => {
             const academiaTitle = 'Código Zero Pro — Sites, Bots Pix e Apps pelo Celular';
             const academiaDescription =
               'Aprenda em 30 dias pelo celular: Termux, sites comerciais, bots de atendimento que geram pagamento Pix e aplicativos Android para Play Store.';
-            const academiaImage = 'https://segredodosdevs.vercel.app/og-academia.jpg';
-            const academiaUrl = 'https://segredodosdevs.vercel.app/formacao-pro';
+            const academiaImage = 'https://formacaopro.vercel.app/og-academia.jpg';
+            const academiaUrl = 'https://formacaopro.vercel.app/';
             const academiaJsonLd = JSON.stringify(
               {
                 '@context': 'https://schema.org',
@@ -467,6 +467,100 @@ export default defineConfig(() => {
             fs.writeFileSync(
               path.resolve(distDir, 'index-academia.html'),
               academiaHtml,
+              'utf-8',
+            );
+
+            const miranteTitle = 'Mirante — Camisas Polo Piquet Masculina e Feminina';
+            const miranteDescription =
+              'Natal Mirante: Polos Piquet Fio 30.1 no varejo e atacado a partir de 10 peças com até 35% OFF + 10% OFF com o cupom NATALMIRANTE. Nota 5,0 em 4.248 avaliações.';
+            const miranteImage = 'https://nexus-prime-store.vercel.app/og-mirante.jpg';
+            const miranteUrl = 'https://nexus-prime-store.vercel.app/mirante';
+            const miranteJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Store',
+                name: 'Mirante · Polos Piquet Profissionais',
+                url: miranteUrl,
+                inLanguage: 'pt-BR',
+                description: miranteDescription,
+                image: miranteImage,
+              },
+              null,
+              2,
+            );
+
+            const miranteHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${miranteTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${miranteDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#081b33" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${miranteUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="Mirante Oficial" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${miranteUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${miranteTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${miranteDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${miranteImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1200" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="630" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="Catálogo Mirante — Camisas Polo Piquet Masculina e Feminina" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${miranteTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${miranteDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${miranteImage}" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${miranteJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-mirante.html'),
+              miranteHtml,
+              'utf-8',
+            );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-noticias.html'),
+              baseHtml,
               'utf-8',
             );
           }

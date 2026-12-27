@@ -1,0 +1,32 @@
+[
+  {
+    "id": "scene-1",
+    "startSec": 0.2,
+    "endSec": 7.35,
+    "tempo": 1.51
+  },
+  {
+    "id": "scene-2",
+    "startSec": 8.2,
+    "endSec": 15.35,
+    "tempo": 1.52
+  },
+  {
+    "id": "scene-3",
+    "startSec": 16.2,
+    "endSec": 23.35,
+    "tempo": 1.62
+  },
+  {
+    "id": "scene-4",
+    "startSec": 24.2,
+    "endSec": 31.35,
+    "tempo": 1.48
+  },
+  {
+    "id": "scene-5",
+    "startSec": 32.2,
+    "endSec": 39.35,
+    "tempo": 1.54
+  }
+]

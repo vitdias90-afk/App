@@ -21,6 +21,7 @@ import {
 import labMobileHeroImg from '../assets/images/lab_mobile_hero_1798117583423.jpg';
 import labAppPipelineImg from '../assets/images/lab_app_pipeline_1798117583608.jpg';
 import labSecurityAuditImg from '../assets/images/lab_security_audit_1798117583927.jpg';
+import { getPublicSiteShareUrl } from '../lib/formatters';
 import { ImageWithFallback } from './ImageWithFallback';
 
 const WHATSAPP_NUMBER = '5521997857815';
@@ -302,10 +303,7 @@ export function AcademyMentorshipPage() {
   const [showGuidePreview, setShowGuidePreview] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const shareUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/formacao-pro`
-      : 'https://segredodosdevs.vercel.app/formacao-pro';
+  const shareUrl = getPublicSiteShareUrl('formacaopro');
 
   const handleCopyLink = async () => {
     try {
@@ -1301,7 +1299,7 @@ export function AcademyMentorshipPage() {
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-[#E0B45B]" />
-                  Copiar link /formacao-pro
+                  Copiar link formacaopro.vercel.app
                 </>
               )}
             </button>

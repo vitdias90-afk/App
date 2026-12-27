@@ -38,43 +38,7 @@ export function buildWhatsappUrl(phone: string, message: string): string {
 }
 
 export function getDefaultPublicSlug(): string {
-  const envSlug = import.meta.env?.VITE_DEFAULT_SITE_SLUG;
-  if (typeof envSlug === 'string' && envSlug.trim()) {
-    return envSlug.trim().toLowerCase();
-  }
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname.toLowerCase();
-    if (host.includes('bielcell')) {
-      return 'bielcell-oficial';
-    }
-    if (host.includes('doceflor') || host.includes('shana') || host.includes('nanna')) {
-      return 'doceflorloja';
-    }
-    if (
-      host.includes('victordias') ||
-      host.includes('victor-dias') ||
-      host.includes('victordev') ||
-      host.includes('criacaodesites')
-    ) {
-      return 'victor-dias';
-    }
-    if (
-      host.includes('academiapro') ||
-      host.includes('formacaopro') ||
-      host.includes('codigozeropro') ||
-      host.includes('metodopro') ||
-      host.includes('devmobile')
-    ) {
-      return 'formacao-pro';
-    }
-    if (host.includes('codigozero') || host.includes('segredodosdevs') || host.includes('mentoria')) {
-      return 'mentoria';
-    }
-    if (host.endsWith('.run.app') || host === 'localhost' || host === '127.0.0.1') {
-      return 'formacao-pro';
-    }
-  }
-  return 'nexusprime';
+  return 'gcmemfoco';
 }
 
 const PRODUCTION_STORE_URLS: Record<string, string> = {
@@ -92,10 +56,30 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   segredodosdevs: 'https://segredodosdevs.vercel.app',
   'segredo-dos-devs': 'https://segredodosdevs.vercel.app',
   curso: 'https://segredodosdevs.vercel.app',
+  formacaopro: 'https://formacaopro.vercel.app',
+  'formacao-pro': 'https://formacaopro.vercel.app',
+  'codigo-zero-pro': 'https://formacaopro.vercel.app',
+  academia: 'https://formacaopro.vercel.app',
+  'academia-pro': 'https://formacaopro.vercel.app',
+  'metodo-pro': 'https://formacaopro.vercel.app',
+  metodo: 'https://formacaopro.vercel.app',
+  'plano-30-dias': 'https://formacaopro.vercel.app',
+  'dev-mobile': 'https://formacaopro.vercel.app',
+  mirante: 'https://nexus-prime-store.vercel.app/mirante',
+  lojamirante: 'https://nexus-prime-store.vercel.app/lojamirante',
+  'loja-mirante': 'https://nexus-prime-store.vercel.app/loja-mirante',
+  camisetas: 'https://nexus-prime-store.vercel.app/camisetas',
+  camiseta: 'https://nexus-prime-store.vercel.app/camiseta',
+  gcmemfoco: 'https://gcmemfoco.vercel.app',
+  'gcm-em-foco': 'https://gcmemfoco.vercel.app',
+  noticias: 'https://gcmemfoco.vercel.app',
+  jornal: 'https://gcmemfoco.vercel.app',
+  portal: 'https://gcmemfoco.vercel.app',
+  diario: 'https://gcmemfoco.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 
-const PRIMARY_PUBLIC_ORIGIN = 'https://nexus-prime-store.vercel.app';
+const PRIMARY_PUBLIC_ORIGIN = 'https://gcmemfoco.vercel.app';
 
 export function getPublicSiteShareUrl(slug: string, customDomain?: string): string {
   const normalized = slug.toLowerCase();

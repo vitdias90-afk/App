@@ -35,6 +35,9 @@ import { StoreDemoSimulatorPage } from './components/StoreDemoSimulatorPage';
 import { TechMentorshipPage } from './components/TechMentorshipPage';
 import { TermuxDemoRecorderPage } from './components/TermuxDemoRecorderPage';
 import { TermuxGuidePage } from './components/TermuxGuidePage';
+import { VideoStudioPage } from './components/VideoStudioPage';
+import { MiranteProductPage } from './components/MiranteProductPage';
+import { NewsPortalPage } from './components/NewsPortalPage';
 import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
 import { auth, googleProvider, testConnection } from './lib/firebase';
 import { getDefaultPublicSlug } from './lib/formatters';
@@ -150,6 +153,7 @@ const DEV_STUDIO_SLUGS = new Set([
 ]);
 
 const ACADEMY_SLUGS = new Set([
+  'formacaopro',
   'formacao-pro',
   'codigo-zero-pro',
   'academia',
@@ -158,6 +162,31 @@ const ACADEMY_SLUGS = new Set([
   'metodo-pro',
   'plano-30-dias',
   'dev-mobile',
+]);
+
+const VIDEO_STUDIO_SLUGS = new Set([
+  'demonstracao',
+  'estudio-video',
+  'video-demo',
+  'criador-video',
+  'video',
+]);
+
+const MIRANTE_SLUGS = new Set([
+  'mirante',
+  'lojamirante',
+  'loja-mirante',
+  'camisetas',
+  'camiseta',
+]);
+
+const NEWS_PORTAL_SLUGS = new Set([
+  'gcmemfoco',
+  'gcm-em-foco',
+  'noticias',
+  'portal',
+  'jornal',
+  'diario',
 ]);
 
 function isGuideSlug(slug: string | null): boolean {
@@ -190,9 +219,33 @@ function isAcademySlug(slug: string | null): boolean {
   return ACADEMY_SLUGS.has(slug.trim().toLowerCase());
 }
 
+function isVideoStudioSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return VIDEO_STUDIO_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isMiranteSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return MIRANTE_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isNewsPortalSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return NEWS_PORTAL_SLUGS.has(slug.trim().toLowerCase());
+}
+
 function isMentorshipSlug(slug: string | null): boolean {
   if (!slug) return false;
   return MENTORSHIP_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function resolveNewsArticleSlugFromLocation(): string | null {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const parts = path.split('/').filter(Boolean);
+  if (parts.length === 2 && NEWS_PORTAL_SLUGS.has(parts[0].toLowerCase())) {
+    return decodeURIComponent(parts[1]).trim();
+  }
+  return null;
 }
 
 function resolvePublicSlugFromLocation(): string | null {
@@ -207,6 +260,11 @@ function resolvePublicSlugFromLocation(): string | null {
     return null;
   }
 
+  const parts = path.split('/').filter(Boolean);
+  if (parts.length === 2 && NEWS_PORTAL_SLUGS.has(parts[0].toLowerCase())) {
+    return parts[0].toLowerCase();
+  }
+
   if (path && path !== 'index.html' && !path.includes('/') && !path.includes('.')) {
     return decodeURIComponent(path).trim();
   }
@@ -217,11 +275,15 @@ function resolvePublicSlugFromLocation(): string | null {
 
 function AppContent() {
   const [publicSlug, setPublicSlug] = useState<string | null>(resolvePublicSlugFromLocation);
+  const [newsArticleSlug, setNewsArticleSlug] = useState<string | null>(
+    resolveNewsArticleSlugFromLocation,
+  );
 
   useEffect(() => {
     const handlePopState = () => {
       setPreviewSite(null);
       setPublicSlug(resolvePublicSlugFromLocation());
+      setNewsArticleSlug(resolveNewsArticleSlugFromLocation());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -304,7 +366,9 @@ function AppContent() {
       isDemoSlug(publicSlug) ||
       isTermuxDemoSlug(publicSlug) ||
       isDevStudioSlug(publicSlug) ||
-      isAcademySlug(publicSlug)
+      isAcademySlug(publicSlug) ||
+      isMiranteSlug(publicSlug) ||
+      isNewsPortalSlug(publicSlug)
     ) {
       setPublicLoading(false);
       return;
@@ -671,6 +735,15 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isNewsPortalSlug(publicSlug)) {
+      return <NewsPortalPage initialArticleSlug={newsArticleSlug} />;
+    }
+    if (isMiranteSlug(publicSlug)) {
+      return <MiranteProductPage />;
+    }
+    if (isVideoStudioSlug(publicSlug)) {
+      return <VideoStudioPage />;
+    }
     if (isAcademySlug(publicSlug)) {
       return <AcademyMentorshipPage />;
     }

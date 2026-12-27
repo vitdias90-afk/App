@@ -1,0 +1,785 @@
+import 'dotenv/config';
+import crypto from 'crypto';
+import { execFile } from 'child_process';
+import express from 'express';
+import type { Request, Response } from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { promisify } from 'util';
+import { createServer as createViteServer } from 'vite';
+import { GoogleGenAI } from '@google/genai';
+
+const execFileAsync = promisify(execFile);
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const ALLOWED_VOICES = new Set(['Puck', 'Charon', 'Kore', 'Fenrir', 'Zephyr']);
+const EXPORTS_DIR = '/tmp/studio-exports';
+const MAX_TTS_CACHE_ITEMS = 120;
+
+fs.mkdirSync(EXPORTS_DIR, { recursive: true });
+
+// Cleanup temporary export files older than 45 minutes
+setInterval(() => {
+  try {
+    const now = Date.now();
+    for (const entry of fs.readdirSync(EXPORTS_DIR)) {
+      const full = path.join(EXPORTS_DIR, entry);
+      const stat = fs.statSync(full);
+      if (now - stat.mtimeMs > 45 * 60 * 1000) {
+        fs.rmSync(full, { recursive: true, force: true });
+      }
+    }
+  } catch {
+    // Ignore cleanup errors
+  }
+}, 10 * 60 * 1000).unref();
+
+// TTS requires v1beta; SDK defaults to v1 where gemini-3.8-flash-lite-tts returns 404.
+const audioAi = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || '',
+  apiVersion: 'v1beta',
+  httpOptions: {
+    headers: {
+      'User-Agent': 'aistudio-build',
+    },
+  },
+});
+
+const ttsCache = new Map<string, Buffer>();
+
+interface TtsCueBody {
+  text?: unknown;
+  voice?: unknown;
+  stageTag?: unknown;
+}
+
+interface ExportCueInput {
+  id: string;
+  startSec: number;
+  endSec: number;
+  text: string;
+  stageTag: string;
+}
+
+interface ExportSession {
+  id: string;
+  voice: string;
+  durationSec: number;
+  cues: ExportCueInput[];
+  dirPath: string;
+  frameCount: number;
+  createdAt: number;
+}
+
+const exportSessions = new Map<string, ExportSession>();
+
+function buildDeliveryStyle(stageTag: string): string {
+  const normalized = stageTag.trim().toUpperCase();
+  switch (normalized) {
+    case 'GANCHO':
+      return 'Engaging Brazilian Portuguese short-form tech creator, crisp high-retention opening hook, curious and confident pace';
+    case 'CURIOSIDADE':
+    case 'REVELAÇÃO':
+      return 'Natural Brazilian Portuguese tech presenter, clear articulation, intriguing conversational tone without rushing';
+    case 'VIRADA':
+    case 'IMPACTO':
+      return 'Energetic Brazilian Portuguese creator, dynamic emphasis on key breakthroughs, clean studio narration';
+    case 'CHAMADA':
+      return 'Warm, persuasive Brazilian Portuguese creator closing call-to-action, clear and inviting';
+    default:
+      return 'Clear, natural Brazilian Portuguese developer narrator for Reels, crisp pacing and studio clarity';
+  }
+}
+
+function getCacheKey(voice: string, stageTag: string, text: string): string {
+  return crypto
+    .createHash('sha256')
+    .update(`${voice}|${stageTag}|${text}`)
+    .digest('hex');
+}
+
+function getWavDurationSec(wavBuf: Buffer): number {
+  if (wavBuf.length <= 44) return 0;
+  // Standard RIFF WAVE header stores byteRate at offset 28 (little-endian uint32)
+  const byteRate = wavBuf.readUInt32LE(28);
+  const safeByteRate = byteRate > 0 ? byteRate : 48000;
+  return (wavBuf.length - 44) / safeByteRate;
+}
+
+async function synthesizeCueWav(
+  text: string,
+  voice: string,
+  stageTag: string,
+  cueId?: string,
+): Promise<Buffer> {
+  // If voice is Puck and we have the calibrated audio on disk, serve it immediately with 0ms latency
+  if (voice === 'Puck') {
+    const cueName = cueId || '';
+    const match = cueName.match(/\d+/);
+    const candidateFiles = [
+      cueName ? `${cueName}.wav` : null,
+      match ? `cue-${match[0]}.wav` : null,
+    ].filter(Boolean) as string[];
+
+    for (const f of candidateFiles) {
+      const localPath = path.resolve(__dirname, 'public/assets/audio/puck', f);
+      if (fs.existsSync(localPath)) {
+        return fs.readFileSync(localPath);
+      }
+    }
+  }
+
+  const key = getCacheKey(voice, stageTag, text);
+  const cached = ttsCache.get(key);
+  if (cached) return cached;
+
+  if (!process.env.GEMINI_API_KEY) {
+    const err = new Error('GEMINI_API_KEY não está configurada no servidor.') as Error & { status?: number };
+    err.status = 503;
+    throw err;
+  }
+
+  const modelsToTry = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
+  let lastError: Error | null = null;
+
+  for (const model of modelsToTry) {
+    try {
+      const interaction = await audioAi.interactions.create({
+        model,
+        input: [
+          {
+            type: 'text',
+            text,
+            annotations: [
+              {
+                type: 'speech_metadata',
+                style: buildDeliveryStyle(stageTag),
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            {
+              language: 'pt-BR',
+              voice,
+            },
+          ],
+        },
+        store: false,
+      });
+
+      const audio = interaction.output_audio;
+      if (audio?.data) {
+        const wavBuf = Buffer.from(audio.data, 'base64');
+        if (ttsCache.size >= MAX_TTS_CACHE_ITEMS) {
+          const oldestKey = ttsCache.keys().next().value;
+          if (oldestKey) ttsCache.delete(oldestKey);
+        }
+        ttsCache.set(key, wavBuf);
+        return wavBuf;
+      }
+    } catch (err: unknown) {
+      lastError = err as Error;
+    }
+  }
+
+  throw lastError || new Error('O modelo de voz não retornou áudio para este trecho.');
+}
+
+async function muxVideoWithTimedNarration(options: {
+  videoArgs: string[];
+  videoFilter?: string;
+  durationSec: number;
+  voice: string;
+  cues: ExportCueInput[];
+  sessionDir: string;
+  outputMp4Path: string;
+}) {
+  const { videoArgs, videoFilter, durationSec, voice, cues, sessionDir, outputMp4Path } = options;
+
+  const cueFiles: { filePath: string; startSec: number; endSec: number; durationSec: number }[] = [];
+
+  for (let i = 0; i < cues.length; i++) {
+    const cue = cues[i];
+    const wavBuf = await synthesizeCueWav(cue.text, voice, cue.stageTag, cue.id);
+    const wavPath = path.join(sessionDir, `cue_${i}.wav`);
+    fs.writeFileSync(wavPath, wavBuf);
+    const dur = getWavDurationSec(wavBuf);
+    cueFiles.push({
+      filePath: wavPath,
+      startSec: cue.startSec,
+      endSec: cue.endSec,
+      durationSec: dur,
+    });
+  }
+
+  const args: string[] = ['-y', ...videoArgs];
+
+  // Input index for base silent stereo audio track
+  const baseAudioInputIdx = 1;
+  args.push('-f', 'lavfi', '-i', `anullsrc=r=44100:cl=stereo:d=${durationSec.toFixed(2)}`);
+
+  cueFiles.forEach((cf) => {
+    args.push('-i', cf.filePath);
+  });
+
+  const filterParts: string[] = [];
+  if (videoFilter) {
+    filterParts.push(`[0:v]${videoFilter}[vout]`);
+  }
+
+  const mixInputs: string[] = [`[${baseAudioInputIdx}:a]`];
+  cueFiles.forEach((cf, idx) => {
+    const inputIdx = baseAudioInputIdx + 1 + idx;
+    const slotDuration = Math.max(0.8, cf.endSec - cf.startSec - 0.12);
+    const rate =
+      cf.durationSec > slotDuration
+        ? Math.min(1.28, cf.durationSec / slotDuration)
+        : 1.0;
+    const delayMs = Math.max(0, Math.round(cf.startSec * 1000));
+    const label = `c${idx}`;
+    filterParts.push(
+      `[${inputIdx}:a]aresample=44100,aformat=channel_layouts=stereo,atempo=${rate.toFixed(4)},adelay=${delayMs}:all=1[${label}]`,
+    );
+    mixInputs.push(`[${label}]`);
+  });
+
+  filterParts.push(
+    `${mixInputs.join('')}amix=inputs=${mixInputs.length}:duration=first:normalize=0,volume=1.0[aout]`,
+  );
+
+  args.push(
+    '-filter_complex',
+    filterParts.join(';'),
+    '-map',
+    videoFilter ? '[vout]' : '0:v',
+    '-map',
+    '[aout]',
+    '-c:v',
+    'libx264',
+    '-preset',
+    'veryfast',
+    '-crf',
+    '20',
+    '-pix_fmt',
+    'yuv420p',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '192k',
+    '-t',
+    durationSec.toFixed(2),
+    '-movflags',
+    '+faststart',
+    outputMp4Path,
+  );
+
+  await execFileAsync('ffmpeg', args, { timeout: 120_000, maxBuffer: 10 * 1024 * 1024 });
+}
+
+const GCM_PORTAL_ROUTE_RE =
+  /^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/([^/]+))?\/?$/i;
+
+const GCM_ARTICLE_SEO_META: Record<
+  string,
+  { title: string; description: string; category: string }
+> = {
+  'congresso-avanca-nova-lei-geral-guardas-civis-porte-federal': {
+    category: 'Legislação',
+    title: 'Congresso avança em projeto que consolida porte funcional nacional para Guardas',
+    description:
+      'Nova redação unifica regras para atuação ostensiva em todo o território nacional, garantindo segurança jurídica.',
+  },
+  'guardas-civis-recebem-novos-equipamentos-e-calibres-em-operacoes': {
+    category: 'Armamento',
+    title: 'Prefeituras equipam efetivos com armamento especializado e tiro avançado',
+    description:
+      'Programas de requalificação anual utilizam simuladores balísticos e técnicas modernas de intervenção urbana.',
+  },
+  'concursos-publicos-gcm-2027-oferecem-milhares-vagas-salarios': {
+    category: 'Concursos',
+    title: 'Editais de Concursos públicos para Guardas Civis em 2027 projetam mais de 4.500 vagas',
+    description:
+      'Com exigência de ensino médio e CNH, certames atraem candidatos interessados em estabilidade.',
+  },
+  'operacoes-integradas-gcm-policia-militar-reduzem-furtos-comercio': {
+    category: 'Operações',
+    title: 'Operações integradas entre Guarda Civil e PM reduzem criminalidade',
+    description:
+      'Rondas conjuntas a pé e com viaturas caracterizadas ampliam a sensação de segurança.',
+  },
+  'ronda-escolar-gcm-amplia-cobertura-e-protege-milhares-de-alunos': {
+    category: 'Cidadania',
+    title: 'Programa Ronda Escolar protege mais de um milhão de alunos na rede municipal',
+    description:
+      'Agentes especializados realizam visitas diárias, palestras e apoio preventivo no trânsito.',
+  },
+  'centros-comando-operacional-gcm-usam-ia-reconhecimento-veicular': {
+    category: 'Tecnologia',
+    title: 'Centros de Comando Operacional adotam inteligência artificial para cercas digitais',
+    description:
+      'Leitores automáticos de placas e câmeras térmicas integradas permitem recuperar veículos furtados.',
+  },
+  'patrulha-maria-penha-gcm-realiza-milhares-atendimentos-protetivos': {
+    category: 'Cidadania',
+    title: 'Patrulha Maria da Penha realiza mais de 15 mil fiscalizações protetivas',
+    description:
+      'Equipes especializadas prestam apoio e acompanhamento contínuo a mulheres em vulnerabilidade.',
+  },
+  'evolucao-historica-das-guardas-civis-municipalizacao-seguranca': {
+    category: 'Legislação',
+    title: 'Da guarda patrimonial à polícia municipal de proximidade: evolução histórica',
+    description:
+      'Compreenda os marcos legais da Constituição de 1988 e do Estatuto Geral das Guardas.',
+  },
+  'campeonato-nacional-futebol-guardas-civis-reune-equipes-pais': {
+    category: 'Cidadania',
+    title: 'Jogos Nacionais das Guardas Civis promovem integração esportiva',
+    description:
+      'Competição reúne equipes de diversos estados em modalidades como futebol, atletismo e tiro.',
+  },
+  'escola-superior-formacao-gcm-lanca-cursos-especializados-ead': {
+    category: 'Tecnologia',
+    title: 'Escola Superior de Formação lança plataforma EAD com cursos gratuitos',
+    description:
+      'Conteúdos abordam gerenciamento de crises, negociação e inteligência cibernética.',
+  },
+};
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function getRequestOrigin(req: Request): string {
+  const host = req.get('host') || `127.0.0.1:${PORT}`;
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim();
+  const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  const proto = forwardedProto || (isLocal ? req.protocol : 'https');
+  return `${proto}://${host}`;
+}
+
+function injectSyncedPortalMeta(html: string, req: Request): string {
+  const reqPath = (req.path || '/').replace(/\/+$/, '') || '/';
+  const match = reqPath.match(GCM_PORTAL_ROUTE_RE);
+  const isPortalRequest = reqPath === '/' || Boolean(match);
+  if (!isPortalRequest) return html;
+
+  const origin = getRequestOrigin(req);
+  const articleSlug = match?.[3] ? decodeURIComponent(match[3]).trim() : '';
+  const articleMeta = articleSlug ? GCM_ARTICLE_SEO_META[articleSlug] : undefined;
+
+  const rawEditoria = typeof req.query.editoria === 'string' ? req.query.editoria.trim() : '';
+  const editoriaLabel = rawEditoria
+    ? rawEditoria.charAt(0).toUpperCase() + rawEditoria.slice(1)
+    : '';
+
+  const title = articleMeta
+    ? `${articleMeta.title} | GCM em Foco`
+    : editoriaLabel
+      ? `${editoriaLabel} — GCM em Foco | Notícias da Guarda Civil`
+      : 'GCM em Foco — Portal de Notícias da Guarda Civil e Segurança Pública';
+
+  const description = articleMeta
+    ? articleMeta.description
+    : 'Acompanhe notícias em tempo real sobre operações, armamento, legislação, concursos e segurança pública municipal no GCM em Foco.';
+
+  const canonicalPath = articleMeta
+    ? `/noticias/${encodeURIComponent(articleSlug)}`
+    : rawEditoria
+      ? `/?editoria=${encodeURIComponent(rawEditoria)}`
+      : '/';
+
+  const canonicalUrl = `${origin}${canonicalPath}`;
+  const ogImageUrl = `${origin}/og-gcmemfoco.jpg`;
+
+  const safeTitle = escapeHtmlAttr(title);
+  const safeDescription = escapeHtmlAttr(description);
+  const safeCanonical = escapeHtmlAttr(canonicalUrl);
+  const safeImage = escapeHtmlAttr(ogImageUrl);
+
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta name="description" content="${safeDescription}" />`,
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+      `<link rel="canonical" href="${safeCanonical}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:url" content="${safeCanonical}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta property="og:title" content="${safeTitle}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta property="og:description" content="${safeDescription}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta property="og:image" content="${safeImage}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta name="twitter:title" content="${safeTitle}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta name="twitter:description" content="${safeDescription}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+      `<meta name="twitter:image" content="${safeImage}" />`,
+    );
+}
+
+function resolveProductionHtml(req: Request, distDir: string): string {
+  const host = (req.headers.host || '').toLowerCase();
+  const reqPath = (req.path || '/').toLowerCase();
+
+  const pickFile = (name: string) => {
+    const candidate = path.resolve(distDir, name);
+    return fs.existsSync(candidate) ? candidate : path.resolve(distDir, 'index.html');
+  };
+
+  if (/(gcmemfoco|gcm-em-foco)/.test(host)) {
+    return pickFile('index-noticias.html');
+  }
+  if (/^\/(doceflorloja|doce-flor-loja|lojashana|lojananna|loja-shana|loja-nanna)\/?$/.test(reqPath)) {
+    return pickFile('index-fashion.html');
+  }
+  if (/^\/(bielcell|bielcell-oficial)\/?$/.test(reqPath)) {
+    return pickFile('index-bielcell.html');
+  }
+  if (/^\/(servicos|victor-dias|victordias|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)\/?$/.test(reqPath)) {
+    return pickFile('index-servicos.html');
+  }
+  if (/^\/(formacaopro|formacao-pro|codigo-zero-pro|academia|academia-pro|metodo-pro|metodo|plano-30-dias|dev-mobile|demonstracao|estudio-video|video-demo|criador-video|video)\/?$/.test(reqPath)) {
+    return pickFile('index-academia.html');
+  }
+  if (/^\/(mirante|lojamirante|loja-mirante|camisetas|camiseta)\/?$/.test(reqPath)) {
+    return pickFile('index-mirante.html');
+  }
+  if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
+    return pickFile('index-noticias.html');
+  }
+
+  return path.resolve(distDir, 'index.html');
+}
+
+async function startServer() {
+  const app = express();
+  app.use(express.json({ limit: '25mb' }));
+
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({
+      ok: true,
+      hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
+    });
+  });
+
+  app.post('/api/tts/cue', async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as TtsCueBody & { cueId?: unknown };
+    const rawText = typeof body.text === 'string' ? body.text.trim() : '';
+    const rawVoice = typeof body.voice === 'string' ? body.voice.trim() : 'Puck';
+    const stageTag = typeof body.stageTag === 'string' ? body.stageTag : '';
+    const cueId = typeof body.cueId === 'string' ? body.cueId.trim() : '';
+
+    if (!rawText || rawText.length > 600) {
+      res.status(400).json({ error: 'Texto inválido para síntese de voz.' });
+      return;
+    }
+
+    const voice = ALLOWED_VOICES.has(rawVoice) ? rawVoice : 'Puck';
+
+    try {
+      const wavBuf = await synthesizeCueWav(rawText, voice, stageTag, cueId);
+      const durationSec = getWavDurationSec(wavBuf);
+      res.json({
+        audioBase64: wavBuf.toString('base64'),
+        durationSec,
+      });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Falha na geração de áudio.';
+      const status = (err as { status?: number }).status || 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  // 2. Video Export Session & Muxing Endpoints
+  app.post('/api/video/session', (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as {
+      voice?: unknown;
+      durationSec?: unknown;
+      cues?: unknown;
+    };
+    const voice = typeof body.voice === 'string' && ALLOWED_VOICES.has(body.voice) ? body.voice : 'Puck';
+    const durationSec = typeof body.durationSec === 'number' && body.durationSec > 0 ? body.durationSec : 40;
+    const rawCues = Array.isArray(body.cues) ? body.cues : [];
+    const cues: ExportCueInput[] = rawCues.map((c: any, idx: number) => ({
+      id: String(c.id || `cue_${idx}`),
+      startSec: Number(c.startSec) || 0,
+      endSec: Number(c.endSec) || 5,
+      text: String(c.text || ''),
+      stageTag: String(c.stageTag || ''),
+    }));
+
+    const id = crypto.randomUUID();
+    const dirPath = path.join(EXPORTS_DIR, id);
+    fs.mkdirSync(dirPath, { recursive: true });
+
+    exportSessions.set(id, {
+      id,
+      voice,
+      durationSec,
+      cues,
+      dirPath,
+      frameCount: 0,
+      createdAt: Date.now(),
+    });
+
+    res.json({ sessionId: id });
+  });
+
+  // 2A. Direct Video Mux endpoint (for streams with pre-rendered assets or client canvas)
+  app.post(
+    '/api/video/export',
+    async (
+      req: Request<{}, {}, { voice?: string; durationSec?: number; cues?: ExportCueInput[]; videoUrl?: string }>,
+      res: Response,
+    ) => {
+      const { voice = 'Puck', durationSec = 40, cues = [], videoUrl } = req.body || {};
+      const id = crypto.randomUUID();
+      const outputMp4Path = path.join(EXPORTS_DIR, `${id}.mp4`);
+      const sessionDir = path.join(EXPORTS_DIR, `${id}_session`);
+      fs.mkdirSync(sessionDir, { recursive: true });
+
+      try {
+        let inputVideo = path.resolve(__dirname, 'public/dev-celular-pdf-40s.mp4');
+        if (videoUrl && videoUrl.includes('loja')) {
+          inputVideo = path.resolve(__dirname, 'public/video-loja-limpo-9x16.mp4');
+        } else if (videoUrl && videoUrl.includes('termux')) {
+          inputVideo = path.resolve(__dirname, 'public/video-termux-limpo-9x16.mp4');
+        } else if (videoUrl && videoUrl.includes('apk')) {
+          inputVideo = path.resolve(__dirname, 'public/video-apk-limpo-9x16.mp4');
+        }
+
+        await muxVideoWithTimedNarration({
+          videoArgs: ['-stream_loop', '-1', '-i', inputVideo],
+          videoFilter: 'scale=1080:1920:flags=lanczos,fps=60',
+          durationSec,
+          voice,
+          cues,
+          sessionDir,
+          outputMp4Path,
+        });
+
+        const stat = fs.statSync(outputMp4Path);
+        fs.rmSync(sessionDir, { recursive: true, force: true });
+
+        res.json({
+          id,
+          mp4Url: `/api/video/stream/${id}.mp4`,
+          downloadUrl: `/api/video/download/${id}.mp4`,
+          filename: 'demonstracao-9x16-60fps.mp4',
+          sizeBytes: stat.size,
+        });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : 'Falha ao converter vídeo para MP4.';
+        console.error('[Video MP4 mux error]', msg);
+        res.status(500).json({ error: msg });
+      }
+    },
+  );
+
+  // 2B. Fallback for Safari / iOS / WebViews without MediaRecorder canvas capture: JPEG frames batch
+  app.post('/api/video/session/:id/frames', (req: Request, res: Response) => {
+    const id = String(req.params.id || '');
+    const session = exportSessions.get(id);
+    if (!session) {
+      res.status(404).json({ error: 'Sessão de vídeo expirada.' });
+      return;
+    }
+
+    const body = (req.body ?? {}) as { frames?: unknown };
+    const frames = Array.isArray(body.frames) ? body.frames : [];
+    for (const item of frames) {
+      if (typeof item !== 'string') continue;
+      const base64Data = item.replace(/^data:image\/\w+;base64,/, '');
+      const fileName = `frame_${String(session.frameCount).padStart(5, '0')}.jpg`;
+      fs.writeFileSync(path.join(session.dirPath, fileName), Buffer.from(base64Data, 'base64'));
+      session.frameCount += 1;
+    }
+
+    res.json({ received: session.frameCount });
+  });
+
+  app.post('/api/video/session/:id/finalize-frames', async (req: Request, res: Response) => {
+    const id = String(req.params.id || '');
+    const session = exportSessions.get(id);
+    if (!session) {
+      res.status(404).json({ error: 'Sessão de vídeo expirada.' });
+      return;
+    }
+
+    const body = (req.body ?? {}) as { fps?: unknown };
+    const fps = typeof body.fps === 'number' && body.fps >= 10 && body.fps <= 60 ? body.fps : 24;
+    const outputMp4Path = path.join(EXPORTS_DIR, `${id}.mp4`);
+
+    try {
+      await muxVideoWithTimedNarration({
+        videoArgs: ['-framerate', String(fps), '-i', path.join(session.dirPath, 'frame_%05d.jpg')],
+        videoFilter: 'scale=1080:1920:flags=lanczos,fps=60',
+        durationSec: session.durationSec,
+        voice: session.voice,
+        cues: session.cues,
+        sessionDir: session.dirPath,
+        outputMp4Path,
+      });
+
+      const stat = fs.statSync(outputMp4Path);
+      fs.rmSync(session.dirPath, { recursive: true, force: true });
+      exportSessions.delete(id);
+
+      res.json({
+        id,
+        mp4Url: `/api/video/stream/${id}.mp4`,
+        downloadUrl: `/api/video/download/${id}.mp4`,
+        filename: 'demonstracao-9x16-60fps.mp4',
+        sizeBytes: stat.size,
+      });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Falha ao montar vídeo MP4.';
+      console.error('[Video frames mux error]', msg);
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  // 3. Direct MP4 Download (Attachment) & Streaming (Inline Range)
+  app.get('/api/video/download/:file', (req: Request, res: Response) => {
+    const rawFile = String(req.params.file || '');
+    if (rawFile === 'dev-celular-pdf-40s.mp4' || rawFile === 'mobilepdf.mp4') {
+      const publicMobilePdf = path.resolve(__dirname, 'public/dev-celular-pdf-40s.mp4');
+      if (fs.existsSync(publicMobilePdf)) {
+        res.download(publicMobilePdf, 'dev-celular-pdf-40s.mp4');
+        return;
+      }
+    }
+    if (rawFile === 'capa-dev-celular-pdf-9x16.jpg') {
+      const publicCover = path.resolve(__dirname, 'public/capa-dev-celular-pdf-9x16.jpg');
+      if (fs.existsSync(publicCover)) {
+        res.download(publicCover, 'capa-dev-celular-pdf-9x16.jpg');
+        return;
+      }
+    }
+    if (!/^[a-f0-9-]{8,40}\.mp4$/i.test(rawFile)) {
+      res.status(400).send('Invalid video ID');
+      return;
+    }
+    const filePath = path.join(EXPORTS_DIR, rawFile);
+    if (!fs.existsSync(filePath)) {
+      res.status(404).send('Vídeo expirado ou não encontrado. Gere novamente no estúdio.');
+      return;
+    }
+    res.download(filePath, 'demonstracao-9x16-60fps.mp4');
+  });
+
+  app.get('/api/video/stream/:file', (req: Request, res: Response) => {
+    const rawFile = String(req.params.file || '');
+    if (!/^[a-f0-9-]{8,40}\.mp4$/i.test(rawFile)) {
+      res.status(400).send('Invalid video ID');
+      return;
+    }
+    const filePath = path.join(EXPORTS_DIR, rawFile);
+    if (!fs.existsSync(filePath)) {
+      res.status(404).send('Vídeo expirado ou não encontrado. Gere novamente no estúdio.');
+      return;
+    }
+    res.sendFile(filePath, {
+      headers: {
+        'Content-Type': 'video/mp4',
+        'Cache-Control': 'public, max-age=1800',
+      },
+    });
+  });
+
+  app.use('/api', (_req: Request, res: Response) => {
+    res.status(404).json({ error: 'API route not found' });
+  });
+
+  const publicDir = path.resolve(__dirname, 'public');
+  if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+  }
+
+  if (process.env.NODE_ENV !== 'production') {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+
+    app.get('*', async (req: Request, res: Response, next) => {
+      const accept = String(req.headers.accept || '');
+      const cleanPath = (req.path || '/').replace(/\/+$/, '') || '/';
+      const wantsPortalHtml =
+        accept.includes('text/html') &&
+        !cleanPath.includes('.') &&
+        (cleanPath === '/' || GCM_PORTAL_ROUTE_RE.test(cleanPath));
+
+      if (!wantsPortalHtml) {
+        next();
+        return;
+      }
+
+      try {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+        const syncedHtml = injectSyncedPortalMeta(rawHtml, req);
+        const transformed = await vite.transformIndexHtml(req.originalUrl, syncedHtml);
+        res.status(200).set({ 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }).end(transformed);
+      } catch (err) {
+        next(err);
+      }
+    });
+
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.resolve(__dirname, 'dist');
+    app.use(express.static(distDir));
+    app.get('*', (req: Request, res: Response) => {
+      const htmlPath = resolveProductionHtml(req, distDir);
+      if (htmlPath.endsWith('index-noticias.html') || htmlPath.endsWith('index.html')) {
+        const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
+        const syncedHtml = injectSyncedPortalMeta(rawHtml, req);
+        res.status(200).set({ 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }).end(syncedHtml);
+        return;
+      }
+      res.sendFile(htmlPath);
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
