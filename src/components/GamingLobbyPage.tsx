@@ -448,7 +448,7 @@ export function GamingLobbyPage() {
 
   const handleWithdraw = (amount: number, pixKey: string): boolean => {
     if (state.totalDeposited < WITHDRAW_MIN_DEPOSIT) {
-      showToast(`Deposite ${formatCredits(WITHDRAW_MIN_DEPOSIT)} para virar VIP 2 e liberar saques.`);
+      showToast('Vire VIP 2 para deixar sua conta ativa e realizar o saque com sucesso.');
       return false;
     }
     if (amount <= 0 || amount > state.balance) return false;

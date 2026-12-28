@@ -393,11 +393,12 @@ function injectSyncedPortalMeta(html: string, req: Request): string {
 
   if (!isPortalRequest) {
     const slotsUrl = escapeHtmlAttr(`${origin}${reqPath}`);
-    const slotsImage = escapeHtmlAttr(`${origin}/og-luck833-slots.jpg`);
+    const slotsImage = escapeHtmlAttr(`${origin}/og-luck833-banner.jpg`);
     return html
       .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${slotsUrl}" />`)
       .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${slotsUrl}" />`)
       .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${slotsImage}" />`)
+      .replace(/<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:secure_url" content="${slotsImage}" />`)
       .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${slotsImage}" />`);
   }
 

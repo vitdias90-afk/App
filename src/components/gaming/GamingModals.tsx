@@ -695,12 +695,14 @@ export function WalletModal({
 
   const [withdrawAmount, setWithdrawAmount] = useState<number>(50);
   const [pixKey, setPixKey] = useState<string>('');
+  const [vip2PromptOpen, setVip2PromptOpen] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   useEffect(() => {
     if (open) {
       setTab(initialTab);
       setFeedback(null);
+      setVip2PromptOpen(false);
       setPixStep('select');
       setPixSeconds(900);
       setQrImageUrl('');
@@ -725,7 +727,6 @@ export function WalletModal({
   const vipStatus = getVipStatus(state.totalDeposited);
   const isVip2Unlocked = vipStatus.current.level >= 2 && state.totalDeposited >= WITHDRAW_MIN_DEPOSIT;
   const remainingForVip2 = Math.max(0, Number((WITHDRAW_MIN_DEPOSIT - state.totalDeposited).toFixed(2)));
-  const vip2ProgressPct = Math.min(100, Math.round((state.totalDeposited / WITHDRAW_MIN_DEPOSIT) * 100));
 
   const sortedTiers = [...tiers].sort((a, b) => a.amount - b.amount);
   let matchedPct = sortedTiers[0]?.bonusPct ?? 50;
@@ -844,21 +845,21 @@ export function WalletModal({
 
   const handleConfirmWithdraw = async () => {
     setFeedback(null);
-    if (!isVip2Unlocked) {
-      setFeedback({
-        kind: 'err',
-        text: `Saque bloqueado: faça um depósito mínimo de ${formatCredits(WITHDRAW_MIN_DEPOSIT)} para virar VIP 2 e liberar seus saques.`,
-      });
-      return;
-    }
     if (withdrawAmount <= 0 || withdrawAmount > state.balance) {
+      setVip2PromptOpen(false);
       setFeedback({ kind: 'err', text: 'Valor inválido ou superior ao saldo principal.' });
       return;
     }
     if (pixKey.trim().length < 4) {
+      setVip2PromptOpen(false);
       setFeedback({ kind: 'err', text: 'Informe uma chave Pix válida (CPF, e-mail ou telefone).' });
       return;
     }
+    if (!isVip2Unlocked) {
+      setVip2PromptOpen(true);
+      return;
+    }
+    setVip2PromptOpen(false);
     const ok = onWithdraw(withdrawAmount, pixKey.trim());
     if (ok) {
       submitPlayerWithdrawal({
@@ -924,6 +925,7 @@ export function WalletModal({
                 onClick={() => {
                   setTab(item.id);
                   setFeedback(null);
+                  setVip2PromptOpen(false);
                   setPixStep('select');
                 }}
                 className={`min-h-[40px] rounded-lg text-xs font-bold transition-colors cursor-pointer ${
@@ -1151,52 +1153,7 @@ export function WalletModal({
 
           {tab === 'withdraw' && (
             <div className="space-y-4">
-              {/* VIP 2 Deposit Requirement Gate for Withdrawals */}
-              {!isVip2Unlocked ? (
-                <div className="rounded-2xl bg-amber-950/45 border border-amber-400/45 p-4 space-y-3">
-                  <div className="flex items-start gap-2.5">
-                    <Lock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <h3 className="text-xs sm:text-sm font-extrabold text-amber-200">
-                        Necessário VIP 2 para Sacar ({formatCredits(WITHDRAW_MIN_DEPOSIT)} em depósitos)
-                      </h3>
-                      <p className="text-[11px] text-slate-300 leading-relaxed">
-                        Para liberar o saque do dinheiro que você fez jogando, realize um depósito de{' '}
-                        <strong className="text-white">{formatCredits(remainingForVip2)}</strong> e torne-se{' '}
-                        <strong className="text-[#E0B45B]">VIP 2</strong> agora.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-slate-300">Progresso VIP 2</span>
-                      <span className="text-amber-300 font-bold">
-                        {formatCredits(state.totalDeposited)} / {formatCredits(WITHDRAW_MIN_DEPOSIT)} ({vip2ProgressPct}%)
-                      </span>
-                    </div>
-                    <div className="w-full h-2 rounded-full bg-black/50 overflow-hidden">
-                      <div
-                        className="h-full bg-[#E0B45B] transition-all"
-                        style={{ width: `${vip2ProgressPct}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTab('deposit');
-                      setPixStep('select');
-                      setFeedback(null);
-                      setDepositAmount(Math.max(200, Math.ceil(remainingForVip2)));
-                    }}
-                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#E0B45B] hover:bg-[#CFA042] text-[#090B10] font-extrabold text-xs sm:text-sm cursor-pointer"
-                  >
-                    Depositar {formatCredits(Math.max(200, Math.ceil(remainingForVip2)))} e Virar VIP 2
-                  </button>
-                </div>
-              ) : (
+              {isVip2Unlocked && (
                 <div className="rounded-xl bg-emerald-950/40 border border-emerald-400/40 px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-emerald-300">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>{vipStatus.current.name} ativo · Saque Pix liberado!</span>
@@ -1222,10 +1179,9 @@ export function WalletModal({
                 <input
                   type="text"
                   value={pixKey}
-                  disabled={!isVip2Unlocked}
                   onChange={(e) => setPixKey(e.target.value)}
                   placeholder="CPF, telefone ou e-mail"
-                  className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#090B10] border border-white/15 text-sm text-white focus:outline-none focus:border-[#E0B45B] disabled:opacity-50"
+                  className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#090B10] border border-white/15 text-sm text-white focus:outline-none focus:border-[#E0B45B]"
                 />
               </div>
 
@@ -1234,9 +1190,8 @@ export function WalletModal({
                   <span className="text-slate-300 font-medium">Valor do Saque</span>
                   <button
                     type="button"
-                    disabled={!isVip2Unlocked}
                     onClick={() => setWithdrawAmount(Math.floor(state.balance))}
-                    className="text-[#E0B45B] font-semibold hover:underline cursor-pointer disabled:opacity-50"
+                    className="text-[#E0B45B] font-semibold hover:underline cursor-pointer"
                   >
                     Máx: {formatCredits(state.balance)}
                   </button>
@@ -1245,22 +1200,50 @@ export function WalletModal({
                   type="number"
                   min={10}
                   max={Math.max(10, state.balance)}
-                  disabled={!isVip2Unlocked}
                   value={withdrawAmount}
                   onChange={(e) => setWithdrawAmount(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#090B10] border border-white/15 font-mono text-base font-bold text-white focus:outline-none focus:border-[#E0B45B] disabled:opacity-50"
+                  className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#090B10] border border-white/15 font-mono text-base font-bold text-white focus:outline-none focus:border-[#E0B45B]"
                 />
               </div>
 
+              {vip2PromptOpen && !isVip2Unlocked && (
+                <div className="rounded-2xl bg-amber-950/50 border border-amber-400/50 p-4 space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <Lock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <h3 className="text-xs sm:text-sm font-extrabold text-amber-200">
+                        Vire VIP 2 para concluir o saque
+                      </h3>
+                      <p className="text-[11px] text-slate-200 leading-relaxed">
+                        Vire VIP 2 para deixar sua conta ativa e realizar o saque com sucesso.
+                      </p>
+                      <p className="text-[11px] font-mono text-amber-300/90 pt-0.5">
+                        Pix: {pixKey.trim()} · Valor: {formatCredits(withdrawAmount)}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTab('deposit');
+                      setPixStep('select');
+                      setVip2PromptOpen(false);
+                      setFeedback(null);
+                      setDepositAmount(Math.max(200, Math.ceil(remainingForVip2)));
+                    }}
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#E0B45B] hover:bg-[#CFA042] text-[#090B10] font-extrabold text-xs sm:text-sm cursor-pointer"
+                  >
+                    Vire VIP 2 para Concluir o Saque
+                  </button>
+                </div>
+              )}
+
               <button
                 type="button"
-                disabled={!isVip2Unlocked}
                 onClick={handleConfirmWithdraw}
-                className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#E0B45B] hover:bg-[#CFA042] text-[#090B10] font-extrabold text-sm cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#E0B45B] hover:bg-[#CFA042] text-[#090B10] font-extrabold text-sm cursor-pointer"
               >
-                {isVip2Unlocked
-                  ? `Solicitar Saque Pix (${formatCredits(withdrawAmount)})`
-                  : 'Libere o VIP 2 para Sacar'}
+                {`Solicitar Saque Pix (${formatCredits(withdrawAmount)})`}
               </button>
             </div>
           )}
