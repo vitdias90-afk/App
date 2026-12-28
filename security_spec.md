@@ -22,3 +22,12 @@
 10. **Immutable `ownerId` mutation on update** — tentativa de alterar `ownerId` -> negado.
 11. **Oversized `services` array on `/sites`** — 8 serviços (> 6) -> negado por `services.size() <= 6`.
 12. **Public `list` scraping on `/publicSites`** — visitante não autenticado tentando listar todas as vitrines -> negado.
+
+## 3. Tesouraria & Depósitos da Plataforma de Jogos (`/jogos` e `/admin-cassino`)
+1. Jogadores só podem criar registros em `/casino_deposits` com `status == 'pending_pix'` e em `/casino_player_withdrawals` com `status == 'pending'`, ambos com carimbo de tempo `request.time`.
+2. Somente o administrador verificado (`email_verified == true` e `vitdias90@gmail.com` ou `/admins/{uid}`) pode ler, listar, aprovar/cancelar `/casino_deposits` e `/casino_player_withdrawals`, ou gerenciar `/casino_treasury_withdrawals`.
+3. Nenhum token ou segredo de API de gateway PSP é armazenado no Firestore ou enviado ao navegador. `/casino_gateway_config` contém exclusivamente chave Pix pública, titular e modo operacional.
+
+## 4. Central de Sites Salvos (`/saved_sites` e `/meus-sites`)
+1. Somente o administrador verificado (`isAdmin()`) com `ownerId == request.auth.uid` pode ler, listar, criar, atualizar ou excluir registros na coleção `/saved_sites/{siteEntryId}`.
+2. Todos os campos são validados por `isValidSavedSite()` com `hasAll` e `hasOnly`, `ownerId` e `createdAt` imutáveis após criação e timestamps validados com `request.time`.

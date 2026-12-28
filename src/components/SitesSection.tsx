@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, ExternalLink, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, FolderKanban, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { SITE_STATUS_LABELS } from '../lib/constants';
 import { formatCurrency, formatDateBR, getPublicSiteShareUrl } from '../lib/formatters';
 import { SiteRecord, SiteStatus } from '../types';
@@ -10,6 +10,7 @@ interface SitesSectionProps {
   onEdit: (site: SiteRecord) => void;
   onPreview: (site: SiteRecord) => void;
   onDelete: (site: SiteRecord) => void;
+  onOpenMySitesHub?: () => void;
 }
 
 const STATUS_STYLE: Record<SiteStatus, string> = {
@@ -19,7 +20,7 @@ const STATUS_STYLE: Record<SiteStatus, string> = {
   paused: 'text-red-700 dark:text-red-400',
 };
 
-export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: SitesSectionProps) {
+export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete, onOpenMySitesHub }: SitesSectionProps) {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | SiteStatus>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -51,6 +52,32 @@ export function SitesSection({ sites, onCreate, onEdit, onPreview, onDelete }: S
 
   return (
     <div className="space-y-6">
+      {onOpenMySitesHub && (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <FolderKanban className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                Bloco Completo: Todos os Sites & Páginas do Projeto
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Veja juntos seus jogos (/jogos), tesouraria (/admin-cassino), lojas, portais, mentorias e anotações salvas na nuvem.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenMySitesHub}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Abrir Central (/meus-sites)
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="relative w-full lg:max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />

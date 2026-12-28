@@ -253,6 +253,78 @@ service cloud.firestore {
         && data.seededAt is timestamp;
     }
 
+    function isValidCasinoGatewayConfig(data, configId) {
+      return data.id is string && data.id == configId && isValidId(data.id)
+        && data.enabled is bool
+        && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 60
+        && data.pixKeyType in ['cpf', 'cnpj', 'email', 'telefone', 'aleatoria']
+        && data.pixKey is string && data.pixKey.size() <= 140
+        && data.pixHolder is string && data.pixHolder.size() >= 1 && data.pixHolder.size() <= 80
+        && data.pixCity is string && data.pixCity.size() >= 1 && data.pixCity.size() <= 40
+        && data.bankName is string && data.bankName.size() >= 1 && data.bankName.size() <= 60
+        && data.minDeposit is number && data.minDeposit >= 5 && data.minDeposit <= 1000
+        && data.maxDeposit is number && data.maxDeposit >= data.minDeposit && data.maxDeposit <= 50000
+        && data.gatewayMode in ['manual_pix', 'psp_api']
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCasinoDeposit(data, depositId) {
+      return data.id is string && data.id == depositId && isValidId(data.id)
+        && data.referenceCode is string && data.referenceCode.size() >= 4 && data.referenceCode.size() <= 32
+        && data.playerId is string && data.playerId.size() >= 1 && data.playerId.size() <= 40
+        && data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 80
+        && data.playerContact is string && data.playerContact.size() <= 80
+        && data.amount is number && data.amount >= 5 && data.amount <= 50000
+        && data.bonusAmount is number && data.bonusAmount >= 0 && data.bonusAmount <= 100000
+        && data.method is string && data.method.size() >= 2 && data.method.size() <= 40
+        && data.pixCopyPaste is string && data.pixCopyPaste.size() <= 400
+        && data.status in ['pending_pix', 'confirmed', 'cancelled']
+        && data.adminNotes is string && data.adminNotes.size() <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCasinoPlayerWithdrawal(data, withdrawalId) {
+      return data.id is string && data.id == withdrawalId && isValidId(data.id)
+        && data.playerId is string && data.playerId.size() >= 1 && data.playerId.size() <= 40
+        && data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 80
+        && data.pixKey is string && data.pixKey.size() >= 3 && data.pixKey.size() <= 140
+        && data.amount is number && data.amount >= 5 && data.amount <= 50000
+        && data.status in ['pending', 'paid', 'rejected']
+        && data.adminNotes is string && data.adminNotes.size() <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCasinoTreasuryWithdrawal(data, withdrawalId) {
+      return data.id is string && data.id == withdrawalId && isValidId(data.id)
+        && data.amount is number && data.amount > 0 && data.amount <= 500000
+        && data.pixKeyType in ['cpf', 'cnpj', 'email', 'telefone', 'aleatoria']
+        && data.pixKey is string && data.pixKey.size() >= 3 && data.pixKey.size() <= 140
+        && data.recipientName is string && data.recipientName.size() >= 2 && data.recipientName.size() <= 100
+        && data.bankName is string && data.bankName.size() >= 2 && data.bankName.size() <= 60
+        && data.status in ['processing', 'completed', 'cancelled']
+        && data.notes is string && data.notes.size() <= 300
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedSite(data, siteEntryId) {
+      return data.id is string && data.id == siteEntryId && isValidId(data.id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.pathOrUrl is string && data.pathOrUrl.size() >= 1 && data.pathOrUrl.size() <= 300
+        && data.category in ['jogos', 'lojas', 'portais', 'mentorias', 'paineis', 'outros']
+        && data.description is string && data.description.size() <= 300
+        && data.notes is string && data.notes.size() <= 500
+        && data.pinned is bool
+        && data.status in ['ativo', 'em_criacao', 'pausado']
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
     match /admins/{adminId} {
       allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
@@ -478,6 +550,111 @@ service cloud.firestore {
         && incoming().seededAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'seededAt']);
       allow delete: if false;
+    }
+
+    match /casino_gateway_config/{configId} {
+      allow get: if isValidId(configId) && (
+        (resource != null && resource.data.enabled == true)
+        || isAdmin()
+      );
+      allow list: if isAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && isValidCasinoGatewayConfig(incoming(), configId)
+        && incoming().keys().hasAll(['id', 'enabled', 'brandName', 'pixKeyType', 'pixKey', 'pixHolder', 'pixCity', 'bankName', 'minDeposit', 'maxDeposit', 'gatewayMode', 'ownerId', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'enabled', 'brandName', 'pixKeyType', 'pixKey', 'pixHolder', 'pixCity', 'bankName', 'minDeposit', 'maxDeposit', 'gatewayMode', 'ownerId', 'updatedAt'])
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && isValidCasinoGatewayConfig(incoming(), configId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'brandName', 'pixKeyType', 'pixKey', 'pixHolder', 'pixCity', 'bankName', 'minDeposit', 'maxDeposit', 'gatewayMode', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /casino_deposits/{depositId} {
+      allow get: if isAdmin() && isValidId(depositId);
+      allow list: if isAdmin() && resource.data.id is string;
+      allow create: if isValidId(depositId)
+        && isValidCasinoDeposit(incoming(), depositId)
+        && incoming().keys().hasAll(['id', 'referenceCode', 'playerId', 'playerName', 'playerContact', 'amount', 'bonusAmount', 'method', 'pixCopyPaste', 'status', 'adminNotes', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'referenceCode', 'playerId', 'playerName', 'playerContact', 'amount', 'bonusAmount', 'method', 'pixCopyPaste', 'status', 'adminNotes', 'createdAt', 'updatedAt'])
+        && (incoming().status == 'pending_pix' || (isAdmin() && incoming().status in ['pending_pix', 'confirmed']))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(depositId)
+        && isValidCasinoDeposit(incoming(), depositId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(depositId);
+    }
+
+    match /casino_player_withdrawals/{withdrawalId} {
+      allow get: if isAdmin() && isValidId(withdrawalId);
+      allow list: if isAdmin() && resource.data.id is string;
+      allow create: if isValidId(withdrawalId)
+        && isValidCasinoPlayerWithdrawal(incoming(), withdrawalId)
+        && incoming().keys().hasAll(['id', 'playerId', 'playerName', 'pixKey', 'amount', 'status', 'adminNotes', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'playerId', 'playerName', 'pixKey', 'amount', 'status', 'adminNotes', 'createdAt', 'updatedAt'])
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(withdrawalId)
+        && isValidCasinoPlayerWithdrawal(incoming(), withdrawalId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(withdrawalId);
+    }
+
+    match /casino_treasury_withdrawals/{withdrawalId} {
+      allow get: if isAdmin() && isValidId(withdrawalId) && existing().ownerId == request.auth.uid;
+      allow list: if isAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAdmin()
+        && isValidId(withdrawalId)
+        && isValidCasinoTreasuryWithdrawal(incoming(), withdrawalId)
+        && incoming().keys().hasAll(['id', 'amount', 'pixKeyType', 'pixKey', 'recipientName', 'bankName', 'status', 'notes', 'ownerId', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'amount', 'pixKeyType', 'pixKey', 'recipientName', 'bankName', 'status', 'notes', 'ownerId', 'createdAt', 'updatedAt'])
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(withdrawalId)
+        && isValidCasinoTreasuryWithdrawal(incoming(), withdrawalId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(withdrawalId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /saved_sites/{siteEntryId} {
+      allow get: if isAdmin() && isValidId(siteEntryId) && existing().ownerId == request.auth.uid;
+      allow list: if isAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAdmin()
+        && isValidId(siteEntryId)
+        && isValidSavedSite(incoming(), siteEntryId)
+        && incoming().keys().hasAll(['id', 'title', 'pathOrUrl', 'category', 'description', 'notes', 'pinned', 'status', 'ownerId', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'title', 'pathOrUrl', 'category', 'description', 'notes', 'pinned', 'status', 'ownerId', 'createdAt', 'updatedAt'])
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(siteEntryId)
+        && isValidSavedSite(incoming(), siteEntryId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'pathOrUrl', 'category', 'description', 'notes', 'pinned', 'status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(siteEntryId) && existing().ownerId == request.auth.uid;
     }
   }
 }

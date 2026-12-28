@@ -104,6 +104,10 @@
       "dest": "/index.html"
     },
     {
+      "src": "^/(luck833|slots|slot|pgslots|cassino|jogos|lobby|imperiowin|bet|play|game|games|fortune|tigrinho)(/[^/]+)?/?$",
+      "dest": "/index.html"
+    },
+    {
       "handle": "filesystem"
     },
     {

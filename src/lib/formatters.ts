@@ -38,7 +38,7 @@ export function buildWhatsappUrl(phone: string, message: string): string {
 }
 
 export function getDefaultPublicSlug(): string {
-  return 'gcmemfoco';
+  return 'luck833';
 }
 
 const PRODUCTION_STORE_URLS: Record<string, string> = {
@@ -79,7 +79,24 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 
-const PRIMARY_PUBLIC_ORIGIN = 'https://gcmemfoco.vercel.app';
+const ROOT_GAMING_SLUGS = new Set([
+  'luck833',
+  'slots',
+  'slot',
+  'pgslots',
+  'jogos',
+  'cassino',
+  'lobby',
+  'imperiowin',
+  'bet',
+  'play',
+  'game',
+  'games',
+  'fortune',
+  'tigrinho',
+]);
+
+const PRIMARY_PUBLIC_ORIGIN = 'https://nexus-prime-store.vercel.app';
 
 export function getPublicSiteShareUrl(slug: string, customDomain?: string): string {
   const normalized = slug.toLowerCase();
@@ -89,13 +106,19 @@ export function getPublicSiteShareUrl(slug: string, customDomain?: string): stri
   if (
     cleanedDomain &&
     cleanedDomain.toLowerCase() !== 'nexus-prime-store.vercel.app' &&
-    cleanedDomain.toLowerCase() !== 'lojananna.vercel.app'
+    cleanedDomain.toLowerCase() !== 'lojananna.vercel.app' &&
+    cleanedDomain.toLowerCase() !== 'luck833.vercel.app'
   ) {
     return /^https?:\/\//i.test(cleanedDomain) ? cleanedDomain : `https://${cleanedDomain}`;
   }
 
   if (typeof window === 'undefined') {
+    if (ROOT_GAMING_SLUGS.has(normalized)) return '/';
     return dedicatedUrl || `/${slug}`;
+  }
+
+  if (ROOT_GAMING_SLUGS.has(normalized)) {
+    return window.location.origin;
   }
 
   const host = window.location.hostname.toLowerCase();

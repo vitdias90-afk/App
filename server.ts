@@ -385,16 +385,22 @@ function getRequestOrigin(req: Request): string {
 
 function injectSyncedPortalMeta(html: string, req: Request): string {
   const host = (req.headers.host || '').toLowerCase();
-  const isDedicatedNonPortalHost =
-    /(academiapro|formacaopro|codigozeropro|metodopro|devmobile|codigozero|segredodosdevs|mentoria|doceflor|nanna|shana|bielcell|victordias|victor-dias|victordev|criacaodesites|mirante|lojamirante|camiseta)/.test(
-      host,
-    );
+  const isPortalHost = /(gcmemfoco|gcm-em-foco)/.test(host);
   const reqPath = (req.path || '/').replace(/\/+$/, '') || '/';
   const match = reqPath.match(GCM_PORTAL_ROUTE_RE);
-  const isPortalRequest = (reqPath === '/' && !isDedicatedNonPortalHost) || Boolean(match);
-  if (!isPortalRequest) return html;
-
+  const isPortalRequest = (reqPath === '/' && isPortalHost) || Boolean(match);
   const origin = getRequestOrigin(req);
+
+  if (!isPortalRequest) {
+    const slotsUrl = escapeHtmlAttr(`${origin}${reqPath}`);
+    const slotsImage = escapeHtmlAttr(`${origin}/og-luck833-slots.jpg`);
+    return html
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${slotsUrl}" />`)
+      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${slotsUrl}" />`)
+      .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${slotsImage}" />`)
+      .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${slotsImage}" />`);
+  }
+
   const articleSlug = match?.[3] ? decodeURIComponent(match[3]).trim() : '';
   const articleMeta = articleSlug ? GCM_ARTICLE_SEO_META[articleSlug] : undefined;
 
@@ -531,6 +537,139 @@ async function startServer() {
       ok: true,
       hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
     });
+  });
+
+  // Gaming Treasury: Safe server-side PSP gateway capability check (never exposes tokens)
+  app.get('/api/casino/gateway-status', (req: Request, res: Response) => {
+    const provider = (process.env.PIX_PSP_PROVIDER || 'manual_pix').trim().toLowerCase();
+    const pspConfigured = Boolean(process.env.PIX_PSP_ACCESS_TOKEN?.trim());
+    const hasWebhookSecret = Boolean(process.env.PIX_PSP_WEBHOOK_SECRET?.trim());
+    const origin = getRequestOrigin(req);
+
+    res.json({
+      provider,
+      pspConfigured,
+      hasWebhookSecret,
+      webhookUrl: `${origin}/api/casino/pix-webhook`,
+    });
+  });
+
+  // Gaming Treasury: Optional Mercado Pago real Pix charge creation (server-side secret only)
+  app.post('/api/casino/create-psp-charge', async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as {
+      amount?: unknown;
+      playerName?: unknown;
+      playerId?: unknown;
+      referenceCode?: unknown;
+    };
+
+    const rawAmount = Number(body.amount);
+    if (!Number.isFinite(rawAmount) || rawAmount < 5 || rawAmount > 50000) {
+      res.status(400).json({ error: 'Valor de depósito inválido (mínimo R$ 5,00).' });
+      return;
+    }
+
+    const token = process.env.PIX_PSP_ACCESS_TOKEN?.trim() || '';
+    const provider = (process.env.PIX_PSP_PROVIDER || 'manual_pix').trim().toLowerCase();
+    if (!token || provider !== 'mercadopago') {
+      res.json({
+        mode: 'manual_pix',
+        pspConfigured: false,
+      });
+      return;
+    }
+
+    const amount = Number(rawAmount.toFixed(2));
+    const playerName =
+      typeof body.playerName === 'string' && body.playerName.trim()
+        ? body.playerName.trim().slice(0, 60)
+        : 'Jogador';
+    const referenceCode =
+      typeof body.referenceCode === 'string' && body.referenceCode.trim()
+        ? body.referenceCode.trim().slice(0, 32)
+        : `DEP${Date.now()}`;
+
+    try {
+      const origin = getRequestOrigin(req);
+      const mpRes = await fetch('https://api.mercadopago.com/v1/payments', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'X-Idempotency-Key': referenceCode,
+        },
+        body: JSON.stringify({
+          transaction_amount: amount,
+          description: `Recarga ${referenceCode} - ${playerName}`,
+          payment_method_id: 'pix',
+          external_reference: referenceCode,
+          notification_url: `${origin}/api/casino/pix-webhook`,
+          payer: {
+            email: 'pagamentos@imperiowin.app',
+            first_name: playerName,
+          },
+        }),
+      });
+
+      const data = (await mpRes.json()) as {
+        id?: number | string;
+        status?: string;
+        point_of_interaction?: {
+          transaction_data?: {
+            qr_code?: string;
+            qr_code_base64?: string;
+          };
+        };
+        message?: string;
+      };
+
+      if (!mpRes.ok || !data.point_of_interaction?.transaction_data?.qr_code) {
+        res.status(502).json({
+          mode: 'manual_pix',
+          pspConfigured: true,
+          error: data.message || 'Falha ao gerar cobrança Pix no gateway.',
+        });
+        return;
+      }
+
+      res.json({
+        mode: 'psp_api',
+        pspConfigured: true,
+        externalId: String(data.id ?? referenceCode),
+        status: data.status || 'pending',
+        qrCode: data.point_of_interaction.transaction_data.qr_code,
+        qrCodeBase64: data.point_of_interaction.transaction_data.qr_code_base64 || '',
+      });
+    } catch (err) {
+      res.status(502).json({
+        mode: 'manual_pix',
+        pspConfigured: true,
+        error: err instanceof Error ? err.message : 'Erro ao conectar com o gateway Pix.',
+      });
+    }
+  });
+
+  // Gaming Treasury: Authenticated webhook receiver for real PSP settlement notifications
+  app.post('/api/casino/pix-webhook', (req: Request, res: Response) => {
+    const expectedSecret = process.env.PIX_PSP_WEBHOOK_SECRET?.trim() || '';
+    if (!expectedSecret) {
+      res.status(503).json({ error: 'PIX_PSP_WEBHOOK_SECRET não configurado no servidor.' });
+      return;
+    }
+
+    const providedSecret = String(req.headers['x-webhook-secret'] || '').trim();
+    const expectedBuf = Buffer.from(expectedSecret);
+    const providedBuf = Buffer.from(providedSecret);
+    const isValid =
+      expectedBuf.length === providedBuf.length &&
+      crypto.timingSafeEqual(expectedBuf, providedBuf);
+
+    if (!isValid) {
+      res.status(401).json({ error: 'Assinatura de webhook inválida.' });
+      return;
+    }
+
+    res.status(200).json({ received: true });
   });
 
   app.post('/api/tts/cue', async (req: Request, res: Response) => {
@@ -790,12 +929,14 @@ async function startServer() {
     app.get('*', async (req: Request, res: Response, next) => {
       const accept = String(req.headers.accept || '');
       const cleanPath = (req.path || '/').replace(/\/+$/, '') || '/';
-      const wantsPortalHtml =
+      const wantsCustomMetaHtml =
         accept.includes('text/html') &&
         !cleanPath.includes('.') &&
-        (cleanPath === '/' || GCM_PORTAL_ROUTE_RE.test(cleanPath));
+        (cleanPath === '/' ||
+          /^\/(luck833|slots|slot|pgslots|cassino|jogos|lobby)(\/[^/]+)?$/i.test(cleanPath) ||
+          GCM_PORTAL_ROUTE_RE.test(cleanPath));
 
-      if (!wantsPortalHtml) {
+      if (!wantsCustomMetaHtml) {
         next();
         return;
       }

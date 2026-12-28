@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import {
   CreditCard,
+  FolderKanban,
   Globe,
   Layers,
   LayoutDashboard,
@@ -38,6 +39,9 @@ import { TermuxGuidePage } from './components/TermuxGuidePage';
 import { VideoStudioPage } from './components/VideoStudioPage';
 import { MiranteProductPage } from './components/MiranteProductPage';
 import { NewsPortalPage } from './components/NewsPortalPage';
+import { GamingLobbyPage } from './components/GamingLobbyPage';
+import { CasinoAdminDashboard } from './components/gaming/CasinoAdminDashboard';
+import { MySitesHubPage } from './components/MySitesHubPage';
 import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
 import { auth, googleProvider, testConnection } from './lib/firebase';
 import { getDefaultPublicSlug } from './lib/formatters';
@@ -234,9 +238,58 @@ function isNewsPortalSlug(slug: string | null): boolean {
   return NEWS_PORTAL_SLUGS.has(slug.trim().toLowerCase());
 }
 
+const GAMING_SLUGS = new Set([
+  'luck833',
+  'slots',
+  'slot',
+  'pgslots',
+  'cassino',
+  'jogos',
+  'lobby',
+  'imperiowin',
+  'bet',
+  'play',
+  'game',
+  'games',
+  'fortune',
+  'tigrinho',
+]);
+
+const CASINO_ADMIN_SLUGS = new Set([
+  'admin-cassino',
+  'painel-cassino',
+  'painel-jogos',
+  'tesouraria',
+]);
+
+const MY_SITES_SLUGS = new Set([
+  'meus-sites',
+  'meusites',
+  'central',
+  'hub',
+  'projetos',
+  'links',
+  'sites-criados',
+]);
+
 function isMentorshipSlug(slug: string | null): boolean {
   if (!slug) return false;
   return MENTORSHIP_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isGamingSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return GAMING_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isCasinoAdminSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return CASINO_ADMIN_SLUGS.has(slug.trim().toLowerCase());
+}
+
+function isMySitesSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return MY_SITES_SLUGS.has(slug.trim().toLowerCase());
 }
 
 function resolveNewsArticleSlugFromLocation(): string | null {
@@ -264,13 +317,19 @@ function resolvePublicSlugFromLocation(): string | null {
   if (parts.length === 2 && NEWS_PORTAL_SLUGS.has(parts[0].toLowerCase())) {
     return parts[0].toLowerCase();
   }
+  if (parts.length === 2 && GAMING_SLUGS.has(parts[0].toLowerCase())) {
+    return parts[0].toLowerCase();
+  }
 
   if (path && path !== 'index.html' && !path.includes('/') && !path.includes('.')) {
     return decodeURIComponent(path).trim();
   }
 
-  // Root (/) resolves by domain host first so each Vercel domain opens its dedicated site
+  // Root (/) resolves by domain host first so each domain opens its dedicated site
   const host = window.location.hostname.toLowerCase();
+  if (/(luck833|slots|cassino|pgsoft|tigrinho)/.test(host)) {
+    return 'luck833';
+  }
   if (/(gcmemfoco|gcm-em-foco)/.test(host)) {
     return 'gcmemfoco';
   }
@@ -293,7 +352,7 @@ function resolvePublicSlugFromLocation(): string | null {
     return 'mirante';
   }
 
-  // Default domain root opens GCM em Foco cleanly without slug suffix
+  // Default domain root opens luck833 Slots directly without slug suffix
   return DEFAULT_PUBLIC_SLUG;
 }
 
@@ -391,8 +450,12 @@ function AppContent() {
       isTermuxDemoSlug(publicSlug) ||
       isDevStudioSlug(publicSlug) ||
       isAcademySlug(publicSlug) ||
+      isVideoStudioSlug(publicSlug) ||
       isMiranteSlug(publicSlug) ||
-      isNewsPortalSlug(publicSlug)
+      isNewsPortalSlug(publicSlug) ||
+      isGamingSlug(publicSlug) ||
+      isCasinoAdminSlug(publicSlug) ||
+      isMySitesSlug(publicSlug)
     ) {
       setPublicLoading(false);
       return;
@@ -759,6 +822,15 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isMySitesSlug(publicSlug)) {
+      return <MySitesHubPage />;
+    }
+    if (isCasinoAdminSlug(publicSlug)) {
+      return <CasinoAdminDashboard />;
+    }
+    if (isGamingSlug(publicSlug)) {
+      return <GamingLobbyPage />;
+    }
     if (isNewsPortalSlug(publicSlug)) {
       return <NewsPortalPage initialArticleSlug={newsArticleSlug} />;
     }
@@ -965,6 +1037,14 @@ function AppContent() {
         <div className="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
           <button
             type="button"
+            onClick={() => openPublicStorefront('meus-sites')}
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-950 rounded-xl transition-colors cursor-pointer"
+          >
+            <FolderKanban className="w-3.5 h-3.5 shrink-0" />
+            Todos Meus Sites (/meus-sites)
+          </button>
+          <button
+            type="button"
             onClick={() =>
               openPublicStorefront(
                 sites.find((s) => s.slug === DEFAULT_PUBLIC_SLUG)?.slug ||
@@ -1135,6 +1215,7 @@ function AppContent() {
                   onNavigateSites={() => setActiveSection('sites')}
                   onNavigatePayments={() => setActiveSection('payments')}
                   onPreviewSite={openPreviewFromSite}
+                  onOpenMySitesHub={() => openPublicStorefront('meus-sites')}
                 />
               )}
 
@@ -1162,6 +1243,7 @@ function AppContent() {
                   }}
                   onPreview={openPreviewFromSite}
                   onDelete={handleDeleteSite}
+                  onOpenMySitesHub={() => openPublicStorefront('meus-sites')}
                 />
               )}
 

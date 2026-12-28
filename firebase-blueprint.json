@@ -898,6 +898,214 @@
         }
       },
       "required": ["seeded", "ownerId", "seededAt"]
+    },
+    "CasinoGatewayConfig": {
+      "title": "CasinoGatewayConfig",
+      "description": "Configuração pública não-secreta da chave Pix recebedora e modo do caixa da plataforma de jogos.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": { "type": "boolean" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "pixKeyType": {
+          "type": "string",
+          "enum": ["cpf", "cnpj", "email", "telefone", "aleatoria"]
+        },
+        "pixKey": { "type": "string", "maxLength": 140 },
+        "pixHolder": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pixCity": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "bankName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "minDeposit": { "type": "number" },
+        "maxDeposit": { "type": "number" },
+        "gatewayMode": {
+          "type": "string",
+          "enum": ["manual_pix", "psp_api"]
+        },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "enabled",
+        "brandName",
+        "pixKeyType",
+        "pixKey",
+        "pixHolder",
+        "pixCity",
+        "bankName",
+        "minDeposit",
+        "maxDeposit",
+        "gatewayMode",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "CasinoDeposit": {
+      "title": "CasinoDeposit",
+      "description": "Depósito realizado por jogador na plataforma de jogos, sincronizado para conferência e saque administrativo.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "playerContact": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "bonusAmount": { "type": "number" },
+        "method": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "pixCopyPaste": { "type": "string", "maxLength": 400 },
+        "status": {
+          "type": "string",
+          "enum": ["pending_pix", "confirmed", "cancelled"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "referenceCode",
+        "playerId",
+        "playerName",
+        "playerContact",
+        "amount",
+        "bonusAmount",
+        "method",
+        "pixCopyPaste",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CasinoPlayerWithdrawal": {
+      "title": "CasinoPlayerWithdrawal",
+      "description": "Solicitação de saque feita por jogador na carteira da plataforma de jogos.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pixKey": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "amount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid", "rejected"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "playerId",
+        "playerName",
+        "pixKey",
+        "amount",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CasinoTreasuryWithdrawal": {
+      "title": "CasinoTreasuryWithdrawal",
+      "description": "Saque do saldo em caixa efetuado pelo administrador da casa de jogos para sua conta.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": { "type": "number" },
+        "pixKeyType": {
+          "type": "string",
+          "enum": ["cpf", "cnpj", "email", "telefone", "aleatoria"]
+        },
+        "pixKey": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["processing", "completed", "cancelled"]
+        },
+        "notes": { "type": "string", "maxLength": 300 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "amount",
+        "pixKeyType",
+        "pixKey",
+        "recipientName",
+        "bankName",
+        "status",
+        "notes",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedSite": {
+      "title": "SavedSite",
+      "description": "Atalho pessoal organizado e salvo pelo administrador para acompanhar todos os sites, portais, lojas e painéis criados.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "pathOrUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "category": {
+          "type": "string",
+          "enum": ["jogos", "lojas", "portais", "mentorias", "paineis", "outros"]
+        },
+        "description": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "pinned": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["ativo", "em_criacao", "pausado"]
+        },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "pathOrUrl",
+        "category",
+        "description",
+        "notes",
+        "pinned",
+        "status",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -944,6 +1152,26 @@
     "/meta/{docId}": {
       "schema": { "$ref": "#/entities/SeedMeta" },
       "description": "Metadados de controle administrativo."
+    },
+    "/casino_gateway_config/{configId}": {
+      "schema": { "$ref": "#/entities/CasinoGatewayConfig" },
+      "description": "Dados públicos não-secretos da chave Pix recebedora da plataforma de jogos."
+    },
+    "/casino_deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/CasinoDeposit" },
+      "description": "Depósitos enviados pelos jogadores na plataforma de jogos."
+    },
+    "/casino_player_withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/CasinoPlayerWithdrawal" },
+      "description": "Solicitações de saque feitas por jogadores para conferência do administrador."
+    },
+    "/casino_treasury_withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/CasinoTreasuryWithdrawal" },
+      "description": "Saques realizados pelo administrador da tesouraria da plataforma de jogos."
+    },
+    "/saved_sites/{siteEntryId}": {
+      "schema": { "$ref": "#/entities/SavedSite" },
+      "description": "Diretório pessoal salvo em nuvem com os sites, portais, lojas e painéis criados pelo administrador."
     }
   }
 }

@@ -93,6 +93,81 @@
   scrollbar-width: none;
 }
 
+@keyframes slotReelStripScroll {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.slot-reel-strip-spinning {
+  animation: slotReelStripScroll 0.24s linear infinite;
+  will-change: transform;
+}
+
+@keyframes slotReelBounceSnap {
+  0% {
+    transform: translate3d(0, -18px, 0);
+  }
+  60% {
+    transform: translate3d(0, 6px, 0);
+  }
+  85% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.slot-reel-snap {
+  animation: slotReelBounceSnap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slotCascadeDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0) scale(0.84);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.slot-cascade-drop {
+  animation: slotCascadeDrop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes slotLaserDraw {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.slot-laser-path {
+  stroke-dasharray: 600;
+  animation: slotLaserDraw 0.42s ease-out forwards;
+}
+
+.slot-drum-shade {
+  box-shadow:
+    inset 0 22px 26px -14px rgba(0, 0, 0, 0.92),
+    inset 0 -22px 26px -14px rgba(0, 0, 0, 0.92),
+    inset 0 0 12px rgba(224, 180, 91, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -103,3 +178,4 @@
     scroll-behavior: auto !important;
   }
 }
+

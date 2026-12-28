@@ -20,10 +20,30 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          const srcImages = path.resolve(__dirname, 'src/assets/images');
+          const distImages = path.resolve(distDir, 'src/assets/images');
+          const unbundledStringRefs = [
+            'ps5_slim_studio_1797872312833.jpg',
+            'mentoria_hero_mobile_1798009335387.jpg',
+            'mentoria_termux_lab_1798009334268.jpg',
+            'mentoria_apps_showcase_1798009334266.jpg',
+            'login_workspace_hero_1797828580695.jpg',
+            'device_iphone_showcase_1797828643340.jpg',
+            'shana_vestido_babados_1797957714239.jpg',
+            'shana_vestido_vermelho_fenda_1797957716063.jpg',
+            'shana_vestido_drapeado_1797957715412.jpg',
+            'shana_macaquinho_babados_1797957715024.jpg',
+            'shana_conjunto_floral_corset_1797957715213.jpg',
+            'shana_trijunto_dubai_1797957717455.jpg',
+          ];
+          if (fs.existsSync(distDir) && fs.existsSync(srcImages)) {
+            fs.mkdirSync(distImages, {recursive: true});
+            for (const file of unbundledStringRefs) {
+              const from = path.join(srcImages, file);
+              if (fs.existsSync(from)) {
+                fs.copyFileSync(from, path.join(distImages, file));
+              }
+            }
           }
 
           const indexHtmlPath = path.resolve(distDir, 'index.html');
@@ -577,6 +597,9 @@ export default defineConfig(() => {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
+    },
+    build: {
+      sourcemap: false,
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
