@@ -408,7 +408,14 @@ function AppContent() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const [activeSection, setActiveSection] = useState<AdminSection>('overview');
+  const [activeSection, setActiveSection] = useState<AdminSection>(() => {
+    if (typeof window === 'undefined') return 'overview';
+    const sec = new URLSearchParams(window.location.search).get('section');
+    if (sec && ['overview', 'orders', 'sites', 'clients', 'payments', 'plans'].includes(sec)) {
+      return sec as AdminSection;
+    }
+    return 'overview';
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dataLoading, setDataLoading] = useState(false);
   const [seeding, setSeeding] = useState(false);

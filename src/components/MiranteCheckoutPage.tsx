@@ -7,6 +7,7 @@ import {
   Clock,
   Copy,
   CreditCard,
+  ExternalLink,
   Loader2,
   Lock,
   MapPin,
@@ -84,6 +85,8 @@ interface ConfirmedPaymentResult {
   pixRecipient?: string;
   boletoDigitableLine?: string;
   boletoDueDate?: string;
+  externalPaymentUrl?: string;
+  instructionsText?: string;
   customerName: string;
   customerEmail: string;
   customerPhone: string;
@@ -338,6 +341,8 @@ export function MiranteCheckoutPage({
   const [copiedPix, setCopiedPix] = useState(false);
   const [copiedBoleto, setCopiedBoleto] = useState(false);
 
+  const [mpAutoConfigured, setMpAutoConfigured] = useState(false);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     fetchStoreCheckout('mirante')
@@ -346,6 +351,14 @@ export function MiranteCheckoutPage({
       })
       .catch(() => {
         // Optional checkout metadata lookup
+      });
+    fetch('/api/mirante/mercadopago-status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { configured?: boolean } | null) => {
+        if (data?.configured) setMpAutoConfigured(true);
+      })
+      .catch(() => {
+        // Static preview fallback when server route is unavailable
       });
   }, []);
 
@@ -498,8 +511,18 @@ export function MiranteCheckoutPage({
       }
     }
 
+    const configuredCardUrl =
+      storeConfig?.enabled !== false && /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
+        ? storeConfig!.cardPaymentUrl.trim()
+        : '';
+    const configuredBoletoUrl =
+      storeConfig?.enabled !== false && /^https:\/\/.+/i.test(storeConfig?.boletoPaymentUrl?.trim() || '')
+        ? storeConfig!.boletoPaymentUrl.trim()
+        : '';
+    const useMpAutoCard = paymentTab === 'card' && mpAutoConfigured;
+
     const cardDigits = cardNumber.replace(/\D/g, '');
-    if (paymentTab === 'card') {
+    if (paymentTab === 'card' && !useMpAutoCard && !configuredCardUrl) {
       if (cardDigits.length < 13) {
         setFormError('Informe o número completo do cartão de crédito.');
         return;
@@ -552,16 +575,21 @@ export function MiranteCheckoutPage({
             ? 'Frete Grátis PAC (5 a 7 dias úteis)'
             : 'PAC Econômico (5 a 7 dias úteis)';
 
-    window.setTimeout(() => {
-      const randNum = Math.floor(100000 + Math.random() * 900000);
-      const orderCode = `MIR-${randNum}`;
-      const mpTransactionId = `MP-${Date.now().toString().slice(-8)}`;
+    const finalizeOrderState = (params: {
+      orderCode: string;
+      mpTransactionId: string;
+      autoInitPoint?: string;
+    }) => {
+      const { orderCode, mpTransactionId, autoInitPoint } = params;
       const pixKey = storeConfig?.pixKey?.trim() || 'pagamentos@lojamirante.com.br';
-      const pixRecipient = storeConfig?.pixHolder?.trim() || 'MIRANTE CONFECCOES LTDA · VIA MERCADO PAGO';
+      const pixRecipient =
+        storeConfig?.pixHolder?.trim() || 'MIRANTE CONFECCOES LTDA · VIA MERCADO PAGO';
 
       const amountToPay =
         paymentTab === 'card'
-          ? selectedInstallmentPlan.totalWithInterest
+          ? useMpAutoCard
+            ? totalBase
+            : selectedInstallmentPlan.totalWithInterest
           : paymentTab === 'pix'
             ? finalPayableTotal
             : totalBase;
@@ -572,24 +600,36 @@ export function MiranteCheckoutPage({
               pixKey,
               merchantName: 'MIRANTE MERCADO PAGO',
               merchantCity: 'SAO PAULO',
-              amount: paymentTab === 'pagaleve' ? Number((amountToPay / 4).toFixed(2)) : amountToPay,
+              amount:
+                paymentTab === 'pagaleve' ? Number((amountToPay / 4).toFixed(2)) : amountToPay,
               txId: orderCode,
             })
           : undefined;
 
       const boletoDigitableLine =
-        paymentTab === 'boleto' ? buildBoletoLine(String(randNum), amountToPay) : undefined;
+        paymentTab === 'boleto' ? buildBoletoLine(orderCode.replace(/\D/g, '') || '100001', amountToPay) : undefined;
+
+      const externalPaymentUrl =
+        paymentTab === 'card'
+          ? autoInitPoint || configuredCardUrl || undefined
+          : paymentTab === 'boleto'
+            ? configuredBoletoUrl || undefined
+            : undefined;
 
       setSecondsLeft(15 * 60);
       setCardNumber('');
       setCardCvv('');
       setCardExpiry('');
       setProcessing(false);
+
       setPaymentResult({
         orderCode,
         mpTransactionId,
         method: paymentTab,
-        status: paymentTab === 'card' ? 'approved' : 'pending_payment',
+        status:
+          paymentTab === 'card' && !useMpAutoCard && !configuredCardUrl
+            ? 'approved'
+            : 'pending_payment',
         totalAmount: amountToPay,
         subtotal,
         discountAmount: discountAmount + (paymentTab === 'pix' ? pixCashBonus : 0),
@@ -607,13 +647,17 @@ export function MiranteCheckoutPage({
             : paymentTab === 'pagaleve'
               ? Number((amountToPay / 4).toFixed(2))
               : amountToPay,
-        cardBrand: paymentTab === 'card' ? detectedBrand : undefined,
-        cardLast4: paymentTab === 'card' ? maskedLast4 : undefined,
+        cardBrand:
+          paymentTab === 'card' && !useMpAutoCard && !configuredCardUrl ? detectedBrand : undefined,
+        cardLast4:
+          paymentTab === 'card' && !useMpAutoCard && !configuredCardUrl ? maskedLast4 : undefined,
         pixPayload,
         pixKeyDisplay: pixKey,
         pixRecipient,
         boletoDigitableLine,
         boletoDueDate: formatDateBR(addDaysIso(3)),
+        externalPaymentUrl,
+        instructionsText: storeConfig?.instructions?.trim() || undefined,
         customerName: cleanName,
         customerEmail: cleanEmail,
         customerPhone: customerPhone.trim(),
@@ -629,6 +673,63 @@ export function MiranteCheckoutPage({
       });
       onOrderFinishedClearCart();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const randNum = Math.floor(100000 + Math.random() * 900000);
+    const orderCode = `MIR-${randNum}`;
+    const mpTransactionId = `MP-${Date.now().toString().slice(-8)}`;
+
+    if (useMpAutoCard) {
+      fetch('/api/mirante/mercadopago-checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderCode,
+          items: snapshot.map((item) => ({
+            name: item.name,
+            size: item.size,
+            qty: item.qty,
+            unitPrice: item.unitPrice,
+          })),
+          shippingCost,
+          customer: {
+            name: cleanName,
+            email: cleanEmail,
+          },
+        }),
+      })
+        .then(async (res) => {
+          const data = (await res.json()) as {
+            initPoint?: string;
+            preferenceId?: string;
+            error?: string;
+          };
+          const initPoint = String(data.initPoint || '');
+          const isSafeMpUrl = /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.br)?\//i.test(
+            initPoint,
+          );
+          if (!res.ok || !isSafeMpUrl) {
+            setProcessing(false);
+            setFormError(
+              data.error || 'Não foi possível abrir o checkout automático do Mercado Pago agora.',
+            );
+            return;
+          }
+          finalizeOrderState({
+            orderCode,
+            mpTransactionId: data.preferenceId || mpTransactionId,
+            autoInitPoint: initPoint,
+          });
+        })
+        .catch(() => {
+          setProcessing(false);
+          setFormError('Falha de conexão com o Mercado Pago. Tente novamente.');
+        });
+      return;
+    }
+
+    window.setTimeout(() => {
+      finalizeOrderState({ orderCode, mpTransactionId });
     }, 850);
   };
 
@@ -831,6 +932,34 @@ export function MiranteCheckoutPage({
                   )}
 
                 {paymentResult.status === 'pending_payment' &&
+                  paymentResult.method === 'card' &&
+                  paymentResult.externalPaymentUrl && (
+                    <div className="space-y-4 bg-blue-50/70 border border-blue-200 rounded-xl p-5">
+                      <div className="space-y-1 text-xs text-slate-700">
+                        <p className="font-bold text-sm text-slate-900">
+                          Finalize seu pagamento no cartão pelo link seguro
+                        </p>
+                        <p>
+                          Clique no botão abaixo para pagar{' '}
+                          <strong>{formatCurrency(paymentResult.totalAmount)}</strong> no cartão.
+                        </p>
+                        {paymentResult.instructionsText && (
+                          <p className="text-slate-600 pt-1">{paymentResult.instructionsText}</p>
+                        )}
+                      </div>
+                      <a
+                        href={paymentResult.externalPaymentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#009ee3] hover:bg-[#007eb5] text-white text-xs font-bold whitespace-nowrap"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        <span>Abrir Link de Pagamento no Cartão</span>
+                      </a>
+                    </div>
+                  )}
+
+                {paymentResult.status === 'pending_payment' &&
                   paymentResult.method === 'boleto' &&
                   paymentResult.boletoDigitableLine && (
                     <div className="space-y-4 bg-slate-50 border border-slate-200 rounded-xl p-5">
@@ -840,6 +969,18 @@ export function MiranteCheckoutPage({
                           Vencimento: <strong>{paymentResult.boletoDueDate}</strong>
                         </span>
                       </div>
+
+                      {paymentResult.externalPaymentUrl && (
+                        <a
+                          href={paymentResult.externalPaymentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#009ee3] hover:bg-[#007eb5] text-white text-xs font-bold whitespace-nowrap"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                          <span>Abrir Link do Boleto</span>
+                        </a>
+                      )}
 
                       {/* Visual Barcode Bars */}
                       <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
@@ -1353,7 +1494,33 @@ export function MiranteCheckoutPage({
                   </div>
                 )}
 
-                {paymentTab === 'card' && (
+                {paymentTab === 'card' &&
+                  (mpAutoConfigured ||
+                    (storeConfig?.enabled !== false &&
+                      /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || ''))) && (
+                    <div className="rounded-xl bg-blue-50/70 border border-blue-200 p-4 space-y-2 text-xs text-slate-700">
+                      <p className="font-bold text-slate-900">
+                        {mpAutoConfigured
+                          ? 'Cartão de Crédito automático pelo Mercado Pago (até 12x)'
+                          : 'Pagamento no cartão via link externo seguro'}
+                      </p>
+                      <p>
+                        {mpAutoConfigured
+                          ? 'Ao finalizar, abriremos automaticamente a tela segura do Mercado Pago com o valor exato do seu pedido para pagar no cartão.'
+                          : 'Ao finalizar o pedido, exibiremos o botão direto para você concluir o pagamento no cartão pelo link configurado da loja.'}
+                      </p>
+                      {storeConfig?.instructions?.trim() && (
+                        <p className="text-slate-600">{storeConfig.instructions.trim()}</p>
+                      )}
+                    </div>
+                  )}
+
+                {paymentTab === 'card' &&
+                  !mpAutoConfigured &&
+                  !(
+                    storeConfig?.enabled !== false &&
+                    /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
+                  ) && (
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="sm:col-span-2">
@@ -1511,7 +1678,12 @@ export function MiranteCheckoutPage({
                         {paymentTab === 'pix'
                           ? `PAGAR ${formatCurrency(finalPayableTotal)} VIA PIX MERCADO PAGO`
                           : paymentTab === 'card'
-                            ? `PAGAR ${selectedInstallmentPlan.count}X DE ${formatCurrency(selectedInstallmentPlan.each)} NO CARTÃO`
+                            ? mpAutoConfigured
+                              ? `PAGAR ${formatCurrency(totalBase)} NO CARTÃO (MERCADO PAGO)`
+                              : storeConfig?.enabled !== false &&
+                                /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
+                                ? `GERAR LINK DE PAGAMENTO (${formatCurrency(totalBase)})`
+                                : `PAGAR ${selectedInstallmentPlan.count}X DE ${formatCurrency(selectedInstallmentPlan.each)} NO CARTÃO`
                             : paymentTab === 'pagaleve'
                               ? `GERAR 1ª PARCELA PIX (${formatCurrency(totalBase / 4)})`
                               : `GERAR BOLETO (${formatCurrency(totalBase)})`}

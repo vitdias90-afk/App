@@ -673,6 +673,153 @@ async function startServer() {
     res.status(200).json({ received: true });
   });
 
+  // Mirante Store: Automatic Mercado Pago Checkout Pro status check (never exposes tokens)
+  app.get('/api/mirante/mercadopago-status', (_req: Request, res: Response) => {
+    const token = (
+      process.env.MERCADO_PAGO_ACCESS_TOKEN ||
+      process.env.PIX_PSP_ACCESS_TOKEN ||
+      ''
+    ).trim();
+    res.json({ configured: Boolean(token) });
+  });
+
+  // Mirante Store: Create automatic Mercado Pago Checkout Pro preference (cards up to 12x, Pix, boleto)
+  app.post('/api/mirante/mercadopago-checkout', async (req: Request, res: Response) => {
+    const token = (
+      process.env.MERCADO_PAGO_ACCESS_TOKEN ||
+      process.env.PIX_PSP_ACCESS_TOKEN ||
+      ''
+    ).trim();
+
+    if (!token) {
+      res.status(503).json({
+        configured: false,
+        error:
+          'Configure MERCADO_PAGO_ACCESS_TOKEN no servidor para ativar o checkout automático no cartão.',
+      });
+      return;
+    }
+
+    const rawBody = (req.body ?? {}) as {
+      items?: unknown;
+      shippingCost?: unknown;
+      orderCode?: unknown;
+      customer?: { name?: unknown; email?: unknown };
+    };
+    const rawItems = Array.isArray(rawBody.items) ? rawBody.items : [];
+    if (rawItems.length === 0 || rawItems.length > 50) {
+      res.status(400).json({ error: 'Carrinho inválido para gerar pagamento.' });
+      return;
+    }
+
+    const sanitizedItems: {
+      title: string;
+      quantity: number;
+      currency_id: 'BRL';
+      unit_price: number;
+    }[] = [];
+
+    for (const rawItem of rawItems) {
+      const item = (rawItem ?? {}) as {
+        name?: unknown;
+        size?: unknown;
+        qty?: unknown;
+        unitPrice?: unknown;
+      };
+      const qty = Math.floor(Number(item.qty));
+      const unitPrice = Number(Number(item.unitPrice).toFixed(2));
+      if (!Number.isFinite(qty) || qty < 1 || qty > 500) {
+        res.status(400).json({ error: 'Quantidade inválida no carrinho.' });
+        return;
+      }
+      if (!Number.isFinite(unitPrice) || unitPrice < 15 || unitPrice > 500) {
+        res.status(400).json({ error: 'Valor de produto inválido.' });
+        return;
+      }
+      const baseName = String(item.name || 'Polo Mirante').trim().slice(0, 80);
+      const size = String(item.size || '').trim().slice(0, 12);
+      sanitizedItems.push({
+        title: size ? `${baseName} (${size})` : baseName,
+        quantity: qty,
+        currency_id: 'BRL',
+        unit_price: unitPrice,
+      });
+    }
+
+    const shippingCost = Number(Number(rawBody.shippingCost ?? 0).toFixed(2));
+    if (Number.isFinite(shippingCost) && shippingCost > 0 && shippingCost <= 500) {
+      sanitizedItems.push({
+        title: 'Frete Mirante',
+        quantity: 1,
+        currency_id: 'BRL',
+        unit_price: shippingCost,
+      });
+    }
+
+    const rawOrderCode = String(rawBody.orderCode || `MIR-${Date.now()}`).trim();
+    const orderCode = /^[A-Z0-9-]{4,32}$/i.test(rawOrderCode) ? rawOrderCode : `MIR-${Date.now()}`;
+    const payerName = String(rawBody.customer?.name || 'Cliente Mirante').trim().slice(0, 80);
+    const rawEmail = String(rawBody.customer?.email || '').trim().slice(0, 120);
+    const payerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) ? rawEmail : undefined;
+    const origin = getRequestOrigin(req);
+    const backUrlBase = `${origin}/mirante`;
+
+    try {
+      const mpRes = await fetch('https://api.mercadopago.com/checkout/preferences', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'X-Idempotency-Key': orderCode,
+        },
+        body: JSON.stringify({
+          items: sanitizedItems,
+          external_reference: orderCode,
+          statement_descriptor: 'MIRANTE OFICIAL',
+          payer: payerEmail ? { name: payerName, email: payerEmail } : { name: payerName },
+          payment_methods: {
+            installments: 12,
+          },
+          back_urls: {
+            success: `${backUrlBase}?pagamento=aprovado&pedido=${encodeURIComponent(orderCode)}`,
+            failure: `${backUrlBase}?pagamento=falha&pedido=${encodeURIComponent(orderCode)}`,
+            pending: `${backUrlBase}?pagamento=pendente&pedido=${encodeURIComponent(orderCode)}`,
+          },
+          auto_return: 'approved',
+        }),
+      });
+
+      const data = (await mpRes.json()) as {
+        id?: string;
+        init_point?: string;
+        message?: string;
+      };
+
+      const initPoint = String(data.init_point || '').trim();
+      const isSafeMpUrl =
+        /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.br)?\//i.test(initPoint);
+
+      if (!mpRes.ok || !isSafeMpUrl) {
+        res.status(502).json({
+          configured: true,
+          error: data.message || 'Não foi possível criar a sessão no Mercado Pago.',
+        });
+        return;
+      }
+
+      res.json({
+        configured: true,
+        preferenceId: String(data.id || ''),
+        initPoint,
+      });
+    } catch (err) {
+      res.status(502).json({
+        configured: true,
+        error: err instanceof Error ? err.message : 'Falha ao conectar com o Mercado Pago.',
+      });
+    }
+  });
+
   app.post('/api/tts/cue', async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as TtsCueBody & { cueId?: unknown };
     const rawText = typeof body.text === 'string' ? body.text.trim() : '';

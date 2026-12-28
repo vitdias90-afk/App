@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Copy,
@@ -72,10 +72,33 @@ export function OrdersSection({
   const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
-  // Store Checkout Settings Panel
-  const [configOpen, setConfigOpen] = useState(storeCheckouts.length === 0);
-  const [selectedSlug, setSelectedSlug] = useState<string>(sites[0]?.slug ?? '');
-  const activeSite = sites.find((s) => s.slug === selectedSlug) ?? sites[0] ?? null;
+  // Store Checkout Settings Panel (always includes Mirante alongside Firestore sites)
+  const configurableSites = useMemo(() => {
+    const base = sites.map((s) => ({ id: s.id, slug: s.slug, name: s.name }));
+    const hasMirante = base.some((s) => s.slug.toLowerCase() === 'mirante');
+    if (!hasMirante) {
+      base.unshift({ id: 'builtin-mirante', slug: 'mirante', name: 'Mirante Oficial' });
+    }
+    return base;
+  }, [sites]);
+
+  const initialRequestedStore =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('store')?.trim().toLowerCase() || ''
+      : '';
+
+  const [configOpen, setConfigOpen] = useState(
+    () => storeCheckouts.length === 0 || Boolean(initialRequestedStore),
+  );
+  const [selectedSlug, setSelectedSlug] = useState<string>(() => {
+    if (initialRequestedStore) {
+      const match = configurableSites.find((s) => s.slug.toLowerCase() === initialRequestedStore);
+      if (match) return match.slug;
+    }
+    return configurableSites[0]?.slug ?? '';
+  });
+  const activeSite =
+    configurableSites.find((s) => s.slug === selectedSlug) ?? configurableSites[0] ?? null;
   const activeConfig = storeCheckouts.find((c) => c.slug === activeSite?.slug) ?? null;
 
   const [pixKey, setPixKey] = useState(activeConfig?.pixKey ?? '');
@@ -87,16 +110,18 @@ export function OrdersSection({
   const [savingConfig, setSavingConfig] = useState(false);
   const [configError, setConfigError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setPixKey(activeConfig?.pixKey ?? '');
+    setPixHolder(activeConfig?.pixHolder ?? '');
+    setCardPaymentUrl(activeConfig?.cardPaymentUrl ?? '');
+    setBoletoPaymentUrl(activeConfig?.boletoPaymentUrl ?? '');
+    setInstructions(activeConfig?.instructions ?? '');
+    setEnabled(activeConfig?.enabled ?? true);
+  }, [activeConfig, activeSite?.slug]);
+
   const handleSelectConfigSite = (slug: string) => {
     setSelectedSlug(slug);
     setConfigError(null);
-    const existing = storeCheckouts.find((c) => c.slug === slug);
-    setPixKey(existing?.pixKey ?? '');
-    setPixHolder(existing?.pixHolder ?? '');
-    setCardPaymentUrl(existing?.cardPaymentUrl ?? '');
-    setBoletoPaymentUrl(existing?.boletoPaymentUrl ?? '');
-    setInstructions(existing?.instructions ?? '');
-    setEnabled(existing?.enabled ?? true);
   };
 
   const handleSaveConfig = async (e: FormEvent) => {
@@ -240,14 +265,14 @@ export function OrdersSection({
               </div>
             </div>
 
-            {sites.length > 0 && (
+            {configurableSites.length > 0 && (
               <select
                 value={activeSite?.slug ?? ''}
                 onChange={(e) => handleSelectConfigSite(e.target.value)}
                 aria-label="Selecionar loja para configurar checkout"
                 className="h-10 px-3 text-xs font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
               >
-                {sites.map((site) => (
+                {configurableSites.map((site) => (
                   <option key={site.id} value={site.slug}>
                     {site.name} (/{site.slug})
                   </option>

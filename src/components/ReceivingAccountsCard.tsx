@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Check,
   Copy,
@@ -67,8 +67,16 @@ export function ReceivingAccountsCard({
   const [accountNumber, setAccountNumber] = useState('');
   const [notes, setNotes] = useState('');
   const [isDefault, setIsDefault] = useState(true);
+  const configurableSites = useMemo(() => {
+    const base = sites.map((s) => ({ id: s.id, slug: s.slug, name: s.name }));
+    if (!base.some((s) => s.slug.toLowerCase() === 'mirante')) {
+      base.unshift({ id: 'builtin-mirante', slug: 'mirante', name: 'Mirante Oficial' });
+    }
+    return base;
+  }, [sites]);
+
   const [applyToStorefront, setApplyToStorefront] = useState(true);
-  const [targetStoreSlug, setTargetStoreSlug] = useState(sites[0]?.slug ?? '');
+  const [targetStoreSlug, setTargetStoreSlug] = useState('mirante');
 
   const sortedAccounts = [...accounts].sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
   const isPaymentLink = accountType === 'link_pagamento';
@@ -89,8 +97,8 @@ export function ReceivingAccountsCard({
     setAccountNumber('');
     setNotes('');
     setIsDefault(accounts.length === 0);
-    setApplyToStorefront(initialType === 'link_pagamento' && sites.length > 0);
-    setTargetStoreSlug(sites[0]?.slug ?? '');
+    setApplyToStorefront(initialType === 'link_pagamento' || initialType === 'pix');
+    setTargetStoreSlug(configurableSites[0]?.slug ?? 'mirante');
     setModalOpen(true);
   };
 
@@ -131,7 +139,7 @@ export function ReceivingAccountsCard({
     setNotes(acc.notes);
     setIsDefault(acc.isDefault);
     setApplyToStorefront(false);
-    setTargetStoreSlug(sites[0]?.slug ?? '');
+    setTargetStoreSlug(configurableSites[0]?.slug ?? 'mirante');
     setModalOpen(true);
   };
 
@@ -204,20 +212,33 @@ export function ReceivingAccountsCard({
         await onCreate(payload);
       }
 
-      if (isPaymentLink && applyToStorefront && targetStoreSlug) {
-        const site = sites.find((s) => s.slug === targetStoreSlug);
+      if (applyToStorefront && targetStoreSlug) {
+        const site = configurableSites.find((s) => s.slug === targetStoreSlug);
         if (site) {
           const existingCheckout = storeCheckouts.find((c) => c.slug === site.slug);
-          await onSaveStoreCheckout({
-            slug: site.slug,
-            siteName: site.name,
-            pixKey: existingCheckout?.pixKey ?? '',
-            pixHolder: existingCheckout?.pixHolder ?? '',
-            cardPaymentUrl: cleanKeyOrUrl,
-            boletoPaymentUrl: existingCheckout?.boletoPaymentUrl ?? '',
-            instructions: existingCheckout?.instructions ?? '',
-            enabled: true,
-          });
+          if (isPaymentLink) {
+            await onSaveStoreCheckout({
+              slug: site.slug,
+              siteName: site.name,
+              pixKey: existingCheckout?.pixKey ?? '',
+              pixHolder: existingCheckout?.pixHolder ?? '',
+              cardPaymentUrl: cleanKeyOrUrl,
+              boletoPaymentUrl: existingCheckout?.boletoPaymentUrl ?? '',
+              instructions: existingCheckout?.instructions ?? '',
+              enabled: true,
+            });
+          } else if (cleanKeyOrUrl) {
+            await onSaveStoreCheckout({
+              slug: site.slug,
+              siteName: site.name,
+              pixKey: cleanKeyOrUrl,
+              pixHolder: resolvedHolder,
+              cardPaymentUrl: existingCheckout?.cardPaymentUrl ?? '',
+              boletoPaymentUrl: existingCheckout?.boletoPaymentUrl ?? '',
+              instructions: existingCheckout?.instructions ?? '',
+              enabled: true,
+            });
+          }
         }
       }
 
@@ -558,7 +579,7 @@ export function ReceivingAccountsCard({
                     />
                   </div>
 
-                  {sites.length > 0 && (
+                  {configurableSites.length > 0 && (
                     <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3.5 space-y-2.5">
                       <label className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
                         <input
@@ -572,13 +593,13 @@ export function ReceivingAccountsCard({
                           pagar direto por este link ao finalizar o pedido)
                         </span>
                       </label>
-                      {applyToStorefront && sites.length > 1 && (
+                      {applyToStorefront && configurableSites.length > 1 && (
                         <select
                           value={targetStoreSlug}
                           onChange={(e) => setTargetStoreSlug(e.target.value)}
                           className={inputClass}
                         >
-                          {sites.map((s) => (
+                          {configurableSites.map((s) => (
                             <option key={s.id} value={s.slug}>
                               {s.name} (/{s.slug})
                             </option>
@@ -708,6 +729,35 @@ export function ReceivingAccountsCard({
                       />
                     </div>
                   </div>
+                  {configurableSites.length > 0 && (
+                    <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3.5 space-y-2.5">
+                      <label className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={applyToStorefront}
+                          onChange={(e) => setApplyToStorefront(e.target.checked)}
+                          className="mt-0.5 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
+                        />
+                        <span>
+                          Aplicar também a chave Pix desta instituição no checkout da vitrine (para
+                          receber compras online direto nela)
+                        </span>
+                      </label>
+                      {applyToStorefront && configurableSites.length > 1 && (
+                        <select
+                          value={targetStoreSlug}
+                          onChange={(e) => setTargetStoreSlug(e.target.value)}
+                          className={inputClass}
+                        >
+                          {configurableSites.map((s) => (
+                            <option key={s.id} value={s.slug}>
+                              {s.name} (/{s.slug})
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
+                  )}
                 </>
               )}
 
