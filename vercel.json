@@ -6,6 +6,20 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(psodonto|ps-odonto|odonto|dentista).*"
+        }
+      ],
+      "dest": "/index-psodonto.html"
+    },
+    {
+      "src": "^/(psodonto|ps-odonto|odonto|clinica-ps-odonto|dentista)/?$",
+      "dest": "/index-psodonto.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(gcmemfoco|gcm-em-foco).*"
         }
       ],
@@ -183,6 +197,16 @@
         }
       ],
       "dest": "/index-noticias.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(psodonto|ps-odonto|odonto|dentista).*"
+        }
+      ],
+      "dest": "/index-psodonto.html"
     },
     {
       "src": "/(.*)",

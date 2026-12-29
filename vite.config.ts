@@ -583,6 +583,109 @@ export default defineConfig(() => {
               baseHtml,
               'utf-8',
             );
+
+            const psOdontoTitle = 'PS Odonto — Clínica Odontológica em São Luís';
+            const psOdontoDescription =
+              'PS Odonto no Planta Tower, Sala 210, Jardim Renascença, São Luís - MA. Equipe integrada, tecnologia 3D e aceitação de convênios. Agende pelo WhatsApp.';
+            const psOdontoImage = 'https://psodonto.vercel.app/og-psodonto.jpg';
+            const psOdontoUrl = 'https://psodonto.vercel.app/';
+            const psOdontoJsonLd = JSON.stringify(
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Dentist',
+                name: 'PS Odonto — Clínica Odontológica em São Luís',
+                url: psOdontoUrl,
+                inLanguage: 'pt-BR',
+                description: psOdontoDescription,
+                image: psOdontoImage,
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: 'Planta Tower, Sala 210, Jardim Renascença',
+                  addressLocality: 'São Luís',
+                  addressRegion: 'MA',
+                  addressCountry: 'BR',
+                },
+              },
+              null,
+              2,
+            );
+
+            const psOdontoHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${psOdontoTitle}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="description" content="${psOdontoDescription}" />`,
+              )
+              .replace(
+                /<meta name="theme-color" content="[^"]*"\s*\/>/,
+                `<meta name="theme-color" content="#10A896" />`,
+              )
+              .replace(
+                /<link rel="canonical" href="[^"]*"\s*\/>/,
+                `<link rel="canonical" href="${psOdontoUrl}" />`,
+              )
+              .replace(
+                /<meta property="og:site_name" content="[^"]*"\s*\/>/,
+                `<meta property="og:site_name" content="PS Odonto" />`,
+              )
+              .replace(
+                /<meta property="og:url" content="[^"]*"\s*\/>/,
+                `<meta property="og:url" content="${psOdontoUrl}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:title" content="${psOdontoTitle}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:description" content="${psOdontoDescription}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image" content="${psOdontoImage}" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:secure_url"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:secure_url" content="${psOdontoImage}" />`,
+              )
+              .replace(
+                /<meta property="og:image:width" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:width" content="1376" />`,
+              )
+              .replace(
+                /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+                `<meta property="og:image:height" content="768" />`,
+              )
+              .replace(
+                /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta property="og:image:alt" content="PS Odonto — Clínica Odontológica em São Luís" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:title" content="${psOdontoTitle}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:description" content="${psOdontoDescription}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image" content="${psOdontoImage}" />`,
+              )
+              .replace(
+                /<meta\s+name="twitter:image:alt"\s+content="[\s\S]*?"\s*\/>/,
+                `<meta name="twitter:image:alt" content="PS Odonto — Clínica Odontológica em São Luís" />`,
+              )
+              .replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${psOdontoJsonLd}\n    </script>`,
+              );
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'index-psodonto.html'),
+              psOdontoHtml,
+              'utf-8',
+            );
           }
         },
       },
