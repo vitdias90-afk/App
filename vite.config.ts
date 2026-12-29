@@ -587,7 +587,8 @@ export default defineConfig(() => {
             const psOdontoTitle = 'PS Odonto — Clínica Odontológica em São Luís';
             const psOdontoDescription =
               'PS Odonto no Planta Tower, Sala 210, Jardim Renascença, São Luís - MA. Equipe integrada, tecnologia 3D e aceitação de convênios. Agende pelo WhatsApp.';
-            const psOdontoImage = 'https://psodonto.vercel.app/og-psodonto.jpg';
+            const psOdontoImage = 'https://psodonto.vercel.app/og-psodonto-3d.jpg';
+            const psOdontoIcon = 'https://psodonto.vercel.app/icon-psodonto-3d.jpg';
             const psOdontoUrl = 'https://psodonto.vercel.app/';
             const psOdontoJsonLd = JSON.stringify(
               {
@@ -612,6 +613,10 @@ export default defineConfig(() => {
 
             const psOdontoHtml = baseHtml
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${psOdontoTitle}</title>`)
+              .replace(
+                /<link rel="icon" href="[^"]*"\s*\/>/,
+                `<link rel="icon" type="image/jpeg" href="${psOdontoIcon}" />\n    <link rel="apple-touch-icon" href="${psOdontoIcon}" />`,
+              )
               .replace(
                 /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
                 `<meta name="description" content="${psOdontoDescription}" />`,

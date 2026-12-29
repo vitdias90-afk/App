@@ -545,6 +545,13 @@ export function PsOdontoPage() {
     if (ogTitle) ogTitle.setAttribute('content', document.title);
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', desc);
+    const ogImg = document.querySelector('meta[property="og:image"]');
+    if (ogImg) ogImg.setAttribute('content', 'https://psodonto.vercel.app/og-psodonto-3d.jpg');
+    const iconLink = document.querySelector('link[rel="icon"]');
+    if (iconLink) {
+      iconLink.setAttribute('type', 'image/jpeg');
+      iconLink.setAttribute('href', '/icon-psodonto-3d.jpg');
+    }
   }, []);
 
   const activeShowcase = useMemo(
