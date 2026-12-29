@@ -36,6 +36,11 @@ import {
   SlotProControlDeck,
   STAGE_BACKGROUNDS,
 } from './SlotArtSprites';
+import { Luck833GoldenLionSlot } from './Luck833GoldenLionSlot';
+import { Luck833DragonVerticalSlot } from './Luck833DragonVerticalSlot';
+import { UnifiedSlotArena } from './UnifiedSlotArena';
+import { UNIFIED_SLOT_CONFIGS } from './unifiedSlotEngine';
+import { CoringaRealPokerGame } from './CoringaRealPokerGame';
 
 export interface ActiveGameProps {
   gameTitle: string;
@@ -2705,6 +2710,18 @@ export function ActiveGameArena({
   ...props
 }: ActiveGameProps & { engine: GameEngineId }) {
   switch (engine) {
+    case 'leao':
+      return <Luck833GoldenLionSlot {...props} />;
+    case 'dragao':
+      return <Luck833DragonVerticalSlot gameTitle={props.gameTitle} isMuted={props.isMuted} />;
+    case 'imperio-wild':
+      return <UnifiedSlotArena config={UNIFIED_SLOT_CONFIGS['imperio-wild']} {...props} />;
+    case 'dragaozinho-yo':
+      return <UnifiedSlotArena config={UNIFIED_SLOT_CONFIGS['dragaozinho-yo']} {...props} />;
+    case 'graca-coelho':
+      return <UnifiedSlotArena config={UNIFIED_SLOT_CONFIGS['graca-coelho']} {...props} />;
+    case 'coringa-real':
+      return <CoringaRealPokerGame {...props} />;
     case 'tigre':
       return <TigreSlotGame {...props} />;
     case 'coelho':

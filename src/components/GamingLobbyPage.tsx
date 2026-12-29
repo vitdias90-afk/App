@@ -30,6 +30,8 @@ import {
 import heroBannerImg from '../assets/images/lobby_hero_banner_1798415515831.jpg';
 import jackpotBannerImg from '../assets/images/lobby_banner_jackpot_1798416148736.jpg';
 import telegramBannerImg from '../assets/images/lobby_banner_telegram_1798416136883.jpg';
+import leaoCardImg from '../assets/images/leao_dourado_card_1798509245559.jpg';
+import dragaoCardImg from '../assets/images/dragao_imperial_card_1798542799511.jpg';
 import tigreCardImg from '../assets/images/game_card_tigre_1798415516316.jpg';
 import olimpoCardImg from '../assets/images/game_card_olimpo_1798416134763.jpg';
 import coelhoCardImg from '../assets/images/game_card_coelho_1798416135266.jpg';
@@ -76,8 +78,96 @@ import {
   ProfileVipModal,
   WalletModal,
 } from './gaming/GamingModals';
+import {
+  ReferralChestsButton,
+  ReferralChestsModal,
+  useReferralChests,
+} from './gaming/ReferralChestsModal';
+import { SVG_CARD_COVERS } from './gaming/unifiedSlotEngine';
 
 const LOBBY_GAMES: LobbyGameItem[] = [
+  {
+    id: 'leao-dourado',
+    engine: 'leao',
+    provider: 'luck833 Originals',
+    title: 'Leão Dourado · 833',
+    subtitle: 'Carta da Sorte 10× · 5 linhas',
+    category: 'fortune',
+    isHot: true,
+    isNew: true,
+    maxMultiplier: '1.000×',
+    rtpLabel: '97.4%',
+    accentHex: '#E6B44C',
+    imageUrl: leaoCardImg,
+  },
+  {
+    id: 'dragao-imperial',
+    engine: 'dragao',
+    provider: 'luck833 9:16',
+    title: 'Dragão Imperial 9:16',
+    subtitle: 'Vertical Ouro · Demo R$ 1.000',
+    category: 'fortune',
+    isHot: true,
+    isNew: true,
+    maxMultiplier: '1.000×',
+    rtpLabel: '97.6%',
+    accentHex: '#F4C14E',
+    imageUrl: dragaoCardImg,
+  },
+  {
+    id: 'imperio-wild',
+    engine: 'imperio-wild',
+    provider: 'luck833 Motor Unificado',
+    title: 'Império do Wild 3-4-3',
+    subtitle: 'Multiplicadora na base com Wild',
+    category: 'fortune',
+    isHot: true,
+    isNew: true,
+    maxMultiplier: '1.000×',
+    rtpLabel: '97.6%',
+    accentHex: '#F59E0B',
+    imageUrl: SVG_CARD_COVERS.imperioWild,
+  },
+  {
+    id: 'coringa-real',
+    engine: 'coringa-real',
+    provider: 'luck833 Cartas',
+    title: 'Coringa Real',
+    subtitle: '5 cartas · HOLD · Coringa Wild',
+    category: 'mesa',
+    isHot: true,
+    isNew: true,
+    maxMultiplier: '100×',
+    rtpLabel: '97.8%',
+    accentHex: '#E11D48',
+    imageUrl: SVG_CARD_COVERS.coringaReal,
+  },
+  {
+    id: 'dragaozinho-yo',
+    engine: 'dragaozinho-yo',
+    provider: 'luck833 Motor Unificado',
+    title: 'Dragãozinho Yo',
+    subtitle: 'Orbes de fogo · Re-spin no centro',
+    category: 'fortune',
+    isNew: true,
+    maxMultiplier: '800×',
+    rtpLabel: '97.5%',
+    accentHex: '#EA580C',
+    imageUrl: SVG_CARD_COVERS.dragaozinhoYo,
+  },
+  {
+    id: 'graca-coelho',
+    engine: 'graca-coelho',
+    provider: 'luck833 Motor Unificado',
+    title: 'Graça do Coelho',
+    subtitle: '5×3 · Cenouras douradas expansivas',
+    category: 'fortune',
+    isNew: true,
+    maxMultiplier: '1.500×',
+    rtpLabel: '97.4%',
+    accentHex: '#10B981',
+    imageUrl: SVG_CARD_COVERS.gracaCoelho,
+  },
   {
     id: 'tigre-fortuna',
     engine: 'tigre',
@@ -292,6 +382,8 @@ export function GamingLobbyPage() {
   const [walletOpen, setWalletOpen] = useState<boolean>(false);
   const [walletTab, setWalletTab] = useState<'deposit' | 'withdraw' | 'history'>('deposit');
   const [chestsOpen, setChestsOpen] = useState<boolean>(false);
+  const [referralChestsOpen, setReferralChestsOpen] = useState<boolean>(false);
+  const referralChests = useReferralChests();
   const [vipOpen, setVipOpen] = useState<boolean>(false);
   const [advancedOpen, setAdvancedOpen] = useState<boolean>(false);
   const [verifyOpen, setVerifyOpen] = useState<boolean>(false);
@@ -765,6 +857,10 @@ export function GamingLobbyPage() {
 
           {/* Center-Right: Balance / Auth / Deposit / Settings */}
           <div className="flex items-center gap-2 shrink-0">
+            <ReferralChestsButton
+              availableCount={referralChests.availableCount}
+              onClick={() => setReferralChestsOpen(true)}
+            />
             {state.currentUser ? (
               <>
                 <button
@@ -1766,6 +1862,19 @@ export function GamingLobbyPage() {
         onClaimChest={handleClaimChest}
         onClaimDailyCheckIn={handleClaimDailyCheckIn}
         onRedeemCode={handleRedeemCode}
+      />
+
+      <ReferralChestsModal
+        open={referralChestsOpen}
+        isMuted={state.isMuted}
+        onClose={() => setReferralChestsOpen(false)}
+        onClaimReward={(amount, chestId) => {
+          setState((prev) => ({
+            ...prev,
+            balance: Number((prev.balance + amount).toFixed(2)),
+          }));
+          showToast(`Baú ${chestId} aberto! +${formatCredits(amount)} creditado no saldo.`);
+        }}
       />
 
       <ProfileVipModal

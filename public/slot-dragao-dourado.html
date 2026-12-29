@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Dragão Imperial 9:16 · luck833</title>
+  <style>
+    :root {
+      --bg-void: #030305;
+      --bg-frame: #09090d;
+      --bg-panel: #111015;
+      --gold-bright: #fff3b0;
+      --gold-mid: #f4c14e;
+      --gold-rich: #c68b19;
+      --gold-deep: #6d4607;
+      --jade: #10b981;
+      --crimson: #ef4444;
+      --text-main: #fffdf5;
+      --text-muted: #b5a782;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(244, 193, 78, 0.14), transparent 55%),
+        var(--bg-void);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    /* Strict 9:16 vertical centered cabinet */
+    .cabinet-9x16 {
+      position: relative;
+      height: 100dvh;
+      width: min(100vw, calc(100dvh * 9 / 16));
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(10px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
+      background:
+        radial-gradient(ellipse 100% 45% at 50% 0%, rgba(244, 193, 78, 0.22), transparent 65%),
+        radial-gradient(ellipse 85% 38% at 50% 100%, rgba(16, 185, 129, 0.14), transparent 62%),
+        linear-gradient(180deg, #100e0a 0%, #070709 48%, #0c0a06 100%);
+      border-left: 1px solid rgba(244, 193, 78, 0.35);
+      border-right: 1px solid rgba(244, 193, 78, 0.35);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.92), 0 0 28px rgba(244, 193, 78, 0.14);
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2a210c, #0f0c05);
+      border: 1.5px solid var(--gold-mid);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px rgba(244, 193, 78, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #fff8d6 0%, #f4c14e 58%, #b37b16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 193, 78, 0.35);
+      background: rgba(17, 16, 21, 0.9);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn.muted { color: #716a59; border-color: rgba(255, 255, 255, 0.14); }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Center Stage (Dragon Emblem + Win Readout) */
+    .emblem-stage {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .dragon-medallion {
+      position: relative;
+      width: clamp(78px, 12.5dvh, 108px);
+      height: clamp(78px, 12.5dvh, 108px);
+      display: grid;
+      place-items: center;
+      animation: floatMedallion 3.2s ease-in-out infinite;
+    }
+
+    .dragon-medallion.celebrate {
+      animation: celebrateShake 0.45s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(255, 243, 176, 0.9));
+    }
+
+    .dragon-aura {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 193, 78, 0.35), rgba(16, 185, 129, 0.18) 55%, transparent 72%);
+      z-index: -1;
+    }
+
+    @keyframes floatMedallion {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes celebrateShake {
+      0%, 100% { transform: scale(1.06) rotate(0deg); }
+      25% { transform: scale(1.12) rotate(-4deg); }
+      75% { transform: scale(1.12) rotate(4deg); }
+    }
+
+    .win-ticker {
+      margin-top: 4px;
+      min-height: 28px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 193, 78, 0.35);
+      background: rgba(17, 16, 21, 0.92);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .win-ticker.hit {
+      background: linear-gradient(90deg, #9a690d, #f4c14e, #9a690d);
+      color: #140d02;
+      border-color: #fff8d6;
+      box-shadow: 0 0 18px rgba(244, 193, 78, 0.65);
+    }
+
+    .win-ticker.mega {
+      background: linear-gradient(90deg, #991b1b, #f4c14e, #991b1b);
+      color: #fffbe0;
+      border-color: #fff8d6;
+      animation: pulseGlow 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 12px rgba(244, 193, 78, 0.45); }
+      to { box-shadow: 0 0 28px rgba(255, 243, 176, 0.95); }
+    }
+
+    /* Reels Frame */
+    .reels-stage {
+      position: relative;
+      z-index: 4;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .reels-frame {
+      position: relative;
+      width: 100%;
+      max-width: min(100%, 40dvh);
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      padding: 8px;
+      background: linear-gradient(155deg, #fff3b0 0%, #d49b2a 24%, #5e3b05 52%, #f4c14e 78%, #8f5c10 100%);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(244, 193, 78, 0.25),
+        inset 0 2px 3px rgba(255, 250, 224, 0.8);
+    }
+
+    .reels-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      background: radial-gradient(circle at 50% 45%, #161411 0%, #070709 80%);
+      padding: 7px;
+      border: 2px solid #2b1d07;
+      overflow: hidden;
+    }
+
+    .reels-grid {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .cell {
+      position: relative;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #191612 0%, #0d0c0e 100%);
+      border: 1.5px solid rgba(244, 193, 78, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cell.spinning {
+      filter: blur(1.3px);
+      animation: reelBlur 0.14s linear infinite;
+    }
+
+    @keyframes reelBlur {
+      0% { transform: translateY(-7%); opacity: 0.8; }
+      50% { transform: translateY(7%); opacity: 0.95; }
+      100% { transform: translateY(-7%); opacity: 0.8; }
+    }
+
+    .cell.landed {
+      animation: landPop 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes landPop {
+      0% { transform: translateY(-14%) scale(0.94); }
+      65% { transform: translateY(3%) scale(1.04); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .cell.win {
+      border-color: var(--gold-bright);
+      background: radial-gradient(circle, rgba(255, 243, 176, 0.28), rgba(16, 185, 129, 0.2) 65%, #12100a 100%);
+      box-shadow: 0 0 18px rgba(244, 193, 78, 0.58), inset 0 0 12px rgba(255, 243, 176, 0.28);
+      animation: winPulse 0.55s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes winPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .cell.dim { opacity: 0.3; filter: saturate(0.4); }
+
+    .cell-art {
+      width: 74%;
+      height: 74%;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .wild-tag {
+      position: absolute;
+      bottom: 3px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fff8d6;
+      background: rgba(6, 95, 70, 0.94);
+      border: 1px solid var(--gold-bright);
+    }
+
+    .paylines-svg {
+      position: absolute;
+      inset: 7px;
+      width: calc(100% - 14px);
+      height: calc(100% - 14px);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .payline {
+      fill: none;
+      stroke: #fff3b0;
+      stroke-width: 7;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(244, 193, 78, 0.95));
+      opacity: 0;
+    }
+
+    .payline.active {
+      opacity: 0.92;
+      animation: lineFlash 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes lineFlash {
+      from { stroke: #f4c14e; opacity: 0.65; }
+      to { stroke: #ffffff; opacity: 1; }
+    }
+
+    /* Bottom Unified Panel (Saldo + Aposta -/+ + Girar + Turbo + Auto) */
+    .bottom-panel {
+      position: relative;
+      z-index: 8;
+      flex-shrink: 0;
+      border-radius: 20px;
+      padding: 10px 10px 12px;
+      background: linear-gradient(180deg, rgba(22, 19, 14, 0.96) 0%, rgba(10, 9, 11, 0.98) 100%);
+      border: 1.5px solid rgba(244, 193, 78, 0.35);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 243, 176, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .saldo-box {
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(8, 8, 10, 0.92);
+      border: 1px solid rgba(244, 193, 78, 0.28);
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .saldo-box small {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .saldo-box span {
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bet-selector {
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(8, 8, 10, 0.92);
+      border: 1px solid rgba(244, 193, 78, 0.28);
+      display: grid;
+      grid-template-columns: 38px 1fr 38px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .bet-btn {
+      height: 100%;
+      border: none;
+      background: rgba(244, 193, 78, 0.1);
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .bet-btn:active:not(:disabled) { background: rgba(244, 193, 78, 0.25); }
+    .bet-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .bet-center {
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .bet-center small {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .bet-center span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 193, 78, 0.32);
+      background: linear-gradient(180deg, #1b1812 0%, #100f12 100%);
+      color: var(--text-main);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:active:not(:disabled) { transform: scale(0.94); }
+    .ctrl-btn.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+      color: #fffbe0;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+    }
+
+    .spin-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid #fff8d6;
+      background: radial-gradient(circle at 32% 28%, #fff3b0 0%, #f4c14e 42%, #b87c12 78%, #6d4607 100%);
+      color: #160f02;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 8px 26px rgba(244, 193, 78, 0.5),
+        0 0 0 4px rgba(244, 193, 78, 0.25),
+        inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .spin-btn:active:not(:disabled) { transform: scale(0.92); }
+    .spin-btn:disabled { filter: saturate(0.55) brightness(0.85); cursor: not-allowed; }
+    .spin-btn.spinning svg { animation: spin360 0.6s linear infinite; }
+
+    @keyframes spin360 {
+      to { transform: rotate(360deg); }
+    }
+
+    .auto-menu {
+      position: absolute;
+      bottom: 62px;
+      right: 0;
+      min-width: 126px;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(16, 14, 12, 0.98);
+      border: 1.5px solid var(--gold-mid);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 30;
+    }
+
+    .auto-menu.open { display: flex; }
+
+    .auto-opt {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #1d1912;
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auto-opt:active { background: #c68b19; color: #120c02; }
+
+    /* Coin Rain Canvas Layer */
+    #coinCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    /* Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 4, 6, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 22px;
+      padding: 22px 18px;
+      background: linear-gradient(180deg, #1b150b 0%, #0a090c 100%);
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 38px rgba(244, 193, 78, 0.35);
+      text-align: center;
+    }
+
+    .modal-card h2 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .big-amount {
+      margin: 10px 0;
+      font-size: 40px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #fffbe0 0%, #f4c14e 58%, #b37b16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(244, 193, 78, 0.55));
+    }
+
+    .modal-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid #fff8d6;
+      background: linear-gradient(180deg, #f4c14e 0%, #b37b16 100%);
+      color: #140d02;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .modal-btn.alt {
+      margin-top: 8px;
+      background: #171411;
+      border-color: rgba(244, 193, 78, 0.35);
+      color: var(--gold-bright);
+    }
+
+    .paytable-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+      text-align: left;
+    }
+
+    .pt-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 193, 78, 0.2);
+    }
+
+    .pt-card svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .pt-name { font-size: 11px; font-weight: 800; color: #fff; }
+    .pt-mult { font-size: 11px; font-weight: 900; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+
+    @media (max-height: 660px) {
+      .dragon-medallion { width: 62px; height: 62px; }
+      .spin-btn { width: 70px; height: 70px; }
+      .ctrl-btn { height: 48px; }
+    }
+
+    /* Referral Chests Button & Modal */
+    .ref-btn {
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(244, 193, 78, 0.7);
+      background: linear-gradient(180deg, #2b1d0a 0%, #140e06 100%);
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ref-badge {
+      display: none;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      animation: refPop 0.7s ease-in-out infinite alternate;
+    }
+    .ref-badge.show { display: inline-flex; }
+    @keyframes refPop {
+      from { transform: scale(1); }
+      to { transform: scale(1.18); }
+    }
+    .ref-modal {
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      text-align: left;
+      padding: 16px;
+    }
+    .ref-link-row {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .ref-link-input {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #08070a;
+      color: var(--gold-bright);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      padding: 0 10px;
+      outline: none;
+    }
+    .ref-copy-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(180deg, #f4c14e, #b37b16);
+      color: #140d02;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ref-copy-btn.copied { background: #10b981; color: #fff; }
+    .chests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chest-card {
+      border-radius: 12px;
+      padding: 8px;
+      background: #141115;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      color: #fff;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    .chest-card.ready {
+      cursor: pointer;
+      border-color: var(--gold-bright);
+      background: radial-gradient(circle at 50% 20%, rgba(244,193,78,0.28), rgba(127,29,29,0.52));
+      box-shadow: 0 0 16px rgba(244,193,78,0.45);
+      animation: chestShake 0.85s ease-in-out infinite;
+    }
+    .chest-card.claimed {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: #111512;
+    }
+    @keyframes chestShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+    }
+    .chest-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .chest-reward {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+    .chest-meta { font-size: 9.5px; color: var(--text-muted); }
+    .chest-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+    .chest-bar > i {
+      display: block;
+      height: 100%;
+      background: var(--gold-mid);
+    }
+    .chest-card.claimed .chest-bar > i { background: #10b981; }
+    .sim-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(244, 193, 78, 0.22);
+    }
+    .sim-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(244,193,78,0.4);
+      background: rgba(255,255,255,0.06);
+      color: var(--gold-bright);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="coinCanvas"></canvas>
+
+  <div class="cabinet-9x16">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="22" height="22">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#f4c14e" stroke-width="2.2" />
+            <path d="M18 6 L22 14 L30 15 L24 21 L25 29 L18 25 L11 29 L12 21 L6 15 L14 14 Z" fill="#fff3b0" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">DRAGÃO IMPERIAL</div>
+          <div class="brand-sub">luck833 · 9:16 Ouro</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="ref-btn" id="refOpenBtn" type="button">
+          <span>Baús / Convide</span>
+          <span class="ref-badge" id="refBadge">0</span>
+        </button>
+        <button class="icon-btn" id="infoBtn" type="button" aria-label="Tabela de prêmios">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7" r="0.8" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Som">
+          <svg id="sndOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/>
+          </svg>
+          <svg id="sndOff" style="display:none" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dragon Crest & Win Ticker -->
+    <section class="emblem-stage">
+      <div class="dragon-medallion" id="dragonMedallion" aria-hidden="true">
+        <div class="dragon-aura"></div>
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
+          <defs>
+            <radialGradient id="dRing" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fff3b0"/>
+              <stop offset="55%" stop-color="#e5ae3c"/>
+              <stop offset="100%" stop-color="#6d4607"/>
+            </radialGradient>
+            <linearGradient id="dBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="55%" stop-color="#f4c14e"/>
+              <stop offset="100%" stop-color="#b37b16"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="#120f08" stroke="url(#dRing)" stroke-width="6"/>
+          <circle cx="60" cy="60" r="41" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 5"/>
+          <!-- Stylized golden dragon crest -->
+          <path d="M30 40 L48 28 L60 18 L72 28 L90 40 L82 48 L92 66 L76 74 L68 92 L60 82 L52 92 L44 74 L28 66 L38 48 Z" fill="url(#dBody)" stroke="#4a2e04" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Horns -->
+          <path d="M44 36 L26 22 M76 36 L94 22" stroke="#fff3b0" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <ellipse cx="48" cy="54" rx="5.5" ry="4" fill="#10b981" stroke="#06281e" stroke-width="1.5"/>
+          <ellipse cx="72" cy="54" rx="5.5" ry="4" fill="#10b981" stroke="#06281e" stroke-width="1.5"/>
+          <circle cx="48" cy="54" r="1.8" fill="#fff"/>
+          <circle cx="72" cy="54" r="1.8" fill="#fff"/>
+          <!-- Snout / whiskers -->
+          <path d="M51 68 L60 75 L69 68" fill="none" stroke="#5e3b05" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 70 Q24 72 20 82 M78 70 Q96 72 100 82" fill="none" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="60" cy="34" r="4.5" fill="#ef4444" stroke="#fff3b0" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="win-ticker" id="winTicker">5 Linhas · Wild Dragão · Prêmio Máx 1.000×</div>
+    </section>
+
+    <!-- 3x3 Golden Reels -->
+    <main class="reels-stage">
+      <div class="reels-frame">
+        <div class="reels-inner">
+          <div class="reels-grid" id="reelsGrid"></div>
+          <svg class="paylines-svg" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+            <line id="pl-0" class="payline" x1="20" y1="50" x2="280" y2="50" />
+            <line id="pl-1" class="payline" x1="20" y1="150" x2="280" y2="150" />
+            <line id="pl-2" class="payline" x1="20" y1="250" x2="280" y2="250" />
+            <line id="pl-3" class="payline" x1="24" y1="24" x2="276" y2="276" />
+            <line id="pl-4" class="payline" x1="276" y1="24" x2="24" y2="276" />
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- Unified Bottom Panel -->
+    <footer class="bottom-panel">
+      <div class="stats-row">
+        <div class="saldo-box">
+          <small>Saldo</small>
+          <span id="saldoVal">R$ 1.000,00</span>
+        </div>
+
+        <div class="bet-selector">
+          <button class="bet-btn" id="betMinus" type="button" aria-label="Diminuir aposta">−</button>
+          <div class="bet-center">
+            <small>Aposta</small>
+            <span id="betVal">R$ 2,00</span>
+          </div>
+          <button class="bet-btn" id="betPlus" type="button" aria-label="Aumentar aposta">+</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="ctrl-btn" id="turboBtn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span>Modo Turbo</span>
+        </button>
+
+        <button class="spin-btn" id="spinBtn" type="button" aria-label="Girar">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+          <span>Girar</span>
+        </button>
+
+        <div style="position:relative">
+          <button class="ctrl-btn" id="autoBtn" type="button" style="width:100%">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+              <path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span id="autoLabel">Auto-Giro</span>
+          </button>
+          <div class="auto-menu" id="autoMenu">
+            <button class="auto-opt" data-count="10" type="button">10 rodadas</button>
+            <button class="auto-opt" data-count="30" type="button">30 rodadas</button>
+            <button class="auto-opt" data-count="50" type="button">50 rodadas</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Paytable Modal -->
+  <div class="overlay" id="paytableOverlay">
+    <div class="modal-card">
+      <h2>Tabela de Prêmios</h2>
+      <p class="modal-sub">5 linhas pagas (3 horizontais + 2 diagonais). O <strong>Dragão Imperial</strong> é Wild e substitui qualquer símbolo.</p>
+      <div class="paytable-grid" id="paytableGrid"></div>
+      <button class="modal-btn" id="closePaytable" type="button">Voltar</button>
+      <button class="modal-btn alt" id="resetBtn" type="button">Reiniciar Saldo (R$ 1.000,00)</button>
+    </div>
+  </div>
+
+  <!-- Grande Ganho Overlay -->
+  <div class="overlay" id="bigWinOverlay">
+    <div class="modal-card">
+      <h2>GRANDE GANHO!</h2>
+      <div class="big-amount" id="bigWinAmount">R$ 0,00</div>
+      <p class="modal-sub" id="bigWinDesc">Combinação imperial dourada!</p>
+      <button class="modal-btn" id="closeBigWin" type="button">Coletar &amp; Continuar</button>
+    </div>
+  </div>
+
+  <!-- Referral Chests Modal (Baús 1-8) -->
+  <div class="overlay" id="refOverlay">
+    <div class="modal-card ref-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+        <h2 style="font-size:18px">Baús por Indicação</h2>
+        <button class="icon-btn" id="refCloseBtn" type="button" style="width:30px;height:30px" aria-label="Fechar">✕</button>
+      </div>
+      <p class="modal-sub" style="margin-bottom:6px"><strong id="refCountText" style="color:#fff">0</strong> indicado(s) válido(s). Convide amigos e abra os 8 baús progressivos!</p>
+      <div class="ref-link-row">
+        <input class="ref-link-input" id="refLinkInput" type="text" readonly />
+        <button class="ref-copy-btn" id="refCopyBtn" type="button">Copiar Link</button>
+      </div>
+      <div class="chests-grid" id="chestsGrid"></div>
+      <div class="sim-footer">
+        <button class="sim-btn" id="simRefBtn" type="button">+ Simular 1 Indicado Válido</button>
+        <button class="sim-btn" id="resetRefBtn" type="button" style="border-color:rgba(255,255,255,0.16);color:#a8a29e">Zerar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'luck833_dragao_imperial_saldo_v1';
+      const INITIAL_BALANCE = 1000;
+      const BET_STEPS = [0.4, 1, 2, 5, 10, 20, 50, 100, 250, 500];
+      const PAYLINES = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+
+      const SYMBOLS = {
+        jade: {
+          name: 'Jade',
+          mult: 4,
+          weight: 30,
+          svg: `<svg viewBox="0 0 80 80" width="100%" height="100%">
+            <defs><radialGradient id="sj" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="45%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/></radialGradient></defs>
+            <polygon points="40,8 68,26 60,64 20,64 12,26" fill="url(#sj)" stroke="#fde68a" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="40,18 56,30 50,54 30,54 24,30" fill="none" stroke="#ecfdf5" stroke-width="2" opacity="0.65"/>
+          </svg>`,
+        },
+        lanterna: {
+          name: 'Lanterna',
+          mult: 8,
+          weight: 23,
+          svg: `<svg viewBox="0 0 80 80" width="100%" height="100%">
+            <defs><radialGradient id="sl" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#fde047"/><stop offset="45%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient></defs>
+            <rect x="28" y="12" width="24" height="7" rx="3" fill="#f4c14e" stroke="#6d4607" stroke-width="2"/>
+            <ellipse cx="40" cy="40" rx="24" ry="21" fill="url(#sl)" stroke="#fde68a" stroke-width="2.6"/>
+            <ellipse cx="40" cy="40" rx="11" ry="20" fill="none" stroke="#fde68a" stroke-width="1.8" opacity="0.7"/>
+            <rect x="28" y="59" width="24" height="7" rx="3" fill="#f4c14e" stroke="#6d4607" stroke-width="2"/>
+            <path d="M40 66 L40 75 M35 66 L33 74 M45 66 L47 74" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+        },
+        pergaminho: {
+          name: 'Pergaminho',
+          mult: 12,
+          weight: 18,
+          svg: `<svg viewBox="0 0 80 80" width="100%" height="100%">
+            <defs><linearGradient id="sp" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="100%" stop-color="#d49b2a"/></linearGradient></defs>
+            <rect x="16" y="22" width="48" height="36" rx="5" fill="url(#sp)" stroke="#6d4607" stroke-width="2.5"/>
+            <rect x="10" y="16" width="10" height="48" rx="5" fill="#991b1b" stroke="#fde68a" stroke-width="2"/>
+            <rect x="60" y="16" width="10" height="48" rx="5" fill="#991b1b" stroke="#fde68a" stroke-width="2"/>
+            <circle cx="40" cy="40" r="10" fill="#dc2626" stroke="#fff3b0" stroke-width="2"/>
+            <path d="M35 40 L45 40 M40 35 L40 45" stroke="#fff3b0" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+        },
+        leque: {
+          name: 'Leque Real',
+          mult: 24,
+          weight: 12,
+          svg: `<svg viewBox="0 0 80 80" width="100%" height="100%">
+            <defs><linearGradient id="sf" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="60%" stop-color="#f4c14e"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs>
+            <path d="M40 62 L8 28 Q40 4 72 28 Z" fill="url(#sf)" stroke="#6d4607" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M40 62 L22 18 M40 62 L40 12 M40 62 L58 18" stroke="#991b1b" stroke-width="2.5"/>
+            <circle cx="40" cy="60" r="6" fill="#dc2626" stroke="#fff3b0" stroke-width="2"/>
+          </svg>`,
+        },
+        dragao: {
+          name: 'Dragão Wild',
+          mult: 60,
+          isWild: true,
+          weight: 8,
+          svg: `<svg viewBox="0 0 80 80" width="100%" height="100%">
+            <defs><radialGradient id="sd" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff8d6"/><stop offset="55%" stop-color="#f4c14e"/><stop offset="100%" stop-color="#854d0e"/></radialGradient></defs>
+            <circle cx="40" cy="40" r="33" fill="#0d0b08" stroke="#f4c14e" stroke-width="3.5"/>
+            <path d="M22 28 L33 18 L40 12 L47 18 L58 28 L53 34 L60 46 L49 52 L45 64 L40 57 L35 64 L31 52 L20 46 L27 34 Z" fill="url(#sd)" stroke="#4a2e04" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="33" cy="36" rx="3.8" ry="2.8" fill="#10b981"/>
+            <ellipse cx="47" cy="36" rx="3.8" ry="2.8" fill="#10b981"/>
+            <circle cx="40" cy="24" r="3" fill="#ef4444"/>
+          </svg>`,
+        },
+      };
+
+      const KEYS = Object.keys(SYMBOLS);
+      let balance = loadBalance();
+      let betIdx = 2; // R$ 2,00
+      let isSpinning = false;
+      let turbo = false;
+      let muted = false;
+      let autoLeft = 0;
+      let grid = ['jade', 'lanterna', 'dragao', 'pergaminho', 'dragao', 'leque', 'jade', 'pergaminho', 'lanterna'];
+      let audioCtx = null;
+
+      // DOM
+      const reelsGrid = document.getElementById('reelsGrid');
+      const saldoVal = document.getElementById('saldoVal');
+      const betVal = document.getElementById('betVal');
+      const betMinus = document.getElementById('betMinus');
+      const betPlus = document.getElementById('betPlus');
+      const spinBtn = document.getElementById('spinBtn');
+      const turboBtn = document.getElementById('turboBtn');
+      const autoBtn = document.getElementById('autoBtn');
+      const autoLabel = document.getElementById('autoLabel');
+      const autoMenu = document.getElementById('autoMenu');
+      const winTicker = document.getElementById('winTicker');
+      const dragonMedallion = document.getElementById('dragonMedallion');
+      const infoBtn = document.getElementById('infoBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const sndOn = document.getElementById('sndOn');
+      const sndOff = document.getElementById('sndOff');
+      const paytableOverlay = document.getElementById('paytableOverlay');
+      const paytableGrid = document.getElementById('paytableGrid');
+      const closePaytable = document.getElementById('closePaytable');
+      const resetBtn = document.getElementById('resetBtn');
+      const bigWinOverlay = document.getElementById('bigWinOverlay');
+      const bigWinAmount = document.getElementById('bigWinAmount');
+      const bigWinDesc = document.getElementById('bigWinDesc');
+      const closeBigWin = document.getElementById('closeBigWin');
+      const coinCanvas = document.getElementById('coinCanvas');
+      const ctx2d = coinCanvas.getContext('2d');
+
+      function formatBRL(v) {
+        return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function loadBalance() {
+        try {
+          const n = Number(localStorage.getItem(STORAGE_KEY));
+          if (Number.isFinite(n) && n >= 0) return n;
+        } catch {}
+        return INITIAL_BALANCE;
+      }
+
+      function saveBalance() {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(Number(balance.toFixed(2))));
+        } catch {}
+      }
+
+      // Coin Rain Canvas Physics
+      let coins = [];
+      let coinAnimId = null;
+
+      function resizeCanvas() {
+        coinCanvas.width = window.innerWidth;
+        coinCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchCoinRain(count) {
+        for (let i = 0; i < count; i++) {
+          coins.push({
+            x: Math.random() * coinCanvas.width,
+            y: -30 - Math.random() * 260,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: 3.5 + Math.random() * 4.2,
+            r: 9 + Math.random() * 8,
+            phase: Math.random() * Math.PI * 2,
+            spinSpeed: 0.1 + Math.random() * 0.16,
+          });
+        }
+        if (!coinAnimId) animateCoins();
+      }
+
+      function animateCoins() {
+        ctx2d.clearRect(0, 0, coinCanvas.width, coinCanvas.height);
+        coins = coins.filter((c) => c.y < coinCanvas.height + 40);
+        for (const c of coins) {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.06;
+          c.phase += c.spinSpeed;
+          const scaleX = Math.max(0.2, Math.abs(Math.cos(c.phase)));
+          ctx2d.save();
+          ctx2d.translate(c.x, c.y);
+          ctx2d.scale(scaleX, 1);
+          const grad = ctx2d.createRadialGradient(-c.r * 0.3, -c.r * 0.3, 1, 0, 0, c.r);
+          grad.addColorStop(0, '#fffbe0');
+          grad.addColorStop(0.55, '#f4c14e');
+          grad.addColorStop(1, '#92400e');
+          ctx2d.beginPath();
+          ctx2d.arc(0, 0, c.r, 0, Math.PI * 2);
+          ctx2d.fillStyle = grad;
+          ctx2d.fill();
+          ctx2d.lineWidth = 2;
+          ctx2d.strokeStyle = '#6d4607';
+          ctx2d.stroke();
+          ctx2d.restore();
+        }
+        if (coins.length > 0) {
+          coinAnimId = requestAnimationFrame(animateCoins);
+        } else {
+          coinAnimId = null;
+        }
+      }
+
+      // Web Audio API Synthesizer (no external audio files)
+      function getAudio() {
+        if (muted) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function sfxSpinTick() {
+        playTone(210 + Math.random() * 140, 0.04, 'triangle', 0.045);
+      }
+
+      function sfxReelStop(col) {
+        playTone(115 + col * 32, 0.12, 'square', 0.065);
+        playTone(75, 0.1, 'sine', 0.08);
+      }
+
+      function sfxCommonWin() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+          playTone(f, 0.18, 'triangle', 0.08, i * 0.065)
+        );
+      }
+
+      function sfxGrandWin() {
+        const fanfare = [392, 523, 659, 784, 1046, 1318, 1568, 1046, 1568];
+        fanfare.forEach((f, i) => {
+          playTone(f, i >= 6 ? 0.36 : 0.2, 'sawtooth', 0.065, i * 0.085);
+          playTone(f * 0.5, 0.22, 'triangle', 0.06, i * 0.085);
+        });
+      }
+
+      function pickWeighted() {
+        const total = KEYS.reduce((s, k) => s + SYMBOLS[k].weight, 0);
+        let r = Math.random() * total;
+        for (const k of KEYS) {
+          r -= SYMBOLS[k].weight;
+          if (r <= 0) return k;
+        }
+        return 'jade';
+      }
+
+      function clearPaylines() {
+        for (let i = 0; i < 5; i++) {
+          document.getElementById(`pl-${i}`).classList.remove('active');
+        }
+      }
+
+      function renderGrid({ spinningCols = [], winCells = new Set(), landedCol = -1 } = {}) {
+        reelsGrid.innerHTML = '';
+        for (let i = 0; i < 9; i++) {
+          const col = i % 3;
+          const k = grid[i];
+          const sym = SYMBOLS[k];
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          if (spinningCols.includes(col)) cell.classList.add('spinning');
+          if (landedCol === col) cell.classList.add('landed');
+          if (winCells.size > 0) cell.classList.add(winCells.has(i) ? 'win' : 'dim');
+          cell.innerHTML = `<div class="cell-art">${sym.svg}</div>${sym.isWild ? '<span class="wild-tag">WILD</span>' : ''}`;
+          reelsGrid.appendChild(cell);
+        }
+      }
+
+      function updateUi() {
+        const bet = BET_STEPS[betIdx];
+        saldoVal.textContent = formatBRL(balance);
+        betVal.textContent = formatBRL(bet);
+        betMinus.disabled = isSpinning || betIdx === 0;
+        betPlus.disabled = isSpinning || betIdx === BET_STEPS.length - 1;
+        spinBtn.disabled = isSpinning;
+        spinBtn.classList.toggle('spinning', isSpinning);
+        autoLabel.textContent = autoLeft > 0 ? `Parar (${autoLeft})` : 'Auto-Giro';
+        autoBtn.classList.toggle('active', autoLeft > 0);
+      }
+
+      function setTicker(msg, cls = '') {
+        winTicker.textContent = msg;
+        winTicker.className = `win-ticker ${cls}`.trim();
+      }
+
+      function evaluate(board, bet) {
+        const lines = [];
+        const cells = new Set();
+        let sumMult = 0;
+        PAYLINES.forEach((idxs, lineIdx) => {
+          const vals = idxs.map((idx) => board[idx]);
+          const nonWild = vals.filter((v) => v !== 'dragao');
+          let match = null;
+          if (nonWild.length === 0) match = 'dragao';
+          else if (nonWild.every((v) => v === nonWild[0])) match = nonWild[0];
+          if (match) {
+            const mult = SYMBOLS[match].mult;
+            sumMult += mult;
+            lines.push({ lineIdx, mult });
+            idxs.forEach((idx) => cells.add(idx));
+          }
+        });
+        const winValue = Number(((bet / 5) * sumMult).toFixed(2));
+        return { lines, cells, winValue };
+      }
+
+      function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
+      }
+
+      async function spin() {
+        if (isSpinning) return;
+        const bet = BET_STEPS[betIdx];
+        if (balance < bet) {
+          autoLeft = 0;
+          setTicker('Saldo insuficiente · Reinicie no ícone (i)', 'mega');
+          updateUi();
+          return;
+        }
+
+        clearPaylines();
+        autoMenu.classList.remove('open');
+        isSpinning = true;
+        balance = Number((balance - bet).toFixed(2));
+        saveBalance();
+        setTicker(turbo ? 'Turbo girando...' : 'Girando bobinas...');
+        updateUi();
+
+        const target = Array.from({ length: 9 }, () => pickWeighted());
+        // Occasional exciting forced grand-win showcase line (~8% chance)
+        if (Math.random() < 0.085) {
+          const pickLine = PAYLINES[Math.floor(Math.random() * PAYLINES.length)];
+          const hi = Math.random() < 0.35 ? 'dragao' : 'leque';
+          pickLine.forEach((idx) => (target[idx] = hi));
+        }
+
+        const activeCols = [0, 1, 2];
+        const tickMs = turbo ? 60 : 115;
+        const stops = turbo ? [150, 260, 370] : [380, 650, 920];
+        const timer = setInterval(() => {
+          activeCols.forEach((col) => {
+            for (let r = 0; r < 3; r++) grid[r * 3 + col] = pickWeighted();
+          });
+          sfxSpinTick();
+          renderGrid({ spinningCols: activeCols });
+        }, tickMs);
+
+        for (let col = 0; col < 3; col++) {
+          await sleep(col === 0 ? stops[0] : stops[col] - stops[col - 1]);
+          const i = activeCols.indexOf(col);
+          if (i !== -1) activeCols.splice(i, 1);
+          for (let r = 0; r < 3; r++) grid[r * 3 + col] = target[r * 3 + col];
+          sfxReelStop(col);
+          renderGrid({ spinningCols: activeCols, landedCol: col });
+        }
+
+        clearInterval(timer);
+        await sleep(turbo ? 70 : 130);
+
+        const res = evaluate(grid, bet);
+        if (res.winValue > 0) {
+          balance = Number((balance + res.winValue).toFixed(2));
+          saveBalance();
+          res.lines.forEach((l) => document.getElementById(`pl-${l.lineIdx}`).classList.add('active'));
+          renderGrid({ winCells: res.cells });
+          dragonMedallion.classList.add('celebrate');
+
+          const isGrand = res.winValue >= bet * 4.5;
+          if (isGrand) {
+            setTicker(`GRANDE GANHO · +${formatBRL(res.winValue)}`, 'mega');
+            sfxGrandWin();
+            launchCoinRain(75);
+            bigWinAmount.textContent = formatBRL(res.winValue);
+            bigWinDesc.textContent = `${res.lines.length} linha(s) dourada(s) alinhada(s)!`;
+            bigWinOverlay.classList.add('open');
+          } else {
+            setTicker(`Ganhou +${formatBRL(res.winValue)} (${res.lines.length} linha)`, 'hit');
+            sfxCommonWin();
+            launchCoinRain(24);
+          }
+          setTimeout(() => dragonMedallion.classList.remove('celebrate'), 1300);
+        } else {
+          setTicker('Sem combinação · Tente de novo');
+        }
+
+        isSpinning = false;
+        updateUi();
+
+        if (autoLeft > 0 && !bigWinOverlay.classList.contains('open')) {
+          autoLeft--;
+          updateUi();
+          if (autoLeft > 0 && balance >= BET_STEPS[betIdx]) {
+            setTimeout(() => spin(), turbo ? 280 : 620);
+          } else {
+            autoLeft = 0;
+            updateUi();
+          }
+        }
+      }
+
+      // Events
+      betMinus.addEventListener('click', () => {
+        if (betIdx > 0 && !isSpinning) {
+          betIdx--;
+          playTone(300, 0.05, 'sine', 0.05);
+          updateUi();
+        }
+      });
+
+      betPlus.addEventListener('click', () => {
+        if (betIdx < BET_STEPS.length - 1 && !isSpinning) {
+          betIdx++;
+          playTone(380, 0.05, 'sine', 0.05);
+          updateUi();
+        }
+      });
+
+      spinBtn.addEventListener('click', () => {
+        getAudio();
+        spin();
+      });
+
+      turboBtn.addEventListener('click', () => {
+        turbo = !turbo;
+        turboBtn.classList.toggle('active', turbo);
+        playTone(turbo ? 640 : 280, 0.07, 'triangle', 0.065);
+        setTicker(turbo ? 'Modo Turbo ativado' : 'Modo normal');
+      });
+
+      autoBtn.addEventListener('click', () => {
+        if (autoLeft > 0) {
+          autoLeft = 0;
+          setTicker('Auto-Giro interrompido');
+          updateUi();
+          return;
+        }
+        autoMenu.classList.toggle('open');
+      });
+
+      autoMenu.querySelectorAll('.auto-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          autoLeft = Number(btn.getAttribute('data-count'));
+          autoMenu.classList.remove('open');
+          updateUi();
+          if (!isSpinning) spin();
+        });
+      });
+
+      soundBtn.addEventListener('click', () => {
+        muted = !muted;
+        soundBtn.classList.toggle('muted', muted);
+        sndOn.style.display = muted ? 'none' : 'block';
+        sndOff.style.display = muted ? 'block' : 'none';
+      });
+
+      infoBtn.addEventListener('click', () => {
+        const bet = BET_STEPS[betIdx];
+        paytableGrid.innerHTML = ['dragao', 'leque', 'pergaminho', 'lanterna', 'jade']
+          .map((k) => {
+            const s = SYMBOLS[k];
+            return `<div class="pt-card">${s.svg}<div><div class="pt-name">${s.name}</div><div class="pt-mult">${s.mult}× (${formatBRL((bet / 5) * s.mult)})</div></div></div>`;
+          })
+          .join('');
+        paytableOverlay.classList.add('open');
+      });
+
+      closePaytable.addEventListener('click', () => paytableOverlay.classList.remove('open'));
+      resetBtn.addEventListener('click', () => {
+        balance = INITIAL_BALANCE;
+        saveBalance();
+        updateUi();
+        paytableOverlay.classList.remove('open');
+        setTicker('Saldo reiniciado: R$ 1.000,00', 'hit');
+      });
+
+      closeBigWin.addEventListener('click', () => {
+        bigWinOverlay.classList.remove('open');
+        if (autoLeft > 0 && !isSpinning && balance >= BET_STEPS[betIdx]) {
+          autoLeft--;
+          updateUi();
+          if (autoLeft > 0) setTimeout(() => spin(), turbo ? 280 : 580);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !isSpinning && !paytableOverlay.classList.contains('open') && !bigWinOverlay.classList.contains('open')) {
+          e.preventDefault();
+          spin();
+        }
+      });
+
+      // Referral Chests (Baús 1-8)
+      const REF_KEY = 'luck833_referral_chests_state_v1';
+      const CHESTS = [
+        { id: 1, req: 1, reward: 10 },
+        { id: 2, req: 3, reward: 30 },
+        { id: 3, req: 5, reward: 60 },
+        { id: 4, req: 10, reward: 150 },
+        { id: 5, req: 20, reward: 350 },
+        { id: 6, req: 35, reward: 700 },
+        { id: 7, req: 50, reward: 1200 },
+        { id: 8, req: 100, reward: 3000 },
+      ];
+      const refOpenBtn = document.getElementById('refOpenBtn');
+      const refCloseBtn = document.getElementById('refCloseBtn');
+      const refOverlay = document.getElementById('refOverlay');
+      const refBadge = document.getElementById('refBadge');
+      const refCountText = document.getElementById('refCountText');
+      const refLinkInput = document.getElementById('refLinkInput');
+      const refCopyBtn = document.getElementById('refCopyBtn');
+      const chestsGrid = document.getElementById('chestsGrid');
+      const simRefBtn = document.getElementById('simRefBtn');
+      const resetRefBtn = document.getElementById('resetRefBtn');
+
+      function loadRefState() {
+        try {
+          const p = JSON.parse(localStorage.getItem(REF_KEY) || '{}');
+          return {
+            validReferrals: Math.max(0, Math.floor(Number(p.validReferrals) || 0)),
+            claimedIds: Array.isArray(p.claimedIds) ? p.claimedIds : [],
+            inviteCode: typeof p.inviteCode === 'string' && p.inviteCode ? p.inviteCode : 'LUCK-833VIP',
+          };
+        } catch {
+          return { validReferrals: 0, claimedIds: [], inviteCode: 'LUCK-833VIP' };
+        }
+      }
+      function saveRefState(st) {
+        try { localStorage.setItem(REF_KEY, JSON.stringify(st)); } catch {}
+      }
+      let refState = loadRefState();
+
+      function renderChests() {
+        const ready = CHESTS.filter((c) => refState.validReferrals >= c.req && !refState.claimedIds.includes(c.id)).length;
+        refBadge.textContent = String(ready);
+        refBadge.classList.toggle('show', ready > 0);
+        refCountText.textContent = String(refState.validReferrals);
+        refLinkInput.value = `${location.origin}/?ref=${encodeURIComponent(refState.inviteCode)}`;
+
+        chestsGrid.innerHTML = CHESTS.map((c) => {
+          const claimed = refState.claimedIds.includes(c.id);
+          const readyToOpen = !claimed && refState.validReferrals >= c.req;
+          const missing = Math.max(0, c.req - refState.validReferrals);
+          const pct = Math.min(100, (refState.validReferrals / c.req) * 100);
+          const status = claimed ? 'claimed' : readyToOpen ? 'ready' : '';
+          const stateText = claimed ? 'Resgatado' : readyToOpen ? 'ABRIR' : '🔒';
+          const metaText = claimed ? 'Resgatado' : readyToOpen ? 'Clique para abrir!' : `Faltam ${missing}`;
+          const svg = claimed
+            ? `<svg viewBox="0 0 64 48" width="42" height="32"><rect x="10" y="20" width="44" height="22" rx="4" fill="#2a2116" stroke="#a68238" stroke-width="2"/><path d="M10 20 L16 8 Q32 2 48 8 L54 20 Z" fill="#18120b" stroke="#a68238" stroke-width="2"/><circle cx="32" cy="18" r="6" fill="#10b981"/></svg>`
+            : `<svg viewBox="0 0 64 48" width="42" height="32"><path d="M10 20 Q10 8 32 8 Q54 8 54 20 Z" fill="${readyToOpen ? '#991b1b' : '#262129'}" stroke="#f4c14e" stroke-width="2.4"/><rect x="8" y="20" width="48" height="22" rx="4" fill="${readyToOpen ? '#7f1d1d' : '#1b181e'}" stroke="#f4c14e" stroke-width="2.4"/><rect x="26" y="18" width="12" height="10" rx="2" fill="#f4c14e"/></svg>`;
+          return `<button type="button" class="chest-card ${status}" data-chest="${c.id}" ${readyToOpen ? '' : 'disabled'}>
+            <div class="chest-head"><span>Baú ${c.id}</span><span style="color:${claimed ? '#10b981' : readyToOpen ? '#fff3b0' : '#94a3b8'}">${stateText}</span></div>
+            ${svg}
+            <div class="chest-reward">${formatBRL(c.reward)}</div>
+            <div class="chest-meta">${metaText}</div>
+            <div class="chest-bar"><i style="width:${pct}%"></i></div>
+          </button>`;
+        }).join('');
+
+        chestsGrid.querySelectorAll('.chest-card.ready').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-chest'));
+            const chest = CHESTS.find((x) => x.id === id);
+            if (!chest || refState.claimedIds.includes(id)) return;
+            refState.claimedIds.push(id);
+            saveRefState(refState);
+            balance = Number((balance + chest.reward).toFixed(2));
+            saveBalance();
+            sfxGrandWin();
+            launchCoinRain(45);
+            setTicker(`Baú ${id}: +${formatBRL(chest.reward)} creditado!`, 'hit');
+            updateUi();
+            renderChests();
+          });
+        });
+      }
+
+      refOpenBtn.addEventListener('click', () => {
+        renderChests();
+        refOverlay.classList.add('open');
+      });
+      refCloseBtn.addEventListener('click', () => refOverlay.classList.remove('open'));
+      refCopyBtn.addEventListener('click', () => {
+        try { navigator.clipboard.writeText(refLinkInput.value); } catch {}
+        refCopyBtn.textContent = 'Copiado!';
+        refCopyBtn.classList.add('copied');
+        setTimeout(() => {
+          refCopyBtn.textContent = 'Copiar Link';
+          refCopyBtn.classList.remove('copied');
+        }, 1800);
+      });
+      simRefBtn.addEventListener('click', () => {
+        refState.validReferrals += 1;
+        saveRefState(refState);
+        playTone(620, 0.08, 'triangle', 0.06);
+        renderChests();
+      });
+      resetRefBtn.addEventListener('click', () => {
+        refState.validReferrals = 0;
+        refState.claimedIds = [];
+        saveRefState(refState);
+        renderChests();
+      });
+
+      renderGrid();
+      renderChests();
+      updateUi();
+    })();
+  </script>
+</body>
+</html>

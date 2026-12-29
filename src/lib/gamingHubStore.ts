@@ -1,4 +1,10 @@
 export type GameEngineId =
+  | 'leao'
+  | 'dragao'
+  | 'imperio-wild'
+  | 'coringa-real'
+  | 'dragaozinho-yo'
+  | 'graca-coelho'
   | 'tigre'
   | 'coelho'
   | 'olimpo'

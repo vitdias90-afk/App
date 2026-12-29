@@ -85,6 +85,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Página principal (/) · Painel Admin (/admin-cassino)',
   },
   {
+    id: 'builtin-aurex-club',
+    title: 'AUREX CLUB · 15 Slots Originais',
+    path: '/aurex-club.html',
+    aliases: ['/aurex-club'],
+    category: 'jogos',
+    status: 'ativo',
+    description:
+      'Aplicação completa em arquivo único (HTML5/CSS3/JS puro, zero dependências) com lobby mobile, provedores, favoritos, 15 jogos originais e 8 baús por indicação.',
+    highlightNote: 'Arquivo único independente (/aurex-club.html)',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
