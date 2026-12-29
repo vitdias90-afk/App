@@ -28,7 +28,8 @@ import skinbooster3dImg from '../assets/images/skinbooster_3d_treatment_17985804
 import harmonizacao3dImg from '../assets/images/harmonizacao_orofacial_3d_1798580520295.jpg';
 
 const SKINBOOSTER_CASE_IMG = '/assets/aistudio/AISelect_20261229_183653_WhatsApp_00def48c.jpg';
-const WHATSAPP_URL = 'https://wa.me/message/YJULI56BMZK5F1';
+const WHATSAPP_URL =
+  'https://wa.me/557399948193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Arrhenius%20Lima.';
 const INSTAGRAM_URL = 'https://www.instagram.com/psodonto.oficial/';
 const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Travessa+Princesa+Isabel,+133,+Centro,+Teixeira+de+Freitas+-+BA,+45985-184,+Brasil';
@@ -1427,7 +1428,7 @@ export function PsOdontoPage() {
               rel="noopener noreferrer"
               className="hover:text-[#F3DA8D] transition-colors"
             >
-              WhatsApp Oficial
+              WhatsApp: +55 73 9994-8193
             </a>
             <span className="text-white/50">
               © {new Date().getFullYear()} Dr. Arrhenius Lima
