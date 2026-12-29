@@ -42,6 +42,7 @@ import { NewsPortalPage } from './components/NewsPortalPage';
 import { GamingLobbyPage } from './components/GamingLobbyPage';
 import { CasinoAdminDashboard } from './components/gaming/CasinoAdminDashboard';
 import { MySitesHubPage } from './components/MySitesHubPage';
+import { PsOdontoPage } from './components/PsOdontoPage';
 import { ADMIN_BOOTSTRAP_EMAIL } from './lib/constants';
 import { auth, googleProvider, testConnection } from './lib/firebase';
 import { getDefaultPublicSlug } from './lib/formatters';
@@ -287,6 +288,19 @@ function isCasinoAdminSlug(slug: string | null): boolean {
   return CASINO_ADMIN_SLUGS.has(slug.trim().toLowerCase());
 }
 
+const PS_ODONTO_SLUGS = new Set([
+  'psodonto',
+  'ps-odonto',
+  'odonto',
+  'clinica-ps-odonto',
+  'dentista',
+]);
+
+function isPsOdontoSlug(slug: string | null): boolean {
+  if (!slug) return false;
+  return PS_ODONTO_SLUGS.has(slug.trim().toLowerCase());
+}
+
 function isMySitesSlug(slug: string | null): boolean {
   if (!slug) return false;
   return MY_SITES_SLUGS.has(slug.trim().toLowerCase());
@@ -327,6 +341,9 @@ function resolvePublicSlugFromLocation(): string | null {
 
   // Root (/) resolves by domain host first so each domain opens its dedicated site
   const host = window.location.hostname.toLowerCase();
+  if (/(psodonto|ps-odonto|odonto|dentista)/.test(host)) {
+    return 'psodonto';
+  }
   if (/(luck833|slots|cassino|pgsoft|tigrinho)/.test(host)) {
     return 'luck833';
   }
@@ -462,7 +479,8 @@ function AppContent() {
       isNewsPortalSlug(publicSlug) ||
       isGamingSlug(publicSlug) ||
       isCasinoAdminSlug(publicSlug) ||
-      isMySitesSlug(publicSlug)
+      isMySitesSlug(publicSlug) ||
+      isPsOdontoSlug(publicSlug)
     ) {
       setPublicLoading(false);
       return;
@@ -829,6 +847,9 @@ function AppContent() {
   };
 
   if (publicSlug) {
+    if (isPsOdontoSlug(publicSlug)) {
+      return <PsOdontoPage />;
+    }
     if (isMySitesSlug(publicSlug)) {
       return <MySitesHubPage />;
     }

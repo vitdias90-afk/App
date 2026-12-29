@@ -96,6 +96,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Arquivo único independente (/aurex-club.html)',
   },
   {
+    id: 'builtin-psodonto',
+    title: 'PS Odonto · Clínica Odontológica',
+    path: '/psodonto',
+    aliases: ['/ps-odonto', '/odonto', '/dentista'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Site institucional de alto padrão com renderizações 3D explicativas (Prótese, Implantes, Ortodontia, Endodontia), guia ortodôntico interativo, selo de qualidade e agendamento WhatsApp.',
+    highlightNote: 'Planta Tower · Sala 210 · São Luís - MA',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
