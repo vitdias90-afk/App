@@ -289,6 +289,14 @@ function isCasinoAdminSlug(slug: string | null): boolean {
 }
 
 const PS_ODONTO_SLUGS = new Set([
+  'arrhenius',
+  'drarrhenius',
+  'dr-arrhenius',
+  'dr-arrhenius-lima',
+  'drarrheniuslima',
+  'arrheniuslima',
+  'arrhenius-lima',
+  'harmonizacao',
   'psodonto',
   'ps-odonto',
   'odonto',
@@ -341,8 +349,8 @@ function resolvePublicSlugFromLocation(): string | null {
 
   // Root (/) resolves by domain host first so each domain opens its dedicated site
   const host = window.location.hostname.toLowerCase();
-  if (/(psodonto|ps-odonto|odonto|dentista)/.test(host)) {
-    return 'psodonto';
+  if (/(arrhenius|harmonizacao|psodonto|ps-odonto|odonto|dentista)/.test(host)) {
+    return 'dr-arrhenius-lima';
   }
   if (/(luck833|slots|cassino|pgsoft|tigrinho)/.test(host)) {
     return 'luck833';

@@ -97,14 +97,14 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
   },
   {
     id: 'builtin-psodonto',
-    title: 'PS Odonto · Clínica Odontológica',
-    path: '/psodonto',
-    aliases: ['/ps-odonto', '/odonto', '/dentista'],
+    title: 'Dr. Arrhenius Lima · Odontologia e HOF',
+    path: '/dr-arrhenius-lima',
+    aliases: ['/arrhenius', '/dr-arrhenius', '/harmonizacao', '/psodonto', '/ps-odonto', '/odonto', '/dentista'],
     category: 'lojas',
     status: 'ativo',
     description:
-      'Site institucional de alto padrão com renderizações 3D explicativas (Prótese, Implantes, Ortodontia, Endodontia), guia ortodôntico interativo, selo de qualidade e agendamento WhatsApp.',
-    highlightNote: 'Planta Tower · Sala 210 · São Luís - MA',
+      'Site institucional de alto padrão do Dr. Arrhenius Lima com renderizações 3D explicativas (Prótese, Implantes, Ortodontia, Endodontia e Harmonização Orofacial), caso real de Skinbooster e agendamento WhatsApp.',
+    highlightNote: 'Tv. Princesa Isabel, 133 · Teixeira de Freitas - BA',
   },
   {
     id: 'builtin-admin-cassino',

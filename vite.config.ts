@@ -584,26 +584,27 @@ export default defineConfig(() => {
               'utf-8',
             );
 
-            const psOdontoTitle = 'PS Odonto — Clínica Odontológica em São Luís';
+            const psOdontoTitle = 'Dr. Arrhenius Lima — Cirurgião-Dentista · Harmonização Orofacial';
             const psOdontoDescription =
-              'PS Odonto no Planta Tower, Sala 210, Jardim Renascença, São Luís - MA. Equipe integrada, tecnologia 3D e aceitação de convênios. Agende pelo WhatsApp.';
-            const psOdontoImage = 'https://psodonto.vercel.app/og-psodonto-3d.jpg';
-            const psOdontoIcon = 'https://psodonto.vercel.app/icon-psodonto-3d.jpg';
+              'Dr. Arrhenius Lima — Cirurgião-Dentista com atuação em Harmonização Orofacial, Skinbooster e Odontologia Integrada em Teixeira de Freitas - BA. Agende pelo WhatsApp.';
+            const psOdontoImage = 'https://psodonto.vercel.app/og-dr-arrhenius-3d.jpg';
+            const psOdontoIcon = 'https://psodonto.vercel.app/icon-dr-arrhenius-3d.jpg';
             const psOdontoUrl = 'https://psodonto.vercel.app/';
             const psOdontoJsonLd = JSON.stringify(
               {
                 '@context': 'https://schema.org',
                 '@type': 'Dentist',
-                name: 'PS Odonto — Clínica Odontológica em São Luís',
+                name: 'Dr. Arrhenius Lima — Cirurgião-Dentista · Harmonização Orofacial',
                 url: psOdontoUrl,
                 inLanguage: 'pt-BR',
                 description: psOdontoDescription,
                 image: psOdontoImage,
                 address: {
                   '@type': 'PostalAddress',
-                  streetAddress: 'Planta Tower, Sala 210, Jardim Renascença',
-                  addressLocality: 'São Luís',
-                  addressRegion: 'MA',
+                  streetAddress: 'Travessa Princesa Isabel, 133, Centro',
+                  addressLocality: 'Teixeira de Freitas',
+                  addressRegion: 'BA',
+                  postalCode: '45985-184',
                   addressCountry: 'BR',
                 },
               },
@@ -623,7 +624,7 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta name="theme-color" content="[^"]*"\s*\/>/,
-                `<meta name="theme-color" content="#10A896" />`,
+                `<meta name="theme-color" content="#0F1117" />`,
               )
               .replace(
                 /<link rel="canonical" href="[^"]*"\s*\/>/,
@@ -631,7 +632,7 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta property="og:site_name" content="[^"]*"\s*\/>/,
-                `<meta property="og:site_name" content="PS Odonto" />`,
+                `<meta property="og:site_name" content="Dr. Arrhenius Lima" />`,
               )
               .replace(
                 /<meta property="og:url" content="[^"]*"\s*\/>/,
@@ -663,7 +664,7 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
-                `<meta property="og:image:alt" content="PS Odonto — Clínica Odontológica em São Luís" />`,
+                `<meta property="og:image:alt" content="Dr. Arrhenius Lima — Cirurgião-Dentista e Harmonização Orofacial" />`,
               )
               .replace(
                 /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
@@ -679,7 +680,7 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta\s+name="twitter:image:alt"\s+content="[\s\S]*?"\s*\/>/,
-                `<meta name="twitter:image:alt" content="PS Odonto — Clínica Odontológica em São Luís" />`,
+                `<meta name="twitter:image:alt" content="Dr. Arrhenius Lima — Cirurgião-Dentista e Harmonização Orofacial" />`,
               )
               .replace(
                 /<script type="application\/ld\+json">[\s\S]*?<\/script>/,

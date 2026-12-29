@@ -23,17 +23,22 @@ import implante3dImg from '../assets/images/ps_odonto_implante_3d_1798567724933.
 import ortodontia3dImg from '../assets/images/ps_odonto_ortodontia_3d_1798567726206.jpg';
 import endodontia3dImg from '../assets/images/ps_odonto_endodontia_3d_1798567726716.jpg';
 import clinicaRealImg from '../assets/images/ps_odonto_clinica_real_1798567726702.jpg';
+import drArrheniusLogoImg from '../assets/images/dr_arrhenius_logo_3d_1798580488110.jpg';
+import skinbooster3dImg from '../assets/images/skinbooster_3d_treatment_1798580489890.jpg';
+import harmonizacao3dImg from '../assets/images/harmonizacao_orofacial_3d_1798580520295.jpg';
 
+const SKINBOOSTER_CASE_IMG = '/assets/aistudio/AISelect_20261229_183653_WhatsApp_00def48c.jpg';
 const WHATSAPP_URL = 'https://wa.me/message/YJULI56BMZK5F1';
 const INSTAGRAM_URL = 'https://www.instagram.com/psodonto.oficial/';
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Planta+Tower+Jardim+Renascen%C3%A7a+S%C3%A3o+Lu%C3%ADs+MA';
+  'https://www.google.com/maps/search/?api=1&query=Travessa+Princesa+Isabel,+133,+Centro,+Teixeira+de+Freitas+-+BA,+45985-184,+Brasil';
 
 type SpecialtyId =
   | 'protese'
   | 'implantes'
   | 'ortodontia'
   | 'endodontia'
+  | 'harmonizacao'
   | 'odontopediatria'
   | 'dentistica';
 
@@ -186,8 +191,40 @@ const SPECIALTIES: SpecialtyItem[] = [
     ],
   },
   {
-    id: 'odontopediatria',
+    id: 'harmonizacao',
     number: '05',
+    title: 'Harmonização Orofacial',
+    short: 'Equilíbrio estético facial, Skinbooster e bioestímulo de colágeno com naturalidade.',
+    detail:
+      'Planejamento facial tridimensional focado em valorizar seus traços naturais, promover hidratação profunda, suavizar linhas finas e estimular colágeno com segurança e sutileza.',
+    visualCaption: 'Visual 3D: mapeamento das proporções faciais e pontos de equilíbrio',
+    image: harmonizacao3dImg,
+    steps: [
+      {
+        num: '01',
+        title: 'Mapeamento Facial e Proporções',
+        text: 'Análise detalhada da face, da pele e das expectativas para um plano individualizado.',
+      },
+      {
+        num: '02',
+        title: 'Protocolos de Hidratação e Colágeno',
+        text: 'Aplicações precisas, como o Skinbooster, que recuperam viço, firmeza e textura suave.',
+      },
+      {
+        num: '03',
+        title: 'Naturalidade e Acompanhamento',
+        text: 'Resultados progressivos que rejuvenescem sem alterar a identidade do seu rosto.',
+      },
+    ],
+    benefits: [
+      'Realce sutil respeitando seus traços naturais',
+      'Skinbooster para hidratação profunda e glow',
+      'Plano 100% personalizado pelo Dr. Arrhenius Lima',
+    ],
+  },
+  {
+    id: 'odontopediatria',
+    number: '06',
     title: 'Odontopediatria',
     short: 'Atendimento acolhedor, lúdico e preventivo para cuidar das crianças desde cedo.',
     detail:
@@ -219,7 +256,7 @@ const SPECIALTIES: SpecialtyItem[] = [
   },
   {
     id: 'dentistica',
-    number: '06',
+    number: '07',
     title: 'Dentística',
     short: 'Restaurações estéticas, limpeza profunda (check-up) e clareamento dental.',
     detail:
@@ -318,7 +355,7 @@ const QUALITY_PILLARS = [
   {
     title: 'Equipe Multidisciplinar Integrada',
     desc: 'Especialistas atuando em conjunto para diagnósticos completos e planos unificados no mesmo lugar.',
-    tag: '6 Áreas Integradas',
+    tag: '7 Áreas Integradas',
     icon: Users,
   },
   {
@@ -341,33 +378,25 @@ const QUALITY_PILLARS = [
   },
 ];
 
-function PsLogoMark({ compact = false }: { compact?: boolean }) {
+function PsLogoMark({ compact = false, size }: { compact?: boolean; size?: 'sm' | 'md' | 'lg' }) {
+  const dims =
+    size === 'lg'
+      ? 'w-16 h-16'
+      : size === 'md'
+        ? 'w-12 h-12'
+        : compact
+          ? 'w-9 h-9'
+          : 'w-10 h-10';
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[#10A896] to-[#0B8B7C] text-white shadow-sm shrink-0 ${
-        compact ? 'w-9 h-9' : 'w-10 h-10'
-      }`}
+      className={`inline-flex items-center justify-center rounded-full bg-[#0F1117] ring-1 ring-[#D4AF37]/65 shadow-sm overflow-hidden shrink-0 ${dims}`}
     >
-      <svg
-        width={compact ? 22 : 25}
-        height={compact ? 22 : 25}
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M18 5.5C13.4 5.5 10.2 7.5 8.8 10.7C7.5 13.7 8 17.5 9.2 21.7C10.3 25.4 11.6 30.5 13.7 30.5C15.4 30.5 16.1 26.5 18 26.5C19.9 26.5 20.6 30.5 22.3 30.5C24.4 30.5 25.7 25.4 26.8 21.7C28 17.5 28.5 13.7 27.2 10.7C25.8 7.5 22.6 5.5 18 5.5Z"
-          fill="#FFFFFF"
-        />
-        <path
-          d="M12.8 15.8C14.1 17.7 16 18.7 18 18.7C20 18.7 21.9 17.7 23.2 15.8"
-          stroke="#10A896"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <circle cx="25.8" cy="8.2" r="2.2" fill="#BFE8E4" />
-      </svg>
+      <img
+        src={drArrheniusLogoImg}
+        alt="Emblema circular dourado Dr. Arrhenius Lima"
+        referrerPolicy="no-referrer"
+        className="w-full h-full object-cover"
+      />
     </span>
   );
 }
@@ -536,9 +565,9 @@ export function PsOdontoPage() {
   const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = 'PS Odonto — Clínica Odontológica em São Luís';
+    document.title = 'Dr. Arrhenius Lima — Cirurgião-Dentista · Harmonização Orofacial';
     const desc =
-      'PS Odonto no Planta Tower, Sala 210, Jardim Renascença, São Luís - MA. Equipe integrada, tecnologia 3D e aceitação de convênios.';
+      'Dr. Arrhenius Lima — Cirurgião-Dentista com atuação em Harmonização Orofacial, Skinbooster e Odontologia Integrada em Teixeira de Freitas - BA.';
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', desc);
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -546,16 +575,16 @@ export function PsOdontoPage() {
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', desc);
     const ogImg = document.querySelector('meta[property="og:image"]');
-    if (ogImg) ogImg.setAttribute('content', 'https://psodonto.vercel.app/og-psodonto-3d.jpg');
+    if (ogImg) ogImg.setAttribute('content', `${window.location.origin}/og-dr-arrhenius-3d.jpg`);
     const iconLink = document.querySelector('link[rel="icon"]');
     if (iconLink) {
       iconLink.setAttribute('type', 'image/jpeg');
-      iconLink.setAttribute('href', '/icon-psodonto-3d.jpg');
+      iconLink.setAttribute('href', '/icon-dr-arrhenius-3d.jpg');
     }
   }, []);
 
   const activeShowcase = useMemo(
-    () => SPECIALTIES.find((s) => s.id === activeShowcaseId) || SPECIALTIES[1],
+    () => SPECIALTIES.find((s) => s.id === activeShowcaseId) || SPECIALTIES[4],
     [activeShowcaseId],
   );
 
@@ -564,7 +593,7 @@ export function PsOdontoPage() {
   };
 
   const handleCopySpecMessage = async (title: string) => {
-    const text = `Olá, PS Odonto! Gostaria de agendar uma avaliação para ${title}.`;
+    const text = `Olá, equipe do Dr. Arrhenius Lima! Gostaria de agendar uma avaliação para ${title}.`;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedMsg(true);
@@ -576,44 +605,44 @@ export function PsOdontoPage() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFA] text-[#1E1656] overflow-x-hidden">
-      {/* Top Bar Contract: [Logo] — [Nav Links] — [1 Primary CTA] */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#1E1656]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      {/* Top Bar Contract: [Brand Wordmark] — [5 Nav Links] — [1 Primary CTA] */}
+      <header className="sticky top-0 z-40 bg-[#0F1117]/95 backdrop-blur-md border-b border-[#D4AF37]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           <a href="#topo" className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
             <PsLogoMark compact />
-            <span className="font-display text-xl font-bold tracking-tight text-[#1E1656]">
-              Ps odonto
+            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-white">
+              Dr. Arrhenius Lima
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#1E1656]/80">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-white/80">
             <a
               href="#especialidades"
-              className="hover:text-[#10A896] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0"
             >
               Especialidades
             </a>
             <a
+              href="#skinbooster"
+              className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0"
+            >
+              Skinbooster
+            </a>
+            <a
               href="#como-funciona"
-              className="hover:text-[#10A896] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0"
             >
               Como Funciona
             </a>
             <a
-              href="#guia-ortodontico"
-              className="hover:text-[#10A896] transition-colors whitespace-nowrap shrink-0"
-            >
-              Guia Ortodôntico
-            </a>
-            <a
               href="#qualidade"
-              className="hover:text-[#10A896] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0"
             >
               Qualidade
             </a>
             <a
               href="#estrutura"
-              className="hover:text-[#10A896] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0"
             >
               Estrutura
             </a>
@@ -632,7 +661,7 @@ export function PsOdontoPage() {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-              className="lg:hidden w-11 h-11 rounded-xl border border-[#1E1656]/15 flex items-center justify-center text-[#1E1656] cursor-pointer"
+              className="lg:hidden w-11 h-11 rounded-xl border border-white/20 flex items-center justify-center text-white cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -640,11 +669,11 @@ export function PsOdontoPage() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-[#1E1656]/10 px-4 py-4 space-y-2 shadow-lg">
+          <div className="lg:hidden bg-[#0F1117] border-t border-[#D4AF37]/20 px-4 py-4 space-y-2 shadow-lg">
             {[
               ['Especialidades', '#especialidades'],
+              ['Skinbooster', '#skinbooster'],
               ['Como Funciona', '#como-funciona'],
-              ['Guia Ortodôntico', '#guia-ortodontico'],
               ['Qualidade', '#qualidade'],
               ['Estrutura', '#estrutura'],
             ].map(([label, href]) => (
@@ -652,7 +681,7 @@ export function PsOdontoPage() {
                 key={href}
                 href={href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2.5 px-3 rounded-xl text-sm font-semibold text-[#1E1656] hover:bg-[#F0FAFA]"
+                className="block py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10"
               >
                 {label}
               </a>
@@ -672,11 +701,11 @@ export function PsOdontoPage() {
 
       <main id="topo">
         {/* 1. HERO BANNER PANORÂMICO 16:9 */}
-        <section className="relative bg-[#1E1656] overflow-hidden">
+        <section className="relative bg-[#0F1117] overflow-hidden">
           <div className="relative max-w-[1600px] mx-auto min-h-[540px] lg:min-h-[640px] flex items-center">
             <img
               src={hero3dImg}
-              alt="Clínica odontológica digital moderna PS Odonto em São Luís com visualização 3D"
+              alt="Consultório moderno do Dr. Arrhenius Lima em Teixeira de Freitas com planejamento 3D"
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover object-right"
             />
@@ -684,21 +713,21 @@ export function PsOdontoPage() {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(100deg, rgba(30,22,86,0.92) 0%, rgba(30,22,86,0.80) 42%, rgba(16,168,150,0.28) 100%)',
+                  'linear-gradient(100deg, rgba(15,17,23,0.95) 0%, rgba(15,17,23,0.84) 48%, rgba(16,168,150,0.22) 100%)',
               }}
             />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-              <div className="max-w-2xl">
-                <p className="text-xs sm:text-sm font-semibold text-[#BFE8E4] tracking-wide mb-4">
-                  Clínica Odontológica em São Luís · Jardim Renascença · Aceitamos Convênios
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-8 max-w-2xl">
+                <p className="text-xs sm:text-sm font-semibold text-[#E5C975] tracking-wide mb-4">
+                  Cirurgião-Dentista · Harmonização Orofacial · Teixeira de Freitas - BA
                 </p>
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-white leading-[1.08] tracking-tight [text-wrap:balance]">
-                  PS Odonto – Nossa Equipe Integrada para Cuidar do Seu Sorriso
+                  Dr. Arrhenius Lima — Odontologia Integrada e Harmonização Orofacial
                 </h1>
-                <p className="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-xl">
-                  Atendimento humanizado, tecnologia de ponta e aceitação de convênios no Jardim
-                  Renascença, São Luís - MA.
+                <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+                  Atendimento humanizado, planejamento digital 3D, Skinbooster e aceitação de
+                  convênios no Centro de Teixeira de Freitas - BA.
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
                   <a
@@ -711,12 +740,35 @@ export function PsOdontoPage() {
                     Agendar Consulta no WhatsApp
                   </a>
                   <a
-                    href="#especialidades"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/30 bg-white/10 backdrop-blur-sm text-white text-sm font-semibold hover:bg-white/20 transition-colors whitespace-nowrap"
+                    href="#skinbooster"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-[#D4AF37]/45 bg-[#0F1117]/60 backdrop-blur-sm text-[#F4E3AD] text-sm font-semibold hover:bg-white/10 transition-colors whitespace-nowrap"
                   >
-                    Conhecer Especialidades
+                    Ver Caso Skinbooster
                     <ArrowRight className="w-4 h-4" />
                   </a>
+                </div>
+              </div>
+
+              {/* Owner 3D Circular Monogram Card */}
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <div className="w-full max-w-[300px] rounded-3xl bg-[#0F1117]/88 backdrop-blur-md border border-[#D4AF37]/35 p-7 text-center shadow-2xl">
+                  <div className="mx-auto w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden ring-2 ring-[#D4AF37]/70 shadow-lg bg-[#0F1117]">
+                    <img
+                      src={drArrheniusLogoImg}
+                      alt="Logotipo circular 3D dourado de Dr. Arrhenius Lima — Cirurgião-Dentista e Harmonização Orofacial"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p className="mt-5 font-display text-xl font-bold text-[#F3DA8D] tracking-tight">
+                    Dr. Arrhenius Lima
+                  </p>
+                  <p className="mt-1.5 text-xs font-medium text-white/75 tracking-wide">
+                    Cirurgião-Dentista · Harmonização Orofacial
+                  </p>
+                  <p className="mt-3 pt-3 border-t border-[#D4AF37]/20 text-[11px] text-white/60">
+                    Centro · Teixeira de Freitas - BA · 45985-184
+                  </p>
                 </div>
               </div>
             </div>
@@ -728,7 +780,7 @@ export function PsOdontoPage() {
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-[#10A896] shrink-0" />
                 <span className="text-[#1E1656]/85 font-medium">
-                  Planta Tower · Sala 210, Jardim Renascença
+                  Tv. Princesa Isabel, 133 · Centro, Teixeira de Freitas
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -761,7 +813,7 @@ export function PsOdontoPage() {
                 Conheça as nossas especialidades
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E1656] leading-tight [text-wrap:balance]">
-                6 áreas integradas com visualização 3D educativa
+                7 áreas integradas com visualização 3D educativa
               </h2>
             </div>
             <p className="text-sm text-[#1E1656]/70 max-w-md leading-relaxed">
@@ -815,6 +867,141 @@ export function PsOdontoPage() {
           </div>
         </section>
 
+        {/* 2.5 CASO REAL & MODELO 3D: SKINBOOSTER (HARMONIZAÇÃO OROFACIAL) */}
+        <section
+          id="skinbooster"
+          className="py-20 lg:py-24 bg-[#0F1117] text-white border-y border-[#D4AF37]/20"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-12">
+              <p className="text-xs font-semibold text-[#E5C975] tracking-wide mb-2">
+                Harmonização Orofacial · Dr. Arrhenius Lima
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight [text-wrap:balance]">
+                Skinbooster: hidratação profunda e colágeno natural
+              </h2>
+            </div>
+
+            {/* Real Attached Before/After Comparison + Description */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: SKINBOOSTER_CASE_IMG,
+                    title: 'Skinbooster — Caso Real · Dr. Arrhenius Lima',
+                    caption:
+                      'Melhora significativa da textura, hidratação profunda e aparência das linhas finas, preservando os traços naturais da paciente.',
+                  })
+                }
+                className="lg:col-span-6 group relative rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#181B24] min-h-[340px] text-left cursor-pointer"
+              >
+                <img
+                  src={SKINBOOSTER_CASE_IMG}
+                  alt="Resultado clínico real antes e depois de tratamento Skinbooster realizado pelo Dr. Arrhenius Lima"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 bg-gradient-to-t from-[#0F1117]/92 via-[#0F1117]/50 to-transparent">
+                  <p className="text-xs font-medium text-[#E5C975]">
+                    Caso Clínico Real · Antes e Depois
+                  </p>
+                  <p className="text-sm sm:text-base font-semibold text-white mt-1">
+                    Melhora da textura e linhas finas sem mudar os traços da paciente
+                  </p>
+                </div>
+              </button>
+
+              <div className="lg:col-span-6 rounded-3xl bg-white/[0.04] border border-white/10 p-7 sm:p-10 flex flex-col justify-between gap-7">
+                <div>
+                  <p className="text-xs font-semibold text-[#E5C975] mb-3">
+                    Sobre o tratamento
+                  </p>
+                  <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                    O Skinbooster é um tratamento injetável que promove uma hidratação profunda,
+                    melhora a qualidade da pele e estimula a produção de colágeno, deixando a pele
+                    mais firme, luminosa e saudável.
+                  </p>
+                  <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
+                    Neste caso, observamos uma melhora significativa da textura, da hidratação e da
+                    aparência das linhas finas, proporcionando um aspecto mais jovem e natural, sem
+                    mudar os traços da paciente.
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-[#F3DA8D]">
+                    <span>Pele mais viçosa</span>
+                    <span className="text-white/35" aria-hidden="true">·</span>
+                    <span>Mais elasticidade</span>
+                    <span className="text-white/35" aria-hidden="true">·</span>
+                    <span>Glow natural e duradouro</span>
+                  </div>
+
+                  <p className="mt-4 text-xs sm:text-sm text-white/65 leading-relaxed">
+                    Cada tratamento é personalizado de acordo com as necessidades de cada paciente.
+                  </p>
+                </div>
+
+                <div>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#10A896] hover:bg-[#0D8E7F] text-white text-sm font-bold transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Agendar avaliação de Skinbooster
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* 3D Generated Illustration & Treatment Summary */}
+            <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-3xl bg-white/[0.03] border border-[#D4AF37]/20 overflow-hidden">
+              <div className="lg:col-span-5 min-h-[260px] bg-[#161922]">
+                <img
+                  src={skinbooster3dImg}
+                  alt="Ilustração 3D da ação do Skinbooster na hidratação profunda da derme e estímulo de colágeno"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
+                <p className="text-xs font-semibold text-[#E5C975] mb-2">
+                  Resumo 3D do Tratamento
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                  Como o Skinbooster age nas camadas da pele
+                </h3>
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  <div className="pt-4 border-t border-[#D4AF37]/30">
+                    <p className="text-xs font-bold text-[#E5C975] tabular-nums">01.</p>
+                    <p className="mt-1.5 text-sm font-bold text-white">Hidratação Dérmica</p>
+                    <p className="mt-1 text-xs text-white/70 leading-relaxed">
+                      Microgotas de ácido hialurônico atraem e retêm água nas camadas profundas da
+                      pele.
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[#D4AF37]/30">
+                    <p className="text-xs font-bold text-[#E5C975] tabular-nums">02.</p>
+                    <p className="mt-1.5 text-sm font-bold text-white">Estímulo de Colágeno</p>
+                    <p className="mt-1 text-xs text-white/70 leading-relaxed">
+                      Reativa fibras de sustentação para devolver firmeza, elasticidade e maciez.
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[#D4AF37]/30">
+                    <p className="text-xs font-bold text-[#E5C975] tabular-nums">03.</p>
+                    <p className="mt-1.5 text-sm font-bold text-white">Naturalidade Total</p>
+                    <p className="mt-1 text-xs text-white/70 leading-relaxed">
+                      Suaviza linhas finas e renova o brilho sem criar volume excessivo nem mudar
+                      seus traços.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* INTERACTIVE 3D "COMO FUNCIONA CADA TRATAMENTO" EXPLORER */}
         <section
           id="como-funciona"
@@ -831,7 +1018,7 @@ export function PsOdontoPage() {
             </div>
 
             <div className="flex flex-wrap gap-2 mb-8">
-              {SPECIALTIES.slice(0, 4).map((s) => (
+              {SPECIALTIES.slice(0, 5).map((s) => (
                 <button
                   key={s.id}
                   type="button"
@@ -913,7 +1100,7 @@ export function PsOdontoPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-xl">
               <p className="text-xs font-semibold text-[#10A896] tracking-wide mb-2">
-                Conteúdo educativo @psodonto.oficial
+                Conteúdo educativo · Dr. Arrhenius Lima
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E1656] leading-tight">
                 Guia Ortodôntico Interativo
@@ -1000,7 +1187,7 @@ export function PsOdontoPage() {
                   </a>
                 ) : (
                   <p className="mt-7 text-xs font-medium text-[#1E1656]/55">
-                    PS Odonto · Jardim Renascença, São Luís
+                    Dr. Arrhenius Lima · Centro, Teixeira de Freitas - BA
                   </p>
                 )}
               </article>
@@ -1020,8 +1207,8 @@ export function PsOdontoPage() {
                   Verificação de qualidade e excelência clínica
                 </h2>
                 <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
-                  Cada consulta na PS Odonto segue padrões rigorosos de acolhimento, higiene e
-                  planejamento integrado para proteger a sua saúde em todas as idades.
+                  Cada consulta com o Dr. Arrhenius Lima segue padrões rigorosos de acolhimento,
+                  higiene e planejamento integrado para proteger a sua saúde em todas as idades.
                 </p>
                 <a
                   href={WHATSAPP_URL}
@@ -1077,7 +1264,7 @@ export function PsOdontoPage() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#1E1656]/15 bg-white hover:border-[#10A896] text-sm font-semibold text-[#1E1656] transition-colors whitespace-nowrap shrink-0"
             >
               <Instagram className="w-4 h-4 text-[#10A896]" />
-              @psodonto.oficial
+              Instagram Oficial
             </a>
           </div>
 
@@ -1087,7 +1274,7 @@ export function PsOdontoPage() {
               onClick={() =>
                 setLightboxImage({
                   src: clinicaRealImg,
-                  title: 'Atendimento humanizado na PS Odonto',
+                  title: 'Atendimento humanizado — Dr. Arrhenius Lima',
                   caption: 'Acolhimento próximo, escuta atenta e equipe dedicada em cada consulta.',
                 })
               }
@@ -1108,14 +1295,24 @@ export function PsOdontoPage() {
             </button>
 
             <div className="lg:col-span-5 flex flex-col gap-6">
-              <div className="flex-1 rounded-2xl bg-[#BFE8E4]/45 border border-[#10A896]/25 p-8 flex flex-col justify-center">
-                <PsLogoMark compact />
-                <blockquote className="mt-5 font-display text-2xl font-bold text-[#1E1656] leading-snug">
+              <div className="flex-1 rounded-2xl bg-[#0F1117] border border-[#D4AF37]/30 p-8 flex flex-col justify-center text-white">
+                <div className="flex items-center gap-3.5">
+                  <PsLogoMark size="md" />
+                  <div>
+                    <p className="font-display text-lg font-bold text-[#F3DA8D]">
+                      Dr. Arrhenius Lima
+                    </p>
+                    <p className="text-xs text-white/65">
+                      Cirurgião-Dentista · Harmonização Orofacial
+                    </p>
+                  </div>
+                </div>
+                <blockquote className="mt-5 font-display text-2xl font-bold text-white leading-snug">
                   “Seu trabalho transforma sorrisos, vocês são verdadeiros artistas!”
                 </blockquote>
-                <p className="mt-4 text-sm text-[#1E1656]/70">
-                  Reconhecimento que inspira nossa equipe integrada todos os dias no Jardim
-                  Renascença.
+                <p className="mt-4 text-sm text-white/70">
+                  Reconhecimento que inspira nossa equipe integrada todos os dias no Centro de
+                  Teixeira de Freitas.
                 </p>
               </div>
 
@@ -1124,8 +1321,9 @@ export function PsOdontoPage() {
                 onClick={() =>
                   setLightboxImage({
                     src: hero3dImg,
-                    title: 'Tecnologia e estrutura no Planta Tower',
-                    caption: 'Sala 210 preparada para unir precisão digital e conforto.',
+                    title: 'Tecnologia e estrutura em Teixeira de Freitas',
+                    caption:
+                      'Travessa Princesa Isabel, 133 — preparada para unir precisão digital e conforto.',
                   })
                 }
                 className="group relative rounded-2xl overflow-hidden border border-[#1E1656]/10 h-52 text-left cursor-pointer"
@@ -1137,7 +1335,9 @@ export function PsOdontoPage() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#1E1656]/90 via-[#1E1656]/40 to-transparent text-white">
-                  <p className="text-xs text-[#BFE8E4] font-medium">Planta Tower · Sala 210</p>
+                  <p className="text-xs text-[#BFE8E4] font-medium">
+                    Tv. Princesa Isabel, 133 · Centro
+                  </p>
                   <p className="text-sm font-bold mt-0.5">Ambiente moderno com odontologia digital</p>
                 </div>
               </button>
@@ -1154,11 +1354,11 @@ export function PsOdontoPage() {
                   Visite a clínica
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1656]">
-                  Planta Tower | Sala 210
+                  Travessa Princesa Isabel, 133
                 </h2>
                 <p className="mt-2 text-sm text-[#1E1656]/75 leading-relaxed">
-                  Jardim Renascença, São Luís - MA. Fácil acesso, ambiente acolhedor e atendimento
-                  por convênio ou particular.
+                  Centro, Teixeira de Freitas - BA · CEP 45985-184, Brasil. Fácil acesso, ambiente
+                  acolhedor e atendimento por convênio ou particular.
                 </p>
                 <p className="mt-4 text-xs font-semibold text-[#1E1656]/70">
                   Aceitamos Convênios · Equipe Integrada
@@ -1187,8 +1387,8 @@ export function PsOdontoPage() {
 
             <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#1E1656]/10 min-h-[300px] bg-white">
               <iframe
-                title="Mapa Planta Tower Sala 210 Jardim Renascença São Luís"
-                src="https://maps.google.com/maps?q=Planta%20Tower%20Jardim%20Renascen%C3%A7a%20S%C3%A3o%20Lu%C3%ADs%20MA&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                title="Mapa Travessa Princesa Isabel 133 Centro Teixeira de Freitas BA"
+                src="https://maps.google.com/maps?q=Travessa+Princesa+Isabel,+133,+Centro,+Teixeira+de+Freitas+-+BA,+45985-184,+Brasil&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 className="w-full h-full min-h-[300px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -1199,16 +1399,16 @@ export function PsOdontoPage() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="bg-[#1E1656] text-white/80 py-10">
+      <footer className="bg-[#0F1117] border-t border-[#D4AF37]/20 text-white/80 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-3">
-            <PsLogoMark compact />
+            <PsLogoMark size="md" />
             <div>
-              <p className="text-sm font-bold text-white">
-                PS Odonto – Clínica Odontológica em São Luís
+              <p className="text-sm font-bold text-[#F3DA8D]">
+                Dr. Arrhenius Lima — Cirurgião-Dentista · Harmonização Orofacial
               </p>
               <p className="text-xs text-white/65">
-                Planta Tower | Sala 210 • Jardim Renascença, São Luís - MA
+                Travessa Princesa Isabel, 133 · Centro, Teixeira de Freitas - BA · 45985-184
               </p>
             </div>
           </div>
@@ -1217,19 +1417,21 @@ export function PsOdontoPage() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#BFE8E4] transition-colors"
+              className="hover:text-[#F3DA8D] transition-colors"
             >
-              @psodonto.oficial
+              Instagram Oficial
             </a>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#BFE8E4] transition-colors"
+              className="hover:text-[#F3DA8D] transition-colors"
             >
               WhatsApp Oficial
             </a>
-            <span className="text-white/50">© {new Date().getFullYear()} PS Odonto</span>
+            <span className="text-white/50">
+              © {new Date().getFullYear()} Dr. Arrhenius Lima
+            </span>
           </div>
         </div>
       </footer>
@@ -1239,7 +1441,7 @@ export function PsOdontoPage() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Agendar consulta pelo WhatsApp oficial da PS Odonto"
+        aria-label="Agendar consulta pelo WhatsApp oficial de Dr. Arrhenius Lima"
         className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#10A896] hover:bg-[#0D8E7F] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
       >
         <MessageCircle className="w-7 h-7" />
