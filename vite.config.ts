@@ -655,11 +655,11 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta property="og:image:width" content="[^"]*"\s*\/>/,
-                `<meta property="og:image:width" content="1376" />`,
+                `<meta property="og:image:width" content="1200" />`,
               )
               .replace(
                 /<meta property="og:image:height" content="[^"]*"\s*\/>/,
-                `<meta property="og:image:height" content="768" />`,
+                `<meta property="og:image:height" content="630" />`,
               )
               .replace(
                 /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/,
