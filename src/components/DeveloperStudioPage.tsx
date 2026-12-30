@@ -379,9 +379,10 @@ export function DeveloperStudioPage() {
   const [copiedLink, setCopiedLink] = useState(false);
 
   const shareDisplayUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/victor-dias`
-      : 'https://nexus-prime-store.vercel.app/victor-dias';
+    typeof window !== 'undefined' &&
+    /(victorcreator|victor-creator|victordias|victor-dias)/i.test(window.location.hostname)
+      ? window.location.origin
+      : 'https://victorcreator.vercel.app';
 
   const handleCopyShareLink = async () => {
     try {
@@ -1500,10 +1501,17 @@ export function DeveloperStudioPage() {
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-[#93C5FD]" />
-                  Copiar link /victor-dias
+                  Copiar link victorcreator.vercel.app
                 </>
               )}
             </button>
+            <span className="text-white/25">·</span>
+            <a
+              href="/video"
+              className="text-emerald-300 hover:text-white transition-colors font-medium"
+            >
+              Vídeo Reels 9:16
+            </a>
             <span className="text-white/25">·</span>
             <a
               href="/mentoria"

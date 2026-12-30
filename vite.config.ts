@@ -316,8 +316,8 @@ export default defineConfig(() => {
             const servicosTitle = 'Victor Dias — Criação de Sites e Robô WhatsApp 24h';
             const servicosDescription =
               'Desenvolvedor certificado: sites rápidos para empresas integrados a robô no WhatsApp que responde valores, qualifica leads e gera vendas 24h.';
-            const servicosImage = 'https://nexus-prime-store.vercel.app/og-servicos.jpg';
-            const servicosUrl = 'https://nexus-prime-store.vercel.app/servicos';
+            const servicosImage = 'https://victorcreator.vercel.app/og-servicos.jpg';
+            const servicosUrl = 'https://victorcreator.vercel.app/';
             const servicosJsonLd = JSON.stringify(
               {
                 '@context': 'https://schema.org',

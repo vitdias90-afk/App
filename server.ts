@@ -119,6 +119,19 @@ async function synthesizeCueWav(
   // If voice is Puck and we have the calibrated audio on disk, serve it immediately with 0ms latency
   if (voice === 'Puck') {
     const cueName = cueId || '';
+    if (/^clinica36[-_]?/i.test(cueName)) {
+      const match36 = cueName.match(/cena-(\d+)/i) || cueName.match(/(\d+)$/);
+      if (match36) {
+        const local36Path = path.resolve(
+          __dirname,
+          'public/assets/audio/victor-clinica-36s',
+          `cena-${match36[1]}.wav`,
+        );
+        if (fs.existsSync(local36Path)) {
+          return fs.readFileSync(local36Path);
+        }
+      }
+    }
     if (/^reel25[-_]?/i.test(cueName)) {
       const match25 = cueName.match(/\d+/);
       if (match25) {
@@ -492,7 +505,7 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/(codigozero|segredodosdevs|mentoria)/.test(host)) {
     return pickFile('index-mentoria.html');
   }
-  if (/(victordias|victor-dias|victordev|criacaodesites)/.test(host)) {
+  if (/(victorcreator|victor-creator|victordias|victor-dias|victordev|criacaodesites)/.test(host)) {
     return pickFile('index-servicos.html');
   }
   if (/(doceflor|nanna|shana)/.test(host)) {
@@ -510,7 +523,7 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(bielcell|bielcell-oficial)\/?$/.test(reqPath)) {
     return pickFile('index-bielcell.html');
   }
-  if (/^\/(servicos|victor-dias|victordias|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)\/?$/.test(reqPath)) {
+  if (/^\/(servicos|victor-dias|victordias|victorcreator|victor-creator|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)\/?$/.test(reqPath)) {
     return pickFile('index-servicos.html');
   }
   if (/^\/(formacaopro|formacao-pro|codigo-zero-pro|academia|academia-pro|metodo-pro|metodo|plano-30-dias|dev-mobile|demonstracao|estudio-video|video-demo|criador-video|video)\/?$/.test(reqPath)) {
@@ -527,6 +540,12 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   }
   if (/^\/(larissa|larissapereira|larissa-pereira|larissa-academy|cilios-larissa)\/?$/.test(reqPath)) {
     return pickFile('larissa-pereira.html');
+  }
+  if (/(carolinemaira|caroline-maira|dracaroline|dra-caroline|consultoriodentistas|consultorio-dentistas|consultorio-caroline)/.test(host)) {
+    return pickFile('dra-caroline-maira.html');
+  }
+  if (/^\/(dra-caroline-maira|dra-caroline|caroline-maira|dracarolinemaira|consultorio-caroline|consultorio-dentistas)\/?$/.test(reqPath)) {
+    return pickFile('dra-caroline-maira.html');
   }
   if (/(anakelly|anakellymartins|anakelly-martins|espacokelly|espaco-kelly|kellybeauty|kelly-beauty)/.test(host)) {
     return pickFile('anakelly-martins.html');
@@ -1012,6 +1031,20 @@ async function startServer() {
   // 3. Direct MP4 Download (Attachment) & Streaming (Inline Range)
   app.get('/api/video/download/:file', (req: Request, res: Response) => {
     const rawFile = String(req.params.file || '');
+    if (rawFile === 'video-clinica-victor-dias-9x16.mp4') {
+      const publicClinica = path.resolve(__dirname, 'public/video-clinica-victor-dias-9x16.mp4');
+      if (fs.existsSync(publicClinica)) {
+        res.download(publicClinica, 'video-clinica-victor-dias-9x16.mp4');
+        return;
+      }
+    }
+    if (rawFile === 'capa-clinica-victor-dias-9x16.jpg') {
+      const publicClinicaCover = path.resolve(__dirname, 'public/capa-clinica-victor-dias-9x16.jpg');
+      if (fs.existsSync(publicClinicaCover)) {
+        res.download(publicClinicaCover, 'capa-clinica-victor-dias-9x16.jpg');
+        return;
+      }
+    }
     if (rawFile === 'crie-site-app-celular-25s.mp4' || rawFile === 'reel25s.mp4') {
       const publicReel25 = path.resolve(__dirname, 'public/crie-site-app-celular-25s.mp4');
       if (fs.existsSync(publicReel25)) {
@@ -1110,6 +1143,25 @@ async function startServer() {
     ],
     (_req: Request, res: Response) => {
       const target = path.resolve(publicDir, 'anakelly-martins.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
+  app.get(
+    [
+      '/dra-caroline-maira',
+      '/dra-caroline',
+      '/caroline-maira',
+      '/dracarolinemaira',
+      '/consultorio-caroline',
+      '/consultorio-dentistas',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'dra-caroline-maira.html');
       if (fs.existsSync(target)) {
         res.sendFile(target);
         return;

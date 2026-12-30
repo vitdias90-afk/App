@@ -76,6 +76,12 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   jornal: 'https://gcmemfoco.vercel.app',
   portal: 'https://gcmemfoco.vercel.app',
   diario: 'https://gcmemfoco.vercel.app',
+  'dra-caroline-maira': 'https://dra-caroline-maira.vercel.app',
+  'dra-caroline': 'https://dra-caroline-maira.vercel.app',
+  'caroline-maira': 'https://dra-caroline-maira.vercel.app',
+  dracarolinemaira: 'https://dra-caroline-maira.vercel.app',
+  'consultorio-caroline': 'https://dra-caroline-maira.vercel.app',
+  'consultorio-dentistas': 'https://dra-caroline-maira.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 

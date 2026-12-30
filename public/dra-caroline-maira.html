@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consultório Dentistas — Dra. Caroline Maira da Silva | Campos dos Goytacazes</title>
+    <meta
+      name="description"
+      content="Cuidados para toda a família — Tenha seu sorriso de volta! Dra. Caroline Maira da Silva (CRO-RJ 49545) e Dra. Isabella (CRO-RJ 57429). Tecnologia 3D em Campos dos Goytacazes - RJ (Unidades Guarus e Jockey)."
+    />
+    <meta name="theme-color" content="#7A1C24" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237A1C24'/%3E%3Cpath d='M22 18c-5 0-9 4.5-9 10.5 0 7.5 3.5 19.5 7 19.5 2.5 0 3.5-8 6-8s3.5 8 6 8c3.5 0 7-12 7-19.5C39 22.5 35 18 30 18c-2 0-3.2.8-4 .8S24 18 22 18z' transform='translate(6 0)' fill='%23FFFFFF'/%3E%3Ccircle cx='49' cy='17' r='4' fill='%23F5B800'/%3E%3C/svg%3E"
+    />
+
+    <link rel="canonical" href="https://dra-caroline-maira.vercel.app/" />
+
+    <!-- OpenGraph / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Consultório Dentistas — Dra. Caroline Maira" />
+    <meta property="og:url" content="https://dra-caroline-maira.vercel.app/" />
+    <meta property="og:title" content="Consultório Dentistas — Dra. Caroline Maira da Silva (CRO-RJ 49545)" />
+    <meta
+      property="og:description"
+      content="Cuidados para toda a família — Tenha seu sorriso de volta! Atendimento humanizado e tecnologia 3D nas unidades Guarus e Jockey."
+    />
+    <meta property="og:image" content="https://dra-caroline-maira.vercel.app/og-caroline-maira.jpg" />
+    <meta property="og:image:secure_url" content="https://dra-caroline-maira.vercel.app/og-caroline-maira.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Consultório Dentistas — Dra. Caroline Maira da Silva em Campos dos Goytacazes" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Consultório Dentistas — Dra. Caroline Maira da Silva" />
+    <meta
+      name="twitter:description"
+      content="Cuidados completos para toda a família com tecnologia 3D em Campos dos Goytacazes."
+    />
+    <meta name="twitter:image" content="https://dra-caroline-maira.vercel.app/og-caroline-maira.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        "name": "Consultório Dentistas — Dra. Caroline Maira da Silva",
+        "url": "https://dra-caroline-maira.vercel.app/",
+        "image": "https://dra-caroline-maira.vercel.app/og-caroline-maira.jpg",
+        "description": "Cuidados completos para toda a família com tecnologia 3D, conforto e atendimento humanizado em Campos dos Goytacazes - RJ.",
+        "telephone": "+55 22 99744-1631",
+        "medicalSpecialty": [
+          "Dental Hygiene",
+          "Prosthodontics",
+          "Oral Surgery",
+          "Cosmetic Dentistry",
+          "Orthodontics",
+          "Endodontics",
+          "Implantology"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Sen. José Carlos Pereira Pinto, 973 - Parque Pres. Vargas",
+          "addressLocality": "Campos dos Goytacazes",
+          "addressRegion": "RJ",
+          "postalCode": "28083-463",
+          "addressCountry": "BR"
+        },
+        "sameAs": ["https://www.instagram.com/consultoriodentistascampos/"]
+      }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                DEFAULT: '#F5B800',
+                hover: '#E5A900',
+                soft: '#FFF9E5',
+              },
+              graphite: '#1A1A1A',
+              ice: '#F8F9FA',
+              wine: {
+                DEFAULT: '#7A1C24',
+                dark: '#5E131A',
+                soft: '#FDF2F3',
+              },
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --gold: #f5b800;
+        --gold-hover: #e5a900;
+        --white: #ffffff;
+        --ice: #f8f9fa;
+        --graphite: #1a1a1a;
+        --wine: #7a1c24;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--white);
+        color: var(--graphite);
+        overflow-x: hidden;
+      }
+
+      .hero-panoramic {
+        background-image: url('/assets/caroline/banner-panoramico.jpg');
+        background-size: cover;
+        background-position: right center;
+        background-repeat: no-repeat;
+      }
+
+      @media (max-width: 1023px) {
+        .hero-panoramic {
+          background-position: 72% center;
+        }
+      }
+
+      .treatment-card {
+        background: var(--white);
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        transition:
+          transform 180ms var(--ease-out-expo),
+          box-shadow 180ms var(--ease-out-expo),
+          border-color 180ms var(--ease-out-expo);
+      }
+
+      .treatment-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 38px -18px rgba(26, 26, 26, 0.16);
+        border-color: rgba(245, 184, 0, 0.65);
+      }
+
+      .treatment-visual img {
+        transition: transform 240ms var(--ease-out-expo);
+      }
+
+      .treatment-card:hover .treatment-visual img {
+        transform: scale(1.04);
+      }
+
+      /* Fallbacks CSS para imagens caso falhem */
+      .img-fallback-bg {
+        background: radial-gradient(circle at 30% 25%, #fffdf5 0%, #f8f9fa 100%);
+      }
+
+      /* Modal Backdrop & Animation */
+      .modal-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms var(--ease-out-expo);
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-panel {
+        transform: translateY(12px) scale(0.985);
+        transition: transform 200ms var(--ease-out-expo);
+      }
+
+      .modal-backdrop.is-open .modal-panel {
+        transform: translateY(0) scale(1);
+      }
+
+      /* WhatsApp Float Menu */
+      .wa-float-menu {
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition:
+          opacity 160ms var(--ease-out-expo),
+          transform 160ms var(--ease-out-expo);
+      }
+
+      .wa-float-wrapper.is-open .wa-float-menu {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="antialiased selection:bg-gold selection:text-graphite">
+    <!-- Top Bar: Contrato de 3 Zonas Limpas -->
+    <header class="sticky top-0 z-40 h-[72px] bg-white/95 backdrop-blur-md border-b border-black/10">
+      <div class="max-w-[1200px] h-full mx-auto px-4 sm:px-8 flex items-center justify-between gap-8">
+        <!-- Zona 1: Wordmark em uma única linha -->
+        <a
+          href="#inicio"
+          class="font-serif text-xl sm:text-[22px] font-bold tracking-tight text-graphite whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+        >
+          Consultório Dentistas
+        </a>
+
+        <!-- Zona 2: Links de navegação concisos em linha única -->
+        <nav
+          aria-label="Navegação principal"
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-700"
+        >
+          <a
+            href="#tratamentos"
+            class="hover:text-wine underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+            >Tratamentos</a
+          >
+          <a
+            href="#sobre"
+            class="hover:text-wine underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+            >Corpo Clínico</a
+          >
+          <a
+            href="#agendar"
+            class="hover:text-wine underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+            >Agendamento</a
+          >
+          <a
+            href="#unidades"
+            class="hover:text-wine underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+            >Unidades</a
+          >
+        </nav>
+
+        <!-- Zona 3: Única ação primária -->
+        <div class="flex items-center shrink-0">
+          <a
+            href="#agendar"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-gold hover:bg-gold-hover text-graphite text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite"
+          >
+            Agendar Avaliação
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Banner Panorâmico Hero (100vw x ~100vh) -->
+      <section
+        id="inicio"
+        class="hero-panoramic relative w-full min-h-[calc(100vh-72px)] flex items-center overflow-hidden border-b border-black/10"
+      >
+        <!-- Camada de leitura esquerda em degradê branco/champanhe preservando o dente 3D à direita -->
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-r from-white via-[#FFFDF7]/95 via-45% to-white/10 lg:to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/75 to-transparent lg:hidden"
+        ></div>
+
+        <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-8 py-14 lg:py-20">
+          <div class="max-w-[600px] space-y-6">
+            <p class="text-xs sm:text-sm font-semibold tracking-wide text-wine">
+              CRO-RJ 49545 &nbsp;·&nbsp; Campos dos Goytacazes, RJ
+            </p>
+
+            <h1
+              class="font-serif font-bold text-graphite tracking-tight leading-[1.08]"
+              style="font-size: clamp(2.25rem, 4vw, 3.65rem); text-wrap: balance;"
+            >
+              Dra. Caroline Maira — Medicina e Saúde Odontológica
+            </h1>
+
+            <p class="text-base sm:text-lg text-neutral-700 leading-relaxed max-w-[54ch]">
+              Cuidados completos para toda a família com tecnologia 3D, conforto e atendimento humanizado. Tenha seu sorriso de volta.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a
+                href="#agendar"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-lg bg-gold hover:bg-gold-hover text-graphite text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite"
+              >
+                Agendar Avaliação no WhatsApp
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+
+              <a
+                href="#tratamentos"
+                class="inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] rounded-lg border border-graphite text-graphite hover:bg-graphite hover:text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite"
+              >
+                Ver Tratamentos Passo a Passo
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Faixa Institucional de Apoio (Abaixo do Hero Split) -->
+      <section aria-label="Destaques clínicos e registro profissional" class="bg-ice border-b border-black/10">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div>
+            <p class="text-xs font-medium text-neutral-500">Responsável Técnica</p>
+            <p class="mt-1 text-sm font-bold text-graphite tabular-nums">Dra. Caroline Maira · CRO-RJ 49545</p>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-neutral-500">Corpo Clínico</p>
+            <p class="mt-1 text-sm font-bold text-graphite tabular-nums">Dra. Isabella · CRO-RJ 57429</p>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-neutral-500">Unidade Guarus (Principal)</p>
+            <p class="mt-1 text-sm font-semibold text-graphite">Av. Sen. José Carlos P. Pinto, 973</p>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-neutral-500">Unidade Jockey</p>
+            <p class="mt-1 text-sm font-semibold text-graphite">Av. Presidente Kennedy, 374</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 3: Catálogo Interativo dos 9 Tratamentos (Passo a Passo + Visuais 3D) -->
+      <section id="tratamentos" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-black/10">
+            <div class="max-w-2xl space-y-3">
+              <p class="text-xs font-semibold tracking-wider text-wine uppercase">
+                Protocolos 3D &amp; Transparência Clínica
+              </p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-graphite" style="text-wrap: balance;">
+                Os 9 tratamentos essenciais para a saúde e estética do seu sorriso
+              </h2>
+              <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                Cada procedimento segue um roteiro previsível em 3 etapas. Selecione qualquer tratamento para consultar o passo a passo completo antes da sua consulta.
+              </p>
+            </div>
+
+            <!-- Filtro Interativo por Especialidade -->
+            <div
+              role="tablist"
+              aria-label="Filtrar tratamentos por categoria"
+              class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-ice border border-black/10 shrink-0"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-filter="todos"
+                class="filter-tab px-3.5 py-2 rounded-md text-xs font-semibold bg-white text-graphite shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Todos (9)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-filter="saude"
+                class="filter-tab px-3.5 py-2 rounded-md text-xs font-semibold text-neutral-600 hover:text-graphite transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Prevenção &amp; Canal
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-filter="estetica"
+                class="filter-tab px-3.5 py-2 rounded-md text-xs font-semibold text-neutral-600 hover:text-graphite transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Estética &amp; Aparelhos
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-filter="reabilitacao"
+                class="filter-tab px-3.5 py-2 rounded-md text-xs font-semibold text-neutral-600 hover:text-graphite transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Implantes &amp; Próteses
+              </button>
+            </div>
+          </div>
+
+          <!-- Grade 3x3 de Cards Interativos -->
+          <div id="treatments-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Preenchido via JS mantendo o HTML limpo e interativo -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 4: Sobre a Dra. Caroline Maira e Atendimento Familiar -->
+      <section id="sobre" class="py-16 sm:py-24 bg-ice border-y border-black/10">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <!-- Coluna de Retrato + Foto da Família -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <div class="img-fallback-bg relative rounded-xl overflow-hidden border border-black/10 aspect-[3/4] lg:flex-1">
+                <img
+                  src="/assets/caroline/dra-caroline.jpg"
+                  alt="Dra. Caroline Maira da Silva em seu consultório odontológico vestindo jaleco bordô"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/45 to-transparent text-white">
+                  <p class="font-serif text-lg font-bold">Dra. Caroline Maira da Silva</p>
+                  <p class="text-xs text-white/85 tabular-nums mt-0.5">
+                    Cirurgiã-Dentista · CRO-RJ 49545
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Editorial & Atendimento Familiar -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-8">
+              <div class="space-y-5">
+                <p class="text-xs font-semibold tracking-wider text-wine uppercase">
+                  Sobre o Consultório &amp; Equipe
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-graphite" style="text-wrap: balance;">
+                  Cuidados para toda a família com acolhimento real da infância à melhor idade
+                </h2>
+                <p class="text-base text-neutral-700 leading-relaxed">
+                  Liderado pela <strong>Dra. Caroline Maira da Silva (CRO-RJ 49545)</strong> em parceria clínica com a <strong>Dra. Isabella (CRO-RJ 57429)</strong>, o Consultório Dentistas une odontopediatria acolhedora, reabilitação oral avançada e odontologia estética em Campos dos Goytacazes.
+                </p>
+                <p class="text-base text-neutral-700 leading-relaxed">
+                  Cada consulta começa com escuta atenta, diagnóstico detalhado e plano transparente sem surpresas — para que crianças, adultos e idosos percam o receio de ir ao dentista e recuperem o prazer de sorrir e mastigar com segurança.
+                </p>
+
+                <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-black/10">
+                  <div>
+                    <h3 class="text-sm font-bold text-graphite">Adultos &amp; Reabilitação</h3>
+                    <p class="mt-1.5 text-sm text-neutral-600 leading-relaxed">
+                      Implantes guiados em titânio, próteses confortáveis, endodontia sem dor e lentes de contato em porcelana.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-graphite">Odontopediatria &amp; Prevenção</h3>
+                    <p class="mt-1.5 text-sm text-neutral-600 leading-relaxed">
+                      Acompanhamento gentil para crianças, prevenção de cáries, ortodontia precoce e profilaxia periódica familiar.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Foto Editorial da Família no Consultório -->
+              <div class="rounded-xl overflow-hidden border border-black/10 bg-white">
+                <div class="aspect-[16/9] img-fallback-bg overflow-hidden">
+                  <img
+                    src="/assets/caroline/familia-clinica.jpg"
+                    alt="Família sorrindo na recepção acolhedora do Consultório Dentistas"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'"
+                  />
+                </div>
+                <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
+                  <p class="text-sm font-semibold text-graphite">
+                    “Cuidados para toda a família — Tenha seu sorriso de volta!”
+                  </p>
+                  <a
+                    href="https://www.instagram.com/consultoriodentistascampos/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs font-bold text-wine hover:underline whitespace-nowrap shrink-0"
+                  >
+                    @consultoriodentistascampos &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 5: Agendador Rápido WhatsApp -->
+      <section id="agendar" class="py-16 sm:py-24 bg-graphite text-white">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <p class="text-xs font-semibold tracking-wider text-gold uppercase">
+                Atendimento Direto no WhatsApp
+              </p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white" style="text-wrap: balance;">
+                Agende sua avaliação em menos de 1 minuto
+              </h2>
+              <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                Escolha o tratamento de interesse, a unidade mais próxima e o melhor turno para você. Ao confirmar, enviamos a ficha preenchida diretamente para a recepção no WhatsApp <strong>(22) 99744-1631</strong>.
+              </p>
+
+              <div class="pt-4 space-y-4 border-t border-white/15 text-sm text-neutral-300">
+                <div>
+                  <span class="block text-xs text-neutral-400">WhatsApp Principal (Agendamentos)</span>
+                  <a
+                    href="https://wa.me/5522997441631"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-0.5 inline-block font-bold text-gold hover:underline tabular-nums"
+                  >
+                    (22) 99744-1631
+                  </a>
+                </div>
+                <div>
+                  <span class="block text-xs text-neutral-400">WhatsApp Secundário (Unidades &amp; Dúvidas)</span>
+                  <a
+                    href="https://wa.me/5522998665958"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-0.5 inline-block font-bold text-white hover:text-gold transition-colors tabular-nums"
+                  >
+                    (22) 99866-5958
+                  </a>
+                </div>
+                <div>
+                  <span class="block text-xs text-neutral-400">Instagram Oficial</span>
+                  <a
+                    href="https://www.instagram.com/consultoriodentistascampos/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-0.5 inline-block font-semibold text-white hover:text-gold transition-colors"
+                  >
+                    @consultoriodentistascampos
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulário do Agendador Rápido -->
+            <div class="lg:col-span-7 bg-white text-graphite rounded-xl p-6 sm:p-8 border border-white/10">
+              <form id="whatsapp-scheduler-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="patient-name" class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+                      Seu nome completo
+                    </label>
+                    <input
+                      id="patient-name"
+                      type="text"
+                      placeholder="Ex: Maria Clara Almeida"
+                      class="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-black/15 bg-white text-sm text-graphite placeholder:text-neutral-400 focus:outline-none focus:border-wine focus:ring-1 focus:ring-wine"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="schedule-treatment" class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+                      Tratamento (1 a 9)
+                    </label>
+                    <select
+                      id="schedule-treatment"
+                      required
+                      class="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-black/15 bg-white text-sm text-graphite focus:outline-none focus:border-wine focus:ring-1 focus:ring-wine"
+                    >
+                      <option value="1. Limpezas (Profilaxia e Prevenção)">1. Limpezas (Profilaxia e Prevenção)</option>
+                      <option value="2. Próteses (Total e Flexível)">2. Próteses (Total e Flexível)</option>
+                      <option value="3. Extrações (Cirurgia Oral Segura)">3. Extrações (Cirurgia Oral Segura)</option>
+                      <option value="4. Restaurações (Resina Composta Estética)">4. Restaurações (Resina Composta Estética)</option>
+                      <option value="5. Facetas em Resina">5. Facetas em Resina</option>
+                      <option value="6. Ortodontia (Aparelho Convencional e Estético)">6. Ortodontia (Aparelho Convencional e Estético)</option>
+                      <option value="7. Tratamento Endodôntico (Canal)">7. Tratamento Endodôntico (Canal)</option>
+                      <option value="8. Implantes Dentários">8. Implantes Dentários</option>
+                      <option value="9. Lentes de Contato Dental">9. Lentes de Contato Dental</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+                      Unidade de Preferência
+                    </span>
+                    <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Selecionar unidade">
+                      <button
+                        type="button"
+                        data-unit="Unidade Guarus (Av. Sen. José Carlos P. Pinto, 973)"
+                        class="unit-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-wine bg-wine text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        Guarus
+                      </button>
+                      <button
+                        type="button"
+                        data-unit="Unidade Jockey (Av. Presidente Kennedy, 374)"
+                        class="unit-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-black/15 bg-ice text-graphite text-xs sm:text-sm font-semibold hover:border-graphite transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        Jockey
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+                      Período Preferido
+                    </span>
+                    <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Selecionar período">
+                      <button
+                        type="button"
+                        data-period="Manhã"
+                        class="period-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-wine bg-wine text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        Manhã
+                      </button>
+                      <button
+                        type="button"
+                        data-period="Tarde"
+                        class="period-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-black/15 bg-ice text-graphite text-xs sm:text-sm font-semibold hover:border-graphite transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        Tarde
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Prévia da Mensagem Pronta -->
+                <div class="rounded-lg bg-ice border border-black/10 p-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                    Prévia da mensagem para a clínica
+                  </p>
+                  <p id="message-preview" class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="submit"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-lg bg-gold hover:bg-gold-hover text-graphite text-sm font-bold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite"
+                  >
+                    Confirmar no WhatsApp (22) 99744-1631
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div id="scheduler-feedback" class="hidden rounded-lg bg-wine-soft border border-wine/25 px-4 py-3 text-xs sm:text-sm text-wine">
+                  Solicitação gerada. Se o WhatsApp não abriu automaticamente, toque aqui:
+                  <a id="fallback-wa-link" href="https://wa.me/5522997441631" target="_blank" rel="noopener noreferrer" class="font-bold underline ml-1">
+                    Abrir WhatsApp (22) 99744-1631
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 6: Localização & Mapa Interativo -->
+      <section id="unidades" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <p class="text-xs font-semibold tracking-wider text-wine uppercase">
+                  Onde Estamos em Campos dos Goytacazes
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-graphite">
+                  Duas unidades para atender sua família com comodidade
+                </h2>
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  Alterne abaixo para visualizar o mapa da Unidade Guarus ou da Unidade Jockey no Google Maps.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <button
+                  type="button"
+                  id="map-tab-guarus"
+                  class="map-unit-card w-full text-left p-5 rounded-xl border border-wine bg-wine-soft/50 transition-colors cursor-pointer"
+                >
+                  <p class="text-xs font-bold uppercase tracking-wider text-wine">Unidade Principal · Guarus</p>
+                  <p class="mt-1 text-base font-bold text-graphite">
+                    Av. Sen. José Carlos Pereira Pinto, 973
+                  </p>
+                  <p class="mt-0.5 text-sm text-neutral-600">
+                    Parque Pres. Vargas, Campos dos Goytacazes - RJ, CEP 28083-463
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  id="map-tab-jockey"
+                  class="map-unit-card w-full text-left p-5 rounded-xl border border-black/10 bg-ice hover:border-graphite/40 transition-colors cursor-pointer"
+                >
+                  <p class="text-xs font-bold uppercase tracking-wider text-neutral-500">Unidade Complementar · Jockey</p>
+                  <p class="mt-1 text-base font-bold text-graphite">
+                    Av. Presidente Kennedy, 374
+                  </p>
+                  <p class="mt-0.5 text-sm text-neutral-600">
+                    Jockey Club, Campos dos Goytacazes - RJ
+                  </p>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="https://wa.me/5522997441631"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-lg bg-gold hover:bg-gold-hover text-graphite text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
+                >
+                  WhatsApp (22) 99744-1631
+                </a>
+                <a
+                  href="https://wa.me/5522998665958"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-lg border border-black/15 hover:border-graphite text-graphite text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                >
+                  WhatsApp (22) 99866-5958
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 min-h-[360px] lg:min-h-[440px] rounded-xl overflow-hidden border border-black/10 bg-ice">
+              <iframe
+                id="clinic-map-iframe"
+                title="Mapa de localização do Consultório Dentistas Dra. Caroline Maira em Campos dos Goytacazes"
+                src="https://maps.google.com/maps?q=Av.+Sen.+Jos%C3%A9+Carlos+Pereira+Pinto,+973+-+Parque+Pres.+Vargas,+Campos+dos+Goytacazes+-+RJ,+28083-463&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style="border: 0; min-height: 360px;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé Editorial Discreto -->
+    <footer class="bg-ice border-t border-black/10">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs sm:text-sm text-neutral-600">
+        <div class="space-y-1">
+          <p class="font-serif text-base font-bold text-graphite">
+            Consultório Dentistas — Dra. Caroline Maira da Silva
+          </p>
+          <p class="tabular-nums">
+            Responsável Técnica: CRO-RJ 49545 &nbsp;·&nbsp; Equipe: Dra. Isabella (CRO-RJ 57429)
+          </p>
+          <p>
+            Unidade Guarus: Av. Sen. José Carlos Pereira Pinto, 973 · Parque Pres. Vargas · Campos dos Goytacazes - RJ
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 font-medium">
+          <a href="#tratamentos" class="hover:text-wine transition-colors">Tratamentos</a>
+          <a href="#agendar" class="hover:text-wine transition-colors">Agendar</a>
+          <a
+            href="https://www.instagram.com/consultoriodentistascampos/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-wine hover:underline"
+          >
+            @consultoriodentistascampos
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Detalhado dos 9 Tratamentos (Passo a Passo 1 → 2 → 3) -->
+    <div
+      id="treatment-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+    >
+      <div class="modal-panel relative w-full max-w-2xl bg-white rounded-2xl border border-black/10 overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+        <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-black/10 bg-ice">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-16 h-16 rounded-xl bg-white border border-black/10 overflow-hidden shrink-0 img-fallback-bg">
+              <img id="modal-image" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-contain p-1" />
+            </div>
+            <div class="min-w-0">
+              <p id="modal-kicker" class="text-xs font-bold uppercase tracking-wider text-wine"></p>
+              <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-graphite leading-snug"></h3>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="modal-close-btn"
+            aria-label="Fechar janela de detalhes"
+            class="w-10 h-10 rounded-lg border border-black/10 bg-white hover:bg-neutral-100 text-graphite inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-6 space-y-6 overflow-y-auto">
+          <p id="modal-summary" class="text-sm sm:text-base text-neutral-700 leading-relaxed"></p>
+
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-500">
+              Protocolo Clínico em 3 Etapas
+            </h4>
+            <ol id="modal-steps" class="space-y-3"></ol>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-black/10 bg-ice flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <span class="text-xs text-neutral-600 tabular-nums">
+            Atendimento Guarus &amp; Jockey · CRO-RJ 49545
+          </span>
+          <button
+            type="button"
+            id="modal-book-btn"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-gold hover:bg-gold-hover text-graphite text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
+          >
+            Agendar este Tratamento
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão Flutuante para os 2 WhatsApps + Instagram (Compacto < 15% altura mobile) -->
+    <div id="wa-float-wrapper" class="wa-float-wrapper fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+      <div
+        id="wa-float-menu"
+        class="wa-float-menu w-64 rounded-xl bg-white border border-black/15 shadow-xl p-3 space-y-2"
+      >
+        <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1">
+          Canais Oficiais
+        </p>
+        <a
+          href="https://wa.me/5522997441631?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Caroline%20Maira."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-gold hover:bg-gold-hover text-graphite text-xs font-bold transition-colors"
+        >
+          <span>WhatsApp 1</span>
+          <span class="tabular-nums">(22) 99744-1631</span>
+        </a>
+        <a
+          href="https://wa.me/5522998665958?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20atendimento%20no%20Consult%C3%B3rio%20Dentistas."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-ice hover:bg-neutral-200 text-graphite text-xs font-bold transition-colors"
+        >
+          <span>WhatsApp 2</span>
+          <span class="tabular-nums">(22) 99866-5958</span>
+        </a>
+        <a
+          href="https://www.instagram.com/consultoriodentistascampos/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between px-3 py-2 rounded-lg border border-black/10 text-wine text-xs font-semibold hover:bg-wine-soft transition-colors"
+        >
+          <span>Instagram</span>
+          <span>@consultoriodentistascampos</span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        id="wa-float-toggle"
+        aria-expanded="false"
+        aria-controls="wa-float-menu"
+        class="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-full bg-wine hover:bg-wine-dark text-white text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      >
+        <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+        </svg>
+        <span class="whitespace-nowrap">Falar no WhatsApp</span>
+      </button>
+    </div>
+
+    <script>
+      (function () {
+        const TREATMENTS = [
+          {
+            id: 1,
+            category: 'saude',
+            shortTitle: 'Limpezas',
+            subtitle: 'Profilaxia e Prevenção',
+            selectValue: '1. Limpezas (Profilaxia e Prevenção)',
+            image: '/assets/caroline/tratamento-1.jpg',
+            summary:
+              'Remoção profunda de tártaro, placa bacteriana e manchas superficiais para manter gengivas saudáveis e hálito fresco.',
+            steps: [
+              {
+                title: 'Avaliação clínica e mapeamento de placa',
+                desc: 'Inspeção minuciosa de dentes e gengivas para identificar pontos de acúmulo e sensibilidade.',
+              },
+              {
+                title: 'Raspagem ultrassônica indolor e jato de bicarbonato',
+                desc: 'Remoção delicada de tártaro e pigmentações superficiais com conforto térmico.',
+              },
+              {
+                title: 'Polimento coronário e aplicação de flúor protetor',
+                desc: 'Superfície lisa e mineralizada para dificultar nova aderência de placa bacteriana.',
+              },
+            ],
+          },
+          {
+            id: 2,
+            category: 'reabilitacao',
+            shortTitle: 'Próteses',
+            subtitle: 'Total e Flexível',
+            selectValue: '2. Próteses (Total e Flexível)',
+            image: '/assets/caroline/tratamento-2.jpg',
+            summary:
+              'Reabilitação oral completa ou parcial com encaixe anatômico confortável, devolvendo a segurança ao falar e mastigar.',
+            steps: [
+              {
+                title: 'Moldagem de precisão da arcada',
+                desc: 'Registro fiel dos contornos gengivais e dimensão vertical do sorriso.',
+              },
+              {
+                title: 'Prova estética de cor, formato e mordida',
+                desc: 'Ajuste minucioso junto ao paciente para naturalidade e harmonia facial.',
+              },
+              {
+                title: 'Instalação definitiva e ajustes de conforto',
+                desc: 'Adaptação fina da retenção e oclusão para estabilidade na fala e mastigação.',
+              },
+            ],
+          },
+          {
+            id: 3,
+            category: 'saude',
+            shortTitle: 'Extrações',
+            subtitle: 'Cirurgia Oral Segura',
+            selectValue: '3. Extrações (Cirurgia Oral Segura)',
+            image: '/assets/caroline/tratamento-3.jpg',
+            summary:
+              'Remoção planejada e minimamente invasiva de dentes comprometidos ou sisos, priorizando recuperação rápida.',
+            steps: [
+              {
+                title: 'Diagnóstico por imagem e planejamento',
+                desc: 'Análise das raízes e estruturas vizinhas para uma cirurgia previsível e segura.',
+              },
+              {
+                title: 'Anestesia local suave e técnica atraumática',
+                desc: 'Controle completo de desconforto preservando ao máximo os tecidos ao redor.',
+              },
+              {
+                title: 'Sutura delicada e protocolo pós-operatório guiado',
+                desc: 'Orientações claras e acompanhamento próximo para cicatrização tranquila.',
+              },
+            ],
+          },
+          {
+            id: 4,
+            category: 'estetica',
+            shortTitle: 'Restaurações',
+            subtitle: 'Resina Composta Estética',
+            selectValue: '4. Restaurações (Resina Composta Estética)',
+            image: '/assets/caroline/tratamento-4.jpg',
+            summary:
+              'Reconstrução da estrutura dental afetada por cáries ou fraturas com resinas de alta estética na cor exata do dente.',
+            steps: [
+              {
+                title: 'Remoção conservadora do tecido comprometido',
+                desc: 'Preservação máxima da estrutura sadia do dente natural.',
+              },
+              {
+                title: 'Escultura anatômica em camadas de resina',
+                desc: 'Estratificação com tonalidades fiéis de esmalte e dentina.',
+              },
+              {
+                title: 'Fotopolimerização LED e ajuste oclusal',
+                desc: 'Endurecimento preciso e polimento para conforto imediato ao mastigar.',
+              },
+            ],
+          },
+          {
+            id: 5,
+            category: 'estetica',
+            shortTitle: 'Facetas em Resina',
+            subtitle: 'Transformação Estética',
+            selectValue: '5. Facetas em Resina',
+            image: '/assets/caroline/tratamento-5.jpg',
+            summary:
+              'Transformação estética imediata do sorriso, corrigindo cor, alinhamento leve e formato em poucas sessões.',
+            steps: [
+              {
+                title: 'Planejamento estético e escolha da tonalidade',
+                desc: 'Definição do desenho proporcional ao rosto, lábios e tom de pele.',
+              },
+              {
+                title: 'Preparo mínimo conservador do esmalte',
+                desc: 'Protocolo preservador que respeita a estrutura natural dos dentes.',
+              },
+              {
+                title: 'Escultura artesanal e polimento de alto brilho',
+                desc: 'Acabamento em brilho espelhado com transição imperceptível junto à gengiva.',
+              },
+            ],
+          },
+          {
+            id: 6,
+            category: 'estetica',
+            shortTitle: 'Ortodontia',
+            subtitle: 'Aparelho Convencional e Estético',
+            selectValue: '6. Ortodontia (Aparelho Convencional e Estético)',
+            image: '/assets/caroline/tratamento-6.jpg',
+            summary:
+              'Correção do posicionamento dos dentes e da mordida para crianças, jovens e adultos com instalação ágil.',
+            steps: [
+              {
+                title: 'Documentação ortodôntica e análise facial',
+                desc: 'Estudo completo de arcada e crescimento ósseo antes da colagem.',
+              },
+              {
+                title: 'Instalação do aparelho no mesmo dia',
+                desc: 'Opções convencionais ou estéticas com conforto e instruções práticas de higiene.',
+              },
+              {
+                title: 'Manutenções mensais até a contenção final',
+                desc: 'Ativações graduais e contenção personalizada para manter os resultados estáveis.',
+              },
+            ],
+          },
+          {
+            id: 7,
+            category: 'saude',
+            shortTitle: 'Tratamento Endodôntico',
+            subtitle: 'Canal sem Dor',
+            selectValue: '7. Tratamento Endodôntico (Canal)',
+            image: '/assets/caroline/tratamento-7.jpg',
+            summary:
+              'Eliminação de dor e infecção interna para salvar o dente natural sem necessidade de extração.',
+            steps: [
+              {
+                title: 'Diagnóstico pulpar e anestesia eficaz',
+                desc: 'Alívio imediato da dor com avaliação radiográfica detalhada.',
+              },
+              {
+                title: 'Limpeza e desinfecção mecanizada dos canais',
+                desc: 'Instrumentação precisa para remover tecidos inflamados e bactérias.',
+              },
+              {
+                title: 'Obturação hermética e restauração protetora',
+                desc: 'Selamento completo da raiz e fechamento resistente para uso normal do dente.',
+              },
+            ],
+          },
+          {
+            id: 8,
+            category: 'reabilitacao',
+            shortTitle: 'Implantes Dentários',
+            subtitle: 'Pinos em Titânio',
+            selectValue: '8. Implantes Dentários',
+            image: '/assets/caroline/tratamento-8.jpg',
+            summary:
+              'Reposição definitiva de dentes perdidos com pinos de titânio biocompatíveis que funcionam como raízes naturais.',
+            steps: [
+              {
+                title: 'Planejamento 3D e avaliação óssea',
+                desc: 'Estudo tridimensional do volume ósseo para definir ângulo e medida exatos.',
+              },
+              {
+                title: 'Instalação cirúrgica guiada do implante',
+                desc: 'Procedimento preciso com titânio biocompatível de alta osseointegração.',
+              },
+              {
+                title: 'Instalação da coroa definitiva em porcelana',
+                desc: 'Dente fixo em porcelana na cor natural para mastigação firme e estética.',
+              },
+            ],
+          },
+          {
+            id: 9,
+            category: 'estetica',
+            shortTitle: 'Lentes de Contato Dental',
+            subtitle: 'Porcelana Ultrafina',
+            selectValue: '9. Lentes de Contato Dental',
+            image: '/assets/caroline/tratamento-9.jpg',
+            summary:
+              'Lâminas ultrafinas de porcelana de alta resistência para um sorriso harmônico, natural e duradouro.',
+            steps: [
+              {
+                title: 'Escaneamento digital e teste do sorriso (Mockup)',
+                desc: 'Você visualiza o novo formato em boca antes mesmo de iniciar a produção.',
+              },
+              {
+                title: 'Confecção personalizada em laboratório',
+                desc: 'Cerâmica translúcida ultrafina com textura e brilho próximos ao esmalte natural.',
+              },
+              {
+                title: 'Cimentação adesiva definitiva de alta precisão',
+                desc: 'Colagem isolada e ajuste fino para durabilidade e estabilidade de cor por anos.',
+              },
+            ],
+          },
+        ];
+
+        const gridEl = document.getElementById('treatments-grid');
+        const filterBtns = document.querySelectorAll('.filter-tab');
+        const modalEl = document.getElementById('treatment-modal');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalImage = document.getElementById('modal-image');
+        const modalKicker = document.getElementById('modal-kicker');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSummary = document.getElementById('modal-summary');
+        const modalSteps = document.getElementById('modal-steps');
+        const modalBookBtn = document.getElementById('modal-book-btn');
+
+        const treatmentSelect = document.getElementById('schedule-treatment');
+        const patientNameInput = document.getElementById('patient-name');
+        const previewEl = document.getElementById('message-preview');
+        const formEl = document.getElementById('whatsapp-scheduler-form');
+        const feedbackEl = document.getElementById('scheduler-feedback');
+        const fallbackLinkEl = document.getElementById('fallback-wa-link');
+
+        let activeFilter = 'todos';
+        let activeTreatmentId = 1;
+        let selectedUnit = 'Unidade Guarus (Av. Sen. José Carlos P. Pinto, 973)';
+        let selectedPeriod = 'Manhã';
+
+        function renderTreatments() {
+          const filtered =
+            activeFilter === 'todos'
+              ? TREATMENTS
+              : TREATMENTS.filter((item) => item.category === activeFilter);
+
+          gridEl.innerHTML = filtered
+            .map(
+              (item) => `
+              <article class="treatment-card rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+                <div class="space-y-4">
+                  <div class="treatment-visual img-fallback-bg aspect-[4/3] rounded-lg border border-black/5 overflow-hidden flex items-center justify-center">
+                    <img
+                      src="${item.image}"
+                      alt="${item.shortTitle} — ${item.subtitle}"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="w-full h-full object-contain p-3"
+                      onerror="this.style.display='none'"
+                    />
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs text-neutral-500">
+                      <span class="font-bold text-wine tabular-nums">0${item.id} · ${item.subtitle}</span>
+                      <span>3 etapas</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-graphite leading-snug">
+                      ${item.shortTitle}
+                    </h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                      ${item.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex items-center gap-2.5 border-t border-black/5">
+                  <button
+                    type="button"
+                    data-open-modal="${item.id}"
+                    class="flex-1 inline-flex items-center justify-center px-4 py-2.5 min-h-[42px] rounded-lg bg-ice hover:bg-gold-soft border border-black/10 hover:border-gold text-graphite text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Ver Passo a Passo
+                  </button>
+                  <button
+                    type="button"
+                    data-quick-book="${item.id}"
+                    class="inline-flex items-center justify-center px-3.5 py-2.5 min-h-[42px] rounded-lg bg-graphite hover:bg-wine text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Agendar
+                  </button>
+                </div>
+              </article>
+            `,
+            )
+            .join('');
+        }
+
+        function openModal(id) {
+          const item = TREATMENTS.find((t) => t.id === id);
+          if (!item) return;
+          activeTreatmentId = item.id;
+
+          modalImage.src = item.image;
+          modalImage.alt = `${item.shortTitle} — ${item.subtitle}`;
+          modalKicker.textContent = `Tratamento 0${item.id} · ${item.subtitle}`;
+          modalTitle.textContent = item.shortTitle;
+          modalSummary.textContent = item.summary;
+
+          modalSteps.innerHTML = item.steps
+            .map(
+              (st, idx) => `
+              <li class="flex items-start gap-3.5 p-3.5 rounded-lg bg-ice border border-black/5">
+                <span class="w-7 h-7 rounded-full bg-gold text-graphite text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
+                  ${idx + 1}
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-graphite">${st.title}</p>
+                  <p class="mt-0.5 text-xs sm:text-sm text-neutral-600 leading-relaxed">${st.desc}</p>
+                </div>
+              </li>
+            `,
+            )
+            .join('');
+
+          modalEl.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modalEl.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        function preselectAndScrollToScheduler(id) {
+          const item = TREATMENTS.find((t) => t.id === id);
+          if (item && treatmentSelect) {
+            treatmentSelect.value = item.selectValue;
+            updateMessagePreview();
+          }
+          closeModal();
+          const schedulerEl = document.getElementById('agendar');
+          if (schedulerEl) {
+            schedulerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        function buildWhatsappMessage() {
+          const name = (patientNameInput.value || '').trim();
+          const treatment = treatmentSelect.value;
+          const greeting = name ? `Olá! Meu nome é ${name}.` : 'Olá!';
+          return `${greeting} Gostaria de agendar uma avaliação no Consultório Dentistas (Dra. Caroline Maira) para: *${treatment}*. Unidade preferida: *${selectedUnit}*. Período: *${selectedPeriod}*.`;
+        }
+
+        function updateMessagePreview() {
+          if (!previewEl) return;
+          previewEl.textContent = buildWhatsappMessage().replace(/\*/g, '');
+        }
+
+        // Eventos do catálogo & modal
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.getAttribute('data-filter') || 'todos';
+            filterBtns.forEach((b) => {
+              const isSelected = b === btn;
+              b.setAttribute('aria-selected', String(isSelected));
+              if (isSelected) {
+                b.className =
+                  'filter-tab px-3.5 py-2 rounded-md text-xs font-semibold bg-white text-graphite shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+              } else {
+                b.className =
+                  'filter-tab px-3.5 py-2 rounded-md text-xs font-semibold text-neutral-600 hover:text-graphite transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+              }
+            });
+            renderTreatments();
+          });
+        });
+
+        gridEl.addEventListener('click', (e) => {
+          const openBtn = e.target.closest('[data-open-modal]');
+          if (openBtn) {
+            openModal(Number(openBtn.getAttribute('data-open-modal')));
+            return;
+          }
+          const bookBtn = e.target.closest('[data-quick-book]');
+          if (bookBtn) {
+            preselectAndScrollToScheduler(Number(bookBtn.getAttribute('data-quick-book')));
+          }
+        });
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalEl.addEventListener('click', (e) => {
+          if (e.target === modalEl) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalEl.classList.contains('is-open')) {
+            closeModal();
+          }
+        });
+        modalBookBtn.addEventListener('click', () => preselectAndScrollToScheduler(activeTreatmentId));
+
+        // Eventos do agendador WhatsApp
+        document.querySelectorAll('.unit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedUnit = btn.getAttribute('data-unit') || selectedUnit;
+            document.querySelectorAll('.unit-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'unit-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-wine bg-wine text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer'
+                : 'unit-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-black/15 bg-ice text-graphite text-xs sm:text-sm font-semibold hover:border-graphite transition-colors whitespace-nowrap cursor-pointer';
+            });
+            updateMessagePreview();
+          });
+        });
+
+        document.querySelectorAll('.period-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedPeriod = btn.getAttribute('data-period') || selectedPeriod;
+            document.querySelectorAll('.period-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'period-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-wine bg-wine text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer'
+                : 'period-btn px-3 py-2.5 min-h-[44px] rounded-lg border border-black/15 bg-ice text-graphite text-xs sm:text-sm font-semibold hover:border-graphite transition-colors whitespace-nowrap cursor-pointer';
+            });
+            updateMessagePreview();
+          });
+        });
+
+        treatmentSelect.addEventListener('change', updateMessagePreview);
+        patientNameInput.addEventListener('input', updateMessagePreview);
+
+        formEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const msg = buildWhatsappMessage();
+          const url = `https://wa.me/5522997441631?text=${encodeURIComponent(msg)}`;
+          fallbackLinkEl.href = url;
+          feedbackEl.classList.remove('hidden');
+
+          const tempLink = document.createElement('a');
+          tempLink.href = url;
+          tempLink.target = '_blank';
+          tempLink.rel = 'noopener noreferrer';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+        });
+
+        // Seletor interativo de Unidade no Mapa
+        const mapIframe = document.getElementById('clinic-map-iframe');
+        const tabGuarus = document.getElementById('map-tab-guarus');
+        const tabJockey = document.getElementById('map-tab-jockey');
+
+        const MAP_URLS = {
+          guarus:
+            'https://maps.google.com/maps?q=Av.+Sen.+Jos%C3%A9+Carlos+Pereira+Pinto,+973+-+Parque+Pres.+Vargas,+Campos+dos+Goytacazes+-+RJ,+28083-463&t=&z=16&ie=UTF8&iwloc=&output=embed',
+          jockey:
+            'https://maps.google.com/maps?q=Av.+Presidente+Kennedy,+374,+Campos+dos+Goytacazes+-+RJ&t=&z=16&ie=UTF8&iwloc=&output=embed',
+        };
+
+        function selectMapUnit(unitKey) {
+          if (!mapIframe) return;
+          mapIframe.src = MAP_URLS[unitKey];
+          if (unitKey === 'guarus') {
+            tabGuarus.className =
+              'map-unit-card w-full text-left p-5 rounded-xl border border-wine bg-wine-soft/50 transition-colors cursor-pointer';
+            tabJockey.className =
+              'map-unit-card w-full text-left p-5 rounded-xl border border-black/10 bg-ice hover:border-graphite/40 transition-colors cursor-pointer';
+          } else {
+            tabJockey.className =
+              'map-unit-card w-full text-left p-5 rounded-xl border border-wine bg-wine-soft/50 transition-colors cursor-pointer';
+            tabGuarus.className =
+              'map-unit-card w-full text-left p-5 rounded-xl border border-black/10 bg-ice hover:border-graphite/40 transition-colors cursor-pointer';
+          }
+        }
+
+        tabGuarus.addEventListener('click', () => selectMapUnit('guarus'));
+        tabJockey.addEventListener('click', () => selectMapUnit('jockey'));
+
+        // Botão flutuante dos 2 WhatsApps
+        const waWrapper = document.getElementById('wa-float-wrapper');
+        const waToggle = document.getElementById('wa-float-toggle');
+        waToggle.addEventListener('click', () => {
+          const isOpen = waWrapper.classList.toggle('is-open');
+          waToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('click', (e) => {
+          if (!waWrapper.contains(e.target) && waWrapper.classList.contains('is-open')) {
+            waWrapper.classList.remove('is-open');
+            waToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        renderTreatments();
+        updateMessagePreview();
+      })();
+    </script>
+  </body>
+</html>

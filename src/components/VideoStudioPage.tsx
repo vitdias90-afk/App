@@ -18,8 +18,9 @@ import {
 } from 'lucide-react';
 import { MOBILE_PDF_TAKE } from '../lib/mobilePdfTakeRenderer';
 import { REEL_25S_VIDEO } from '../lib/reel25sData';
+import { CLINICA_VICTOR_REEL } from '../lib/clinicaVictorReelData';
 
-type StudioProjectId = 'reel-25s' | 'pdf-40s';
+type StudioProjectId = 'clinica-36s' | 'reel-25s' | 'pdf-40s';
 
 interface UnifiedScene {
   id: string;
@@ -54,6 +55,35 @@ interface UnifiedVideoProject {
 }
 
 const PROJECTS: Record<StudioProjectId, UnifiedVideoProject> = {
+  'clinica-36s': {
+    id: 'clinica-36s',
+    tabLabel: 'Clínicas 36s · Victor Dias',
+    metaLabel: '36 Segundos · 6 Cenas · 100% Autoral · Vertical 9:16',
+    title: CLINICA_VICTOR_REEL.title,
+    subtitle: CLINICA_VICTOR_REEL.subtitle,
+    durationSec: CLINICA_VICTOR_REEL.durationSec,
+    mp4Url: CLINICA_VICTOR_REEL.mp4Url,
+    downloadUrl: CLINICA_VICTOR_REEL.downloadUrl,
+    filename: CLINICA_VICTOR_REEL.filename,
+    sizeLabel: CLINICA_VICTOR_REEL.sizeLabel,
+    coverUrl: CLINICA_VICTOR_REEL.coverUrl,
+    coverDownloadUrl: CLINICA_VICTOR_REEL.coverDownloadUrl,
+    coverFilename: CLINICA_VICTOR_REEL.coverFilename,
+    defaultVoiceNotice: 'Voz oficial no MP4: Gemini Puck (PT-BR) sincronizada em 6 cenas · Sem direitos autorais',
+    scenes: CLINICA_VICTOR_REEL.scenes.map((s) => ({
+      id: s.id,
+      cueId: s.cueId,
+      index: s.index,
+      startSec: s.startSec,
+      endSec: s.endSec,
+      timeRange: s.timeRange,
+      stageTag: s.stageTag,
+      cameraLabel: s.cameraLabel,
+      onScreenText: s.onScreenText,
+      narrationText: s.narrationText,
+      imageUrl: s.imageUrl,
+    })),
+  },
   'reel-25s': {
     id: 'reel-25s',
     tabLabel: 'Vídeo 25s · Copia & Cola',
@@ -131,7 +161,7 @@ function formatSec(sec: number): string {
 }
 
 export function VideoStudioPage() {
-  const [selectedId, setSelectedId] = useState<StudioProjectId>('reel-25s');
+  const [selectedId, setSelectedId] = useState<StudioProjectId>('clinica-36s');
   const activeProject = PROJECTS[selectedId];
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -435,7 +465,7 @@ export function VideoStudioPage() {
             <div
               role="tablist"
               aria-label="Escolher vídeo do estúdio"
-              className="inline-flex p-1 rounded-xl bg-[#0d121d] border border-white/10 gap-1"
+              className="inline-flex flex-wrap p-1 rounded-xl bg-[#0d121d] border border-white/10 gap-1"
             >
               {(Object.keys(PROJECTS) as StudioProjectId[]).map((id) => {
                 const proj = PROJECTS[id];
@@ -653,8 +683,9 @@ export function VideoStudioPage() {
                     Voz Gemini Puck (PT-BR) Sincronizada
                   </div>
                   <p className="text-xs text-slate-400 leading-relaxed">
-                    A voz Puck já vem embutida no arquivo MP4 final em perfeita sincronia com as 5
-                    cenas. Você também pode isolar as 5 faixas abaixo.
+                    A voz Puck já vem embutida no arquivo MP4 final em perfeita sincronia com as{' '}
+                    {activeProject.scenes.length} cenas. Você também pode isolar as{' '}
+                    {activeProject.scenes.length} faixas abaixo.
                   </p>
                 </div>
 
@@ -707,7 +738,7 @@ export function VideoStudioPage() {
               <div className="px-4 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-bold text-white">
-                    5 Cenas Sincronizadas ({activeProject.durationSec}s)
+                    {activeProject.scenes.length} Cenas Sincronizadas ({activeProject.durationSec}s)
                   </h2>
                   <p className="text-xs text-slate-400">
                     Toque em qualquer cena para pular o vídeo e a narração para o ponto exato
@@ -806,8 +837,12 @@ export function VideoStudioPage() {
               />
             </div>
 
-            {/* 5-Scene Quick Preview Strip */}
-            <div className="mt-3 w-full max-w-[360px] sm:max-w-[400px] grid grid-cols-5 gap-2">
+            {/* Scene Quick Preview Strip */}
+            <div
+              className={`mt-3 w-full max-w-[360px] sm:max-w-[400px] grid gap-2 ${
+                activeProject.scenes.length === 6 ? 'grid-cols-6' : 'grid-cols-5'
+              }`}
+            >
               {activeProject.scenes.map((scene, idx) => {
                 const isActive = activeCueIndex === idx;
                 return (
@@ -845,8 +880,12 @@ export function VideoStudioPage() {
       <footer className="border-t border-white/10 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>Estúdio Reels 9:16 · Narração Gemini Puck sincronizada</p>
-          <div className="flex items-center gap-4">
-            <a href="/mentoria" className="text-emerald-300 hover:text-white transition-colors">
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="/servicos" className="text-emerald-300 hover:text-white transition-colors">
+              Victor Dias · Engenharia Web
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="/mentoria" className="text-slate-300 hover:text-white transition-colors">
               Código Zero Mentoria
             </a>
             <span aria-hidden="true">·</span>

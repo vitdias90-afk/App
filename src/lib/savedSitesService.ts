@@ -129,6 +129,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Rua Bartolomeu Correia Bueno, 107 · Cabelo | Make | Penteado',
   },
   {
+    id: 'builtin-dra-caroline-maira',
+    title: 'Consultório Dentistas — Dra. Caroline Maira',
+    path: '/dra-caroline-maira.html',
+    aliases: ['/dra-caroline-maira', '/caroline-maira', '/consultorio-caroline', '/consultorio-dentistas'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Site panorâmico de odontologia para Dra. Caroline Maira da Silva (CRO-RJ 49545) e Dra. Isabella (CRO-RJ 57429) com 9 tratamentos 3D interativos em 3 etapas, agendador rápido WhatsApp e mapas Guarus & Jockey.',
+    highlightNote: 'Domínio oficial: dra-caroline-maira.vercel.app · Guarus & Jockey',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
@@ -231,12 +242,12 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     id: 'builtin-servicos',
     title: 'Victor Dias · Portfólio & Bot',
     path: '/servicos',
-    aliases: ['/victor-dias', '/portfolio', '/studio'],
+    aliases: ['/victor-dias', '/victorcreator', '/portfolio', '/studio'],
     category: 'paineis',
     status: 'ativo',
     description:
       'Página de apresentação profissional de serviços de criação de sites, sistemas, automações e bots.',
-    highlightNote: 'Portfólio comercial para captação',
+    highlightNote: 'Domínio oficial: victorcreator.vercel.app',
   },
   {
     id: 'builtin-video',

@@ -147,6 +147,8 @@ const DEV_STUDIO_SLUGS = new Set([
   'servicos',
   'victor-dias',
   'victordias',
+  'victorcreator',
+  'victor-creator',
   'solucoes',
   'criacao-de-sites',
   'desenvolvedor',
@@ -364,7 +366,7 @@ function resolvePublicSlugFromLocation(): string | null {
   if (/(codigozero|segredodosdevs|mentoria)/.test(host)) {
     return 'mentoria';
   }
-  if (/(victordias|victor-dias|victordev|criacaodesites)/.test(host)) {
+  if (/(victorcreator|victor-creator|victordias|victor-dias|victordev|criacaodesites)/.test(host)) {
     return 'victor-dias';
   }
   if (/(doceflor|nanna|shana)/.test(host)) {

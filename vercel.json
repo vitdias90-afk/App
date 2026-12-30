@@ -6,6 +6,20 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(carolinemaira|caroline-maira|dracaroline|dra-caroline|consultoriodentistas|consultorio-dentistas|consultorio-caroline).*"
+        }
+      ],
+      "dest": "/dra-caroline-maira.html"
+    },
+    {
+      "src": "^/(dra-caroline-maira|dra-caroline|caroline-maira|dracarolinemaira|consultorio-caroline|consultorio-dentistas)/?$",
+      "dest": "/dra-caroline-maira.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(anakelly|anakellymartins|anakelly-martins|espacokelly|espaco-kelly|kellybeauty|kelly-beauty).*"
         }
       ],
@@ -86,7 +100,7 @@
       "has": [
         {
           "type": "host",
-          "value": ".*(victordias|victor-dias|victordev|criacaodesites).*"
+          "value": ".*(victorcreator|victor-creator|victordias|victor-dias|victordev|criacaodesites).*"
         }
       ],
       "dest": "/index-servicos.html"
@@ -112,7 +126,7 @@
       "dest": "/index-mentoria.html"
     },
     {
-      "src": "^/(servicos|victor-dias|victordias|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)/?$",
+      "src": "^/(servicos|victor-dias|victordias|victorcreator|victor-creator|solucoes|criacao-de-sites|desenvolvedor|dev|portfolio|agencia|automacao|studio)/?$",
       "dest": "/index-servicos.html"
     },
     {
@@ -181,7 +195,7 @@
       "has": [
         {
           "type": "host",
-          "value": ".*(victordias|victor-dias|victordev|criacaodesites).*"
+          "value": ".*(victorcreator|victor-creator|victordias|victor-dias|victordev|criacaodesites).*"
         }
       ],
       "dest": "/index-servicos.html"
@@ -225,6 +239,16 @@
         }
       ],
       "dest": "/index-noticias.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(carolinemaira|caroline-maira|dracaroline|dra-caroline|consultoriodentistas|consultorio-dentistas|consultorio-caroline).*"
+        }
+      ],
+      "dest": "/dra-caroline-maira.html"
     },
     {
       "src": "/(.*)",
