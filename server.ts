@@ -528,6 +528,12 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(larissa|larissapereira|larissa-pereira|larissa-academy|cilios-larissa)\/?$/.test(reqPath)) {
     return pickFile('larissa-pereira.html');
   }
+  if (/(anakelly|anakellymartins|anakelly-martins|espacokelly|espaco-kelly|kellybeauty|kelly-beauty)/.test(host)) {
+    return pickFile('anakelly-martins.html');
+  }
+  if (/^\/(anakelly|anakellymartins|anakelly-martins|espaco-kelly-beauty|espacokellybeauty|kellybeauty|kelly-beauty)\/?$/.test(reqPath)) {
+    return pickFile('anakelly-martins.html');
+  }
   if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
     return pickFile('index-noticias.html');
   }
@@ -1075,9 +1081,35 @@ async function startServer() {
   }
 
   app.get(
-    ['/larissa', '/larissapereira', '/larissa-pereira', '/larissa-academy', '/cilios-larissa'],
+    [
+      '/larissa',
+      '/larissapereira',
+      '/larissa-pereira',
+      '/larissa-academy',
+      '/cilios-larissa',
+    ],
     (_req: Request, res: Response) => {
       const target = path.resolve(publicDir, 'larissa-pereira.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
+  app.get(
+    [
+      '/anakelly',
+      '/anakellymartins',
+      '/anakelly-martins',
+      '/espaco-kelly-beauty',
+      '/espacokellybeauty',
+      '/kellybeauty',
+      '/kelly-beauty',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'anakelly-martins.html');
       if (fs.existsSync(target)) {
         res.sendFile(target);
         return;

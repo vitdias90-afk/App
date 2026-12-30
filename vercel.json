@@ -6,6 +6,20 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(anakelly|anakellymartins|anakelly-martins|espacokelly|espaco-kelly|kellybeauty|kelly-beauty).*"
+        }
+      ],
+      "dest": "/anakelly-martins.html"
+    },
+    {
+      "src": "^/(anakelly|anakellymartins|anakelly-martins|espaco-kelly-beauty|espacokellybeauty|kellybeauty|kelly-beauty)/?$",
+      "dest": "/anakelly-martins.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(larissapereira|larissa-pereira|larissacilios|larissacylios|cilioslarissa|cilios-larissa|larissaacademy|larissa-academy|studiolarissa).*"
         }
       ],
@@ -231,6 +245,16 @@
         }
       ],
       "dest": "/larissa-pereira.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(anakelly|anakellymartins|anakelly-martins|espacokelly|espaco-kelly|kellybeauty|kelly-beauty).*"
+        }
+      ],
+      "dest": "/anakelly-martins.html"
     },
     {
       "src": "/(.*)",

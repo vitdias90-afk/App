@@ -118,6 +118,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Rua Rosa Figueiredo, 26 · Avaré - SP',
   },
   {
+    id: 'builtin-anakelly-martins',
+    title: 'Anakelly Martins | Espaço Kelly Beauty',
+    path: '/anakelly-martins.html',
+    aliases: ['/anakelly-martins', '/anakellymartins', '/kelly-beauty', '/espaco-kelly-beauty'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Página panorâmica em Ouro Metálico e Obsidiana para Anakelly Martins (@espaco_kelly_beauty) com logotipo 3D em SVG, protocolos de Cabelo, Make e Penteado, selo de verificação, simulador WhatsApp e endereço.',
+    highlightNote: 'Rua Bartolomeu Correia Bueno, 107 · Cabelo | Make | Penteado',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
