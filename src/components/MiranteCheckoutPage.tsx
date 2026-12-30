@@ -66,6 +66,8 @@ interface MiranteCheckoutPageProps {
 type PaymentTab = 'pix' | 'card' | 'pagaleve' | 'boleto';
 type ShippingOption = 'pac' | 'sedex';
 
+const MIRANTE_MERCADOPAGO_URL = 'https://link.mercadopago.com.br/lojamirante';
+
 interface ConfirmedPaymentResult {
   orderCode: string;
   mpTransactionId: string;
@@ -340,6 +342,7 @@ export function MiranteCheckoutPage({
   const [secondsLeft, setSecondsLeft] = useState(15 * 60);
   const [copiedPix, setCopiedPix] = useState(false);
   const [copiedBoleto, setCopiedBoleto] = useState(false);
+  const [copiedAmount, setCopiedAmount] = useState(false);
 
   const [mpAutoConfigured, setMpAutoConfigured] = useState(false);
 
@@ -396,6 +399,15 @@ export function MiranteCheckoutPage({
   const totalBase = Number((netSubtotal + shippingCost).toFixed(2));
   const pixCashBonus = paymentTab === 'pix' ? Number((netSubtotal * 0.03).toFixed(2)) : 0;
   const finalPayableTotal = Math.max(0.01, Number((totalBase - pixCashBonus).toFixed(2)));
+  const hasCustomPixKey = Boolean(storeConfig?.pixKey?.trim());
+  const effectiveCardUrl =
+    storeConfig?.enabled !== false && /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
+      ? storeConfig!.cardPaymentUrl.trim()
+      : MIRANTE_MERCADOPAGO_URL;
+  const effectiveBoletoUrl =
+    storeConfig?.enabled !== false && /^https:\/\/.+/i.test(storeConfig?.boletoPaymentUrl?.trim() || '')
+      ? storeConfig!.boletoPaymentUrl.trim()
+      : MIRANTE_MERCADOPAGO_URL;
 
   const installmentPlans = useMemo(() => {
     return [1, 2, 3, 4, 5, 6, 10, 12].map((count) => {
@@ -511,14 +523,8 @@ export function MiranteCheckoutPage({
       }
     }
 
-    const configuredCardUrl =
-      storeConfig?.enabled !== false && /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
-        ? storeConfig!.cardPaymentUrl.trim()
-        : '';
-    const configuredBoletoUrl =
-      storeConfig?.enabled !== false && /^https:\/\/.+/i.test(storeConfig?.boletoPaymentUrl?.trim() || '')
-        ? storeConfig!.boletoPaymentUrl.trim()
-        : '';
+    const configuredCardUrl = effectiveCardUrl;
+    const configuredBoletoUrl = effectiveBoletoUrl;
     const useMpAutoCard = paymentTab === 'card' && mpAutoConfigured;
 
     const cardDigits = cardNumber.replace(/\D/g, '');
@@ -581,9 +587,10 @@ export function MiranteCheckoutPage({
       autoInitPoint?: string;
     }) => {
       const { orderCode, mpTransactionId, autoInitPoint } = params;
-      const pixKey = storeConfig?.pixKey?.trim() || 'pagamentos@lojamirante.com.br';
+      const customPixKey = storeConfig?.pixKey?.trim() || '';
+      const pixKey = customPixKey;
       const pixRecipient =
-        storeConfig?.pixHolder?.trim() || 'MIRANTE CONFECCOES LTDA · VIA MERCADO PAGO';
+        storeConfig?.pixHolder?.trim() || 'LOJA MIRANTE · VIA MERCADO PAGO';
 
       const amountToPay =
         paymentTab === 'card'
@@ -595,7 +602,7 @@ export function MiranteCheckoutPage({
             : totalBase;
 
       const pixPayload =
-        paymentTab === 'pix' || paymentTab === 'pagaleve'
+        customPixKey && (paymentTab === 'pix' || paymentTab === 'pagaleve')
           ? buildPixBrCode({
               pixKey,
               merchantName: 'MIRANTE MERCADO PAGO',
@@ -611,10 +618,10 @@ export function MiranteCheckoutPage({
 
       const externalPaymentUrl =
         paymentTab === 'card'
-          ? autoInitPoint || configuredCardUrl || undefined
+          ? autoInitPoint || configuredCardUrl
           : paymentTab === 'boleto'
-            ? configuredBoletoUrl || undefined
-            : undefined;
+            ? configuredBoletoUrl
+            : MIRANTE_MERCADOPAGO_URL;
 
       setSecondsLeft(15 * 60);
       setCardNumber('');
@@ -733,12 +740,15 @@ export function MiranteCheckoutPage({
     }, 850);
   };
 
-  const handleCopyText = async (text: string, kind: 'pix' | 'boleto') => {
+  const handleCopyText = async (text: string, kind: 'pix' | 'boleto' | 'amount') => {
     try {
       await navigator.clipboard.writeText(text);
       if (kind === 'pix') {
         setCopiedPix(true);
         window.setTimeout(() => setCopiedPix(false), 2400);
+      } else if (kind === 'amount') {
+        setCopiedAmount(true);
+        window.setTimeout(() => setCopiedAmount(false), 2400);
       } else {
         setCopiedBoleto(true);
         window.setTimeout(() => setCopiedBoleto(false), 2400);
@@ -835,11 +845,13 @@ export function MiranteCheckoutPage({
                     <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
                       {paymentResult.status === 'approved'
                         ? 'Pagamento aprovado pelo Mercado Pago!'
-                        : paymentResult.method === 'boleto'
-                          ? 'Boleto Mercado Pago gerado com sucesso'
-                          : paymentResult.method === 'pagaleve'
-                            ? 'Pague a 1ª parcela Pix (4x sem juros)'
-                            : 'Pague via Pix para liberar seu pedido'}
+                        : paymentResult.method === 'card'
+                          ? 'Finalize seu pagamento no Mercado Pago'
+                          : paymentResult.method === 'boleto'
+                            ? 'Boleto / Pagamento Mercado Pago'
+                            : paymentResult.method === 'pagaleve'
+                              ? 'Pague a 1ª parcela (4x sem juros) no Mercado Pago'
+                              : 'Finalize seu pagamento no Mercado Pago'}
                     </h1>
                     <p className="text-xs sm:text-sm text-slate-600">
                       {paymentResult.status === 'approved'
@@ -863,7 +875,62 @@ export function MiranteCheckoutPage({
               </div>
 
               {/* Method-Specific Action Panel */}
-              <div className="pt-6">
+              <div className="pt-6 space-y-5">
+                {paymentResult.status === 'pending_payment' && paymentResult.externalPaymentUrl && (
+                  <div className="bg-[#f0faff] border border-[#009ee3]/35 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1 text-xs text-slate-700">
+                      <MercadoPagoWordmark />
+                      <p className="font-bold text-sm text-slate-900 pt-1">
+                        Pague diretamente no Mercado Pago da Loja Mirante
+                      </p>
+                      <p>
+                        Informe o valor exato de{' '}
+                        <strong className="text-slate-900 tabular-nums">
+                          {formatCurrency(
+                            paymentResult.method === 'pagaleve'
+                              ? paymentResult.installmentValue
+                              : paymentResult.totalAmount,
+                          )}
+                        </strong>{' '}
+                        e envie o comprovante informando o pedido{' '}
+                        <strong className="font-mono text-slate-900">#{paymentResult.orderCode}</strong>.
+                      </p>
+                      {paymentResult.instructionsText && (
+                        <p className="text-slate-600 pt-0.5">{paymentResult.instructionsText}</p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                      <a
+                        href={paymentResult.externalPaymentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#009ee3] hover:bg-[#007eb5] text-white text-xs font-bold whitespace-nowrap transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        <span>Pagar no Mercado Pago</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopyText(
+                            (paymentResult.method === 'pagaleve'
+                              ? paymentResult.installmentValue
+                              : paymentResult.totalAmount
+                            )
+                              .toFixed(2)
+                              .replace('.', ','),
+                            'amount',
+                          )
+                        }
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold whitespace-nowrap cursor-pointer"
+                      >
+                        {copiedAmount ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>{copiedAmount ? 'Valor copiado!' : 'Copiar valor'}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {paymentResult.status === 'pending_payment' &&
                   (paymentResult.method === 'pix' || paymentResult.method === 'pagaleve') &&
                   paymentResult.pixPayload && (
@@ -928,34 +995,6 @@ export function MiranteCheckoutPage({
                           <li>3. Confirme os dados Mercado Pago e finalize com aprovação instantânea.</li>
                         </ol>
                       </div>
-                    </div>
-                  )}
-
-                {paymentResult.status === 'pending_payment' &&
-                  paymentResult.method === 'card' &&
-                  paymentResult.externalPaymentUrl && (
-                    <div className="space-y-4 bg-blue-50/70 border border-blue-200 rounded-xl p-5">
-                      <div className="space-y-1 text-xs text-slate-700">
-                        <p className="font-bold text-sm text-slate-900">
-                          Finalize seu pagamento no cartão pelo link seguro
-                        </p>
-                        <p>
-                          Clique no botão abaixo para pagar{' '}
-                          <strong>{formatCurrency(paymentResult.totalAmount)}</strong> no cartão.
-                        </p>
-                        {paymentResult.instructionsText && (
-                          <p className="text-slate-600 pt-1">{paymentResult.instructionsText}</p>
-                        )}
-                      </div>
-                      <a
-                        href={paymentResult.externalPaymentUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#009ee3] hover:bg-[#007eb5] text-white text-xs font-bold whitespace-nowrap"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        <span>Abrir Link de Pagamento no Cartão</span>
-                      </a>
                     </div>
                   )}
 
@@ -1481,33 +1520,30 @@ export function MiranteCheckoutPage({
                 {paymentTab === 'pix' && (
                   <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs text-slate-700">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-slate-900">Pagamento instantâneo via Pix Mercado Pago</span>
+                      <span className="font-bold text-slate-900">Pagamento via Pix no Mercado Pago</span>
                       <span className="font-bold text-emerald-700 tabular-nums">
                         {formatCurrency(finalPayableTotal)}
                       </span>
                     </div>
                     <p>
-                      Ao clicar em finalizar, o QR Code e o código Pix Copia e Cola do{' '}
-                      <strong>Mercado Pago</strong> serão gerados aqui mesmo na tela com{' '}
-                      <strong>3% de desconto extra no Pix</strong>.
+                      {hasCustomPixKey
+                        ? 'Ao finalizar, o QR Code Pix Copia e Cola e o link oficial Mercado Pago da Loja Mirante serão exibidos com 3% de desconto extra no Pix.'
+                        : 'Ao finalizar, exibiremos o botão direto para você pagar com segurança no link oficial Mercado Pago da Loja Mirante com 3% de desconto extra no Pix.'}
                     </p>
                   </div>
                 )}
 
-                {paymentTab === 'card' &&
-                  (mpAutoConfigured ||
-                    (storeConfig?.enabled !== false &&
-                      /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || ''))) && (
+                {paymentTab === 'card' && (mpAutoConfigured || Boolean(effectiveCardUrl)) && (
                     <div className="rounded-xl bg-blue-50/70 border border-blue-200 p-4 space-y-2 text-xs text-slate-700">
                       <p className="font-bold text-slate-900">
                         {mpAutoConfigured
                           ? 'Cartão de Crédito automático pelo Mercado Pago (até 12x)'
-                          : 'Pagamento no cartão via link externo seguro'}
+                          : 'Pagamento seguro no Mercado Pago — Loja Mirante'}
                       </p>
                       <p>
                         {mpAutoConfigured
                           ? 'Ao finalizar, abriremos automaticamente a tela segura do Mercado Pago com o valor exato do seu pedido para pagar no cartão.'
-                          : 'Ao finalizar o pedido, exibiremos o botão direto para você concluir o pagamento no cartão pelo link configurado da loja.'}
+                          : 'Ao finalizar o pedido, abriremos o botão direto para o link oficial do Mercado Pago da Loja Mirante (cartão, Pix ou saldo).'}
                       </p>
                       {storeConfig?.instructions?.trim() && (
                         <p className="text-slate-600">{storeConfig.instructions.trim()}</p>
@@ -1515,12 +1551,7 @@ export function MiranteCheckoutPage({
                     </div>
                   )}
 
-                {paymentTab === 'card' &&
-                  !mpAutoConfigured &&
-                  !(
-                    storeConfig?.enabled !== false &&
-                    /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
-                  ) && (
+                {paymentTab === 'card' && !mpAutoConfigured && !effectiveCardUrl && (
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="sm:col-span-2">
@@ -1676,17 +1707,12 @@ export function MiranteCheckoutPage({
                       <Lock className="w-4 h-4" />
                       <span>
                         {paymentTab === 'pix'
-                          ? `PAGAR ${formatCurrency(finalPayableTotal)} VIA PIX MERCADO PAGO`
+                          ? `PAGAR ${formatCurrency(finalPayableTotal)} NO MERCADO PAGO`
                           : paymentTab === 'card'
-                            ? mpAutoConfigured
-                              ? `PAGAR ${formatCurrency(totalBase)} NO CARTÃO (MERCADO PAGO)`
-                              : storeConfig?.enabled !== false &&
-                                /^https:\/\/.+/i.test(storeConfig?.cardPaymentUrl?.trim() || '')
-                                ? `GERAR LINK DE PAGAMENTO (${formatCurrency(totalBase)})`
-                                : `PAGAR ${selectedInstallmentPlan.count}X DE ${formatCurrency(selectedInstallmentPlan.each)} NO CARTÃO`
+                            ? `PAGAR ${formatCurrency(totalBase)} NO MERCADO PAGO`
                             : paymentTab === 'pagaleve'
-                              ? `GERAR 1ª PARCELA PIX (${formatCurrency(totalBase / 4)})`
-                              : `GERAR BOLETO (${formatCurrency(totalBase)})`}
+                              ? `PAGAR 1ª PARCELA (${formatCurrency(totalBase / 4)}) NO MERCADO PAGO`
+                              : `PAGAR ${formatCurrency(totalBase)} NO MERCADO PAGO`}
                       </span>
                     </>
                   )}
