@@ -522,6 +522,12 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(mirante|lojamirante|loja-mirante|camisetas|camiseta)\/?$/.test(reqPath)) {
     return pickFile('index-mirante.html');
   }
+  if (/(larissapereira|larissa-pereira|larissacilios|larissacylios|cilioslarissa|cilios-larissa|larissaacademy|larissa-academy|studiolarissa)/.test(host)) {
+    return pickFile('larissa-pereira.html');
+  }
+  if (/^\/(larissa|larissapereira|larissa-pereira|larissa-academy|cilios-larissa)\/?$/.test(reqPath)) {
+    return pickFile('larissa-pereira.html');
+  }
   if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
     return pickFile('index-noticias.html');
   }
@@ -1067,6 +1073,18 @@ async function startServer() {
   if (fs.existsSync(publicDir)) {
     app.use(express.static(publicDir));
   }
+
+  app.get(
+    ['/larissa', '/larissapereira', '/larissa-pereira', '/larissa-academy', '/cilios-larissa'],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'larissa-pereira.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({

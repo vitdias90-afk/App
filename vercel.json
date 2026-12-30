@@ -6,6 +6,20 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(larissapereira|larissa-pereira|larissacilios|larissacylios|cilioslarissa|cilios-larissa|larissaacademy|larissa-academy|studiolarissa).*"
+        }
+      ],
+      "dest": "/larissa-pereira.html"
+    },
+    {
+      "src": "^/(larissa|larissapereira|larissa-pereira|larissa-academy|cilios-larissa)/?$",
+      "dest": "/larissa-pereira.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(arrhenius|harmonizacao|psodonto|ps-odonto|odonto|dentista).*"
         }
       ],
@@ -207,6 +221,16 @@
         }
       ],
       "dest": "/index-psodonto.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(larissapereira|larissa-pereira|larissacilios|larissacylios|cilioslarissa|cilios-larissa|larissaacademy|larissa-academy|studiolarissa).*"
+        }
+      ],
+      "dest": "/larissa-pereira.html"
     },
     {
       "src": "/(.*)",

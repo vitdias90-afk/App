@@ -107,6 +107,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Tv. Princesa Isabel, 133 · Teixeira de Freitas - BA',
   },
   {
+    id: 'builtin-larissa-pereira',
+    title: 'Larissa Pereira | Cílios & Academy',
+    path: '/larissa-pereira.html',
+    aliases: ['/larissa-pereira', '/larissapereira', '/larissa'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Página panorâmica de luxo em Ouro Metálico e Obsidiana com logotipo 3D em SVG, protocolos passo a passo (Cílios, Capilar e Nail Design), selo de premiação Lash Super Rápida 2024, Mentoria VIP e simulador de agendamento WhatsApp 3D.',
+    highlightNote: 'Rua Rosa Figueiredo, 26 · Avaré - SP',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
