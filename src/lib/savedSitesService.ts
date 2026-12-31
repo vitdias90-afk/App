@@ -159,7 +159,7 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     status: 'ativo',
     description:
       'Plataforma original de leilões online de veículos com cadastro de arrematante em 3 etapas (PF/PJ, ViaCEP, envio de documentos), catálogo filtrável com calculadora de custos, sala de leilão ao vivo e calendário.',
-    highlightNote: 'Rota direta (/lanceprime) · Domínio planejado: lanceprime.vercel.app',
+    highlightNote: 'Rota direta (/lanceprime) · Domínio oficial: lanceprimeoficial.vercel.app',
   },
   {
     id: 'builtin-g4-store',

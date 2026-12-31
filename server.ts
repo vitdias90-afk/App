@@ -559,10 +559,10 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(celestial-studio|celestial|flavia|flavia-lash|flavialash|flaviasanguinete|flavia-designer|flaviadesigner)\/?$/.test(reqPath)) {
     return pickFile('flavia-designer.html');
   }
-  if (/(lanceprime|lance-prime)/.test(host)) {
+  if (/(lanceprime|lance-prime|lanceprimeleiloes|lanceprime-leiloes|leiloeslanceprime|grupolanceprime|lanceprimeoficial|lanceprimebrasil)/.test(host)) {
     return pickFile('lanceprime.html');
   }
-  if (/^\/(lanceprime|lance-prime|leilao|leiloes|cadastro-leilao)\/?$/.test(reqPath)) {
+  if (/^\/(lanceprime|lance-prime|lanceprimeleiloes|leilao|leiloes|cadastro-leilao)\/?$/.test(reqPath)) {
     return pickFile('lanceprime.html');
   }
   if (/(g4store|g4-store|lojag4|g4oficial)/.test(host)) {
@@ -1250,6 +1250,7 @@ async function startServer() {
     [
       '/lanceprime',
       '/lance-prime',
+      '/lanceprimeleiloes',
       '/leilao',
       '/leiloes',
       '/cadastro-leilao',

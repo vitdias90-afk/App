@@ -355,7 +355,7 @@ function resolvePublicSlugFromLocation(): string | null {
     window.location.replace('/flavia-designer.html');
     return 'flavia-designer';
   }
-  if (/(lanceprime|lance-prime)/.test(host)) {
+  if (/(lanceprime|lance-prime|lanceprimeleiloes|lanceprime-leiloes|leiloeslanceprime|grupolanceprime|lanceprimeoficial|lanceprimebrasil)/.test(host)) {
     window.location.replace('/lanceprime.html');
     return 'lanceprime';
   }

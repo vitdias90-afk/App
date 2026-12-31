@@ -20,13 +20,13 @@
       "has": [
         {
           "type": "host",
-          "value": ".*(lanceprime|lance-prime).*"
+          "value": ".*(lanceprime|lance-prime|lanceprimeleiloes|lanceprime-leiloes|leiloeslanceprime|grupolanceprime|lanceprimeoficial|lanceprimebrasil).*"
         }
       ],
       "dest": "/lanceprime.html"
     },
     {
-      "src": "^/(lanceprime|lance-prime|leilao|leiloes|cadastro-leilao)/?$",
+      "src": "^/(lanceprime|lance-prime|lanceprimeleiloes|leilao|leiloes|cadastro-leilao)/?$",
       "dest": "/lanceprime.html"
     },
     {
@@ -365,7 +365,7 @@
       "has": [
         {
           "type": "host",
-          "value": ".*(lanceprime|lance-prime).*"
+          "value": ".*(lanceprime|lance-prime|lanceprimeleiloes|lanceprime-leiloes|leiloeslanceprime|grupolanceprime|lanceprimeoficial|lanceprimebrasil).*"
         }
       ],
       "dest": "/lanceprime.html"
