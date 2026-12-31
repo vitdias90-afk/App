@@ -571,6 +571,12 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(g4-store|g4store|g4|loja-g4)\/?$/.test(reqPath)) {
     return pickFile('g4-store.html');
   }
+  if (/(vhmultimarcas|vh-multimarcas|lojavh|vhstore|vh-store|vhcampos|vh-campos|vhoficial|vh-oficial)/.test(host)) {
+    return pickFile('vh-multimarcas.html');
+  }
+  if (/^\/(vh-multimarcas|vhmultimarcas|vh|loja-vh)\/?$/.test(reqPath)) {
+    return pickFile('vh-multimarcas.html');
+  }
   if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
     return pickFile('index-noticias.html');
   }
@@ -1261,6 +1267,23 @@ async function startServer() {
     ],
     (_req: Request, res: Response) => {
       const target = path.resolve(publicDir, 'g4-store.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
+  app.get(
+    [
+      '/vh-multimarcas',
+      '/vhmultimarcas',
+      '/vh',
+      '/loja-vh',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'vh-multimarcas.html');
       if (fs.existsSync(target)) {
         res.sendFile(target);
         return;

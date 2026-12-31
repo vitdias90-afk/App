@@ -363,6 +363,10 @@ function resolvePublicSlugFromLocation(): string | null {
     window.location.replace('/g4-store.html');
     return 'g4-store';
   }
+  if (/(vhmultimarcas|vh-multimarcas|lojavh|vhstore|vh-store|vhcampos|vh-campos|vhoficial|vh-oficial)/.test(host)) {
+    window.location.replace('/vh-multimarcas.html');
+    return 'vh-multimarcas';
+  }
   if (/(arrhenius|harmonizacao|psodonto|ps-odonto|odonto|dentista)/.test(host)) {
     return 'dr-arrhenius-lima';
   }

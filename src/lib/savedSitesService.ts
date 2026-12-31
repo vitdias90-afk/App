@@ -173,6 +173,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Rua João França Barreto, Nº 210 · Pq. Eldorado · @g4.store_',
   },
   {
+    id: 'builtin-vh-multimarcas',
+    title: 'VH Multimarcas · Campos dos Goytacazes',
+    path: '/vh-multimarcas.html',
+    aliases: ['/vh-multimarcas', '/vhmultimarcas', '/vh', '/loja-vh'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Flagship Store em Preto Ônix e Dourado Metálico com entregas em todo o Brasil e 2 lojas físicas em Campos dos Goytacazes (Goytacazes: Av. Alair Ferreira Nº 150 e Tocos: Av. Miguel Rinald Nº 74).',
+    highlightNote: 'Campos dos Goytacazes - RJ · Goytacazes & Tocos · Entrega Brasil',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
