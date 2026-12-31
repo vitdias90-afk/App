@@ -184,6 +184,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Campos dos Goytacazes - RJ · Goytacazes & Tocos · Entrega Brasil',
   },
   {
+    id: 'builtin-vt-store',
+    title: 'VT STORE · Camisas de Time & Personalização',
+    path: '/vt-store.html',
+    aliases: ['/vt-store', '/vtstore', '/vt', '/loja-vt'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Flagship Store em Preto Ônix e Dourado Metálico para VT STORE (Cabo Frio - RJ) com 9 mantos a R$ 75,00 (P ao GG), personalização de nome e número na hora, 5% OFF no Pix e envios para todo o Brasil.',
+    highlightNote: 'Cabo Frio - RJ · Personalização na Hora · WhatsApp (22) 99742-8140',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',

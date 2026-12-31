@@ -577,6 +577,12 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(vh-multimarcas|vhmultimarcas|vh|loja-vh)\/?$/.test(reqPath)) {
     return pickFile('vh-multimarcas.html');
   }
+  if (/(vtstore|vt-store|lojavtstore|lojavt|vtstorecabofrio|vtstoreoficial)/.test(host)) {
+    return pickFile('vt-store.html');
+  }
+  if (/^\/(vt-store|vtstore|vt|loja-vt|lojavtstore|lojavt)\/?$/.test(reqPath)) {
+    return pickFile('vt-store.html');
+  }
   if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
     return pickFile('index-noticias.html');
   }
@@ -1284,6 +1290,25 @@ async function startServer() {
     ],
     (_req: Request, res: Response) => {
       const target = path.resolve(publicDir, 'vh-multimarcas.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
+  app.get(
+    [
+      '/vt-store',
+      '/vtstore',
+      '/vt',
+      '/loja-vt',
+      '/lojavtstore',
+      '/lojavt',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'vt-store.html');
       if (fs.existsSync(target)) {
         res.sendFile(target);
         return;

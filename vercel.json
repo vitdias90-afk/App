@@ -62,6 +62,20 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(vtstore|vt-store|lojavtstore|lojavt|vtstorecabofrio|vtstoreoficial).*"
+        }
+      ],
+      "dest": "/vt-store.html"
+    },
+    {
+      "src": "^/(vt-store|vtstore|vt|loja-vt|lojavtstore|lojavt)/?$",
+      "dest": "/vt-store.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(carolinemaira|caroline-maira|dracaroline|dra-caroline|consultoriodentistas|consultorio-dentistas|consultorio-caroline).*"
         }
       ],
@@ -375,6 +389,16 @@
         }
       ],
       "dest": "/vh-multimarcas.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(vtstore|vt-store|lojavtstore|lojavt|vtstorecabofrio|vtstoreoficial).*"
+        }
+      ],
+      "dest": "/vt-store.html"
     },
     {
       "src": "/(.*)",

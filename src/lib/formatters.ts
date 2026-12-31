@@ -103,6 +103,12 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   vhmultimarcas: 'https://vhmultimarcas.vercel.app',
   vh: 'https://vhmultimarcas.vercel.app',
   'loja-vh': 'https://vhmultimarcas.vercel.app',
+  'vt-store': 'https://lojavtstore.vercel.app',
+  vtstore: 'https://lojavtstore.vercel.app',
+  vt: 'https://lojavtstore.vercel.app',
+  'loja-vt': 'https://lojavtstore.vercel.app',
+  lojavtstore: 'https://lojavtstore.vercel.app',
+  lojavt: 'https://lojavtstore.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 

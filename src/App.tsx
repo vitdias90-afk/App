@@ -367,6 +367,10 @@ function resolvePublicSlugFromLocation(): string | null {
     window.location.replace('/vh-multimarcas.html');
     return 'vh-multimarcas';
   }
+  if (/(vtstore|vt-store|lojavtstore|lojavt|vtstorecabofrio|vtstoreoficial)/.test(host)) {
+    window.location.replace('/vt-store.html');
+    return 'vt-store';
+  }
   if (/(arrhenius|harmonizacao|psodonto|ps-odonto|odonto|dentista)/.test(host)) {
     return 'dr-arrhenius-lima';
   }
