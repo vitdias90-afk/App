@@ -355,6 +355,14 @@ function resolvePublicSlugFromLocation(): string | null {
     window.location.replace('/flavia-designer.html');
     return 'flavia-designer';
   }
+  if (/(lanceprime|lance-prime)/.test(host)) {
+    window.location.replace('/lanceprime.html');
+    return 'lanceprime';
+  }
+  if (/(g4store|g4-store|lojag4|g4oficial)/.test(host)) {
+    window.location.replace('/g4-store.html');
+    return 'g4-store';
+  }
   if (/(arrhenius|harmonizacao|psodonto|ps-odonto|odonto|dentista)/.test(host)) {
     return 'dr-arrhenius-lima';
   }

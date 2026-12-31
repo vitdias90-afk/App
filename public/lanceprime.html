@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LancePrime — Leilões de Veículos Online e Cadastro de Arrematantes</title>
+  <meta name="google" content="notranslate" />
+  <meta name="description" content="Plataforma online de leilões de veículos com cadastro rápido de arrematantes (PF e PJ), consulta de lotes com laudo, calculadora de custos e sala de pregão ao vivo." />
+  <meta name="theme-color" content="#0A1628" />
+
+  <!-- Favicon (Original Geometric Gavel/Shield) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1628'/%3E%3Cpath d='M16 44h32v4H16z' fill='%23F59E0B'/%3E%3Cpath d='M22 22l12-10 10 12-12 10z' fill='%233B82F6'/%3E%3Cpath d='M33 27l13 13-3 3-13-13z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- OpenGraph -->
+  <link rel="canonical" href="https://lanceprime.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="LancePrime Leilões" />
+  <meta property="og:title" content="LancePrime — Leilões de Veículos Online" />
+  <meta property="og:description" content="Cadastre-se grátis como arrematante (PF ou PJ), consulte lotes com laudo e dispute veículos ao vivo com transparência." />
+  <meta property="og:image" content="/og-lanceprime.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/og-lanceprime.jpg" />
+
+  <!-- Fonts: Barlow (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Tabular Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07101E',
+              900: '#0A1628',
+              800: '#132642',
+              700: '#1E3A5F',
+            },
+            cobalt: {
+              600: '#1D4ED8',
+              700: '#1E40AF',
+              50: '#EFF6FF',
+            },
+            amberbid: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              50: '#FFFBEB',
+            },
+            canvas: '#F4F6F9',
+          },
+          fontFamily: {
+            display: ['"Barlow"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F4F6F9;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Barlow', system-ui, sans-serif;
+    }
+    .text-balance {
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .lot-card {
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -12px rgba(10, 22, 40, 0.14);
+    }
+    .lot-card img {
+      transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lot-card:hover img {
+      transform: scale(1.03);
+    }
+    .drawer-panel {
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop {
+      transition: opacity 180ms ease;
+    }
+    .progress-bar-fill {
+      transition: transform 180ms linear;
+      transform-origin: left center;
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #1D4ED8;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* Custom subtle scrollbar */
+    .feed-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .feed-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .feed-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slate-900 overflow-x-hidden">
+
+  <!-- ================= TOP BAR (STRICT 3-ZONE CONTRACT) ================= -->
+  <header class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+      <!-- Zone 1: Single-line Brand Wordmark -->
+      <a href="#inicio" class="font-display text-2xl font-extrabold tracking-tight text-navy-900 whitespace-nowrap shrink-0 focus-ring rounded">
+        LancePrime
+      </a>
+
+      <!-- Zone 2: 5 concise single-line text links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Navegação principal">
+        <a href="#veiculos" class="hover:text-navy-900 hover:underline underline-offset-8 decoration-cobalt-600 decoration-2 transition-colors whitespace-nowrap shrink-0 focus-ring rounded">Veículos</a>
+        <a href="#ao-vivo" class="hover:text-navy-900 hover:underline underline-offset-8 decoration-cobalt-600 decoration-2 transition-colors whitespace-nowrap shrink-0 focus-ring rounded">Ao vivo</a>
+        <a href="#cadastro" class="hover:text-navy-900 hover:underline underline-offset-8 decoration-cobalt-600 decoration-2 transition-colors whitespace-nowrap shrink-0 focus-ring rounded">Cadastro</a>
+        <a href="#como-funciona" class="hover:text-navy-900 hover:underline underline-offset-8 decoration-cobalt-600 decoration-2 transition-colors whitespace-nowrap shrink-0 focus-ring rounded">Como funciona</a>
+        <a href="#calendario" class="hover:text-navy-900 hover:underline underline-offset-8 decoration-cobalt-600 decoration-2 transition-colors whitespace-nowrap shrink-0 focus-ring rounded">Calendário</a>
+      </nav>
+
+      <!-- Zone 3: 1 Primary Action -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="header-cta-btn"
+          type="button"
+          onclick="handleHeaderAction()"
+          class="bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-ring cursor-pointer"
+        >
+          Criar conta
+        </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileNav()"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="md:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-lg focus-ring cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-nav" class="hidden md:hidden bg-white border-b border-slate-200 shadow-lg">
+      <nav class="px-4 py-3 flex flex-col gap-1 text-sm font-medium text-slate-700" aria-label="Menu móvel">
+        <a href="#veiculos" onclick="closeMobileNav()" class="py-2.5 px-2 rounded-md hover:bg-slate-50">Veículos</a>
+        <a href="#ao-vivo" onclick="closeMobileNav()" class="py-2.5 px-2 rounded-md hover:bg-slate-50">Leilão ao vivo</a>
+        <a href="#cadastro" onclick="closeMobileNav()" class="py-2.5 px-2 rounded-md hover:bg-slate-50">Cadastro</a>
+        <a href="#como-funciona" onclick="closeMobileNav()" class="py-2.5 px-2 rounded-md hover:bg-slate-50">Como funciona</a>
+        <a href="#calendario" onclick="closeMobileNav()" class="py-2.5 px-2 rounded-md hover:bg-slate-50">Calendário</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="inicio" class="relative bg-navy-900 text-white overflow-hidden">
+      <img
+        src="/assets/lanceprime/hero-yard.jpg"
+        alt="Pátio moderno de veículos do leilão LancePrime ao entardecer"
+        referrerPolicy="no-referrer"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+        onerror="this.style.display='none'"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, rgba(7,16,30,0.94) 0%, rgba(10,22,40,0.82) 50%, rgba(10,22,40,0.44) 100%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="text-sm font-medium text-amberbid-400 mb-3">
+            Leilões automotivos · Pessoa Física e Jurídica · Todo o Brasil
+          </p>
+          <h1 class="font-display font-bold text-white leading-[1.06] tracking-tight text-balance" style="font-size: clamp(2.25rem, 4.4vw, 3.75rem);">
+            Compre veículos em leilão com cadastro simples e disputa ao vivo
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+            Acesse lotes de automóveis, SUVs, picapes e motocicletas com histórico verificado, cálculo transparente de taxas e pregão digital auditado em tempo real.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#cadastro"
+              class="bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-ring"
+            >
+              Fazer cadastro gratuito
+            </a>
+            <a
+              href="#veiculos"
+              class="text-white hover:text-amberbid-400 font-semibold text-sm sm:text-base px-2 py-3 underline underline-offset-8 decoration-white/40 hover:decoration-amberbid-400 transition-colors whitespace-nowrap shrink-0 focus-ring"
+            >
+              Explorar lotes disponíveis
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FULL-WIDTH 4-COLUMN METRIC STRIP ================= -->
+    <section class="bg-white border-b border-slate-200" aria-label="Indicadores da plataforma">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <div class="py-6 pr-4 lg:pr-8">
+            <p class="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">1.420+</p>
+            <p class="text-sm text-slate-600 mt-1">Lotes ativos no catálogo</p>
+          </div>
+          <div class="py-6 pl-4 lg:px-8">
+            <p class="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">26</p>
+            <p class="text-sm text-slate-600 mt-1">Pátios de retirada no país</p>
+          </div>
+          <div class="py-6 pr-4 lg:px-8">
+            <p class="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">5%</p>
+            <p class="text-sm text-slate-600 mt-1">Comissão padrão transparente</p>
+          </div>
+          <div class="py-6 pl-4 lg:pl-8">
+            <p class="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">24h</p>
+            <p class="text-sm text-slate-600 mt-1">Confirmação via Pix ou TED</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REGISTRATION FLOW (CORE /doRegistration EQUIVALENT) ================= -->
+    <section id="cadastro" class="py-16 lg:py-20 bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Guidance & Clear Checklist -->
+          <div class="lg:col-span-4 space-y-6">
+            <div>
+              <p class="text-sm font-semibold text-cobalt-600 mb-2">Habilitação de arrematante</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 leading-tight text-balance">
+                Crie sua conta e libere seus lances em minutos
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                O cadastro gratuito funciona para compradores particulares (Pessoa Física) e revendedores ou frotas (Pessoa Jurídica), seguindo o padrão documental dos leilões oficiais.
+              </p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 space-y-4">
+              <div>
+                <p class="text-sm font-semibold text-navy-900">01. Identificação e tipo de conta</p>
+                <p class="text-sm text-slate-600 mt-0.5">Validação imediata de CPF ou CNPJ com máscara automática.</p>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-navy-900">02. Endereço e credenciais</p>
+                <p class="text-sm text-slate-600 mt-0.5">Busca automática pelo CEP e definição de senha segura.</p>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-navy-900">03. Envio de documentos e aceite</p>
+                <p class="text-sm text-slate-600 mt-0.5">Anexe CNH/RG ou contrato social localmente para simulação completa.</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+              Ambiente demonstrativo: seus dados ficam salvos apenas no navegador (<span class="font-mono">localStorage</span>) e nenhum documento é enviado para servidores externos.
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Multi-Step Registration Form -->
+          <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <!-- Step Bar -->
+            <div id="reg-stepper" class="flex items-center justify-between gap-2 pb-6 mb-6 border-b border-slate-200 overflow-x-auto" aria-label="Etapas do cadastro">
+              <button type="button" data-step-btn="1" onclick="goToRegStep(1)" class="flex items-center gap-2 text-sm font-semibold text-cobalt-600 whitespace-nowrap shrink-0 cursor-pointer focus-ring rounded">
+                <span class="font-mono text-xs w-6 h-6 rounded-full bg-cobalt-600 text-white flex items-center justify-center">1</span>
+                <span>Dados iniciais</span>
+              </button>
+              <span class="h-px flex-1 bg-slate-200 min-w-[20px]" aria-hidden="true"></span>
+              <button type="button" data-step-btn="2" onclick="goToRegStep(2)" class="flex items-center gap-2 text-sm font-medium text-slate-500 whitespace-nowrap shrink-0 cursor-pointer focus-ring rounded">
+                <span class="font-mono text-xs w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">2</span>
+                <span>Endereço e acesso</span>
+              </button>
+              <span class="h-px flex-1 bg-slate-200 min-w-[20px]" aria-hidden="true"></span>
+              <button type="button" data-step-btn="3" onclick="goToRegStep(3)" class="flex items-center gap-2 text-sm font-medium text-slate-500 whitespace-nowrap shrink-0 cursor-pointer focus-ring rounded">
+                <span class="font-mono text-xs w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">3</span>
+                <span>Documentos e termos</span>
+              </button>
+            </div>
+
+            <!-- Form -->
+            <form id="registration-form" novalidate onsubmit="submitRegistration(event)">
+              <!-- STEP 1: Account Type & Personal / Company Data -->
+              <div id="reg-step-1" class="space-y-5">
+                <div>
+                  <label class="block text-sm font-semibold text-navy-900 mb-2">Tipo de conta</label>
+                  <div class="inline-flex p-1 bg-slate-100 rounded-lg gap-1" role="radiogroup" aria-label="Tipo de conta">
+                    <button
+                      type="button"
+                      id="btn-pf"
+                      onclick="setAccountType('PF')"
+                      class="px-4 py-2 text-sm font-semibold rounded-md bg-white text-navy-900 shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                    >
+                      Pessoa Física (CPF)
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-pj"
+                      onclick="setAccountType('PJ')"
+                      class="px-4 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                    >
+                      Pessoa Jurídica (CNPJ)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2">
+                    <label for="reg-name" id="label-reg-name" class="block text-sm font-medium text-slate-700 mb-1.5">Nome completo *</label>
+                    <input
+                      id="reg-name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Ex.: Ricardo Almeida Silva"
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="reg-doc" id="label-reg-doc" class="block text-sm font-medium text-slate-700 mb-1.5">CPF *</label>
+                    <input
+                      id="reg-doc"
+                      type="text"
+                      inputmode="numeric"
+                      required
+                      placeholder="000.000.000-00"
+                      oninput="handleDocInput(this)"
+                      class="w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="reg-birth" id="label-reg-birth" class="block text-sm font-medium text-slate-700 mb-1.5">Data de nascimento *</label>
+                    <input
+                      id="reg-birth"
+                      type="date"
+                      required
+                      class="w-full h-11 px-3.5 text-sm tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div id="pj-extra-field" class="hidden sm:col-span-2">
+                    <label for="reg-company-ie" class="block text-sm font-medium text-slate-700 mb-1.5">Inscrição Estadual (opcional / isento)</label>
+                    <input
+                      id="reg-company-ie"
+                      type="text"
+                      placeholder="Digite o número ou ISENTO"
+                      class="w-full h-11 px-3.5 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="reg-email" class="block text-sm font-medium text-slate-700 mb-1.5">E-mail principal *</label>
+                    <input
+                      id="reg-email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="voce@exemplo.com.br"
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="reg-phone" class="block text-sm font-medium text-slate-700 mb-1.5">Celular / WhatsApp *</label>
+                    <input
+                      id="reg-phone"
+                      type="tel"
+                      inputmode="tel"
+                      required
+                      placeholder="(11) 99999-9999"
+                      oninput="handlePhoneInput(this)"
+                      class="w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="reg-interest" class="block text-sm font-medium text-slate-700 mb-1.5">Principal interesse nos leilões</label>
+                  <select
+                    id="reg-interest"
+                    class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                  >
+                    <option value="uso-proprio">Veículo para uso próprio ou família</option>
+                    <option value="revenda">Compra para revenda / loja multimarcas</option>
+                    <option value="frota">Renovação de frota empresarial</option>
+                    <option value="motos">Motocicletas e mobilidade urbana</option>
+                  </select>
+                </div>
+
+                <p id="reg-error-1" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5" role="alert"></p>
+
+                <div class="pt-2 flex justify-end">
+                  <button
+                    type="button"
+                    onclick="nextRegStep(1)"
+                    class="bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                  >
+                    Continuar para endereço
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2: Address & Password -->
+              <div id="reg-step-2" class="hidden space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+                  <div class="sm:col-span-2">
+                    <label for="reg-cep" class="block text-sm font-medium text-slate-700 mb-1.5">CEP *</label>
+                    <div class="relative">
+                      <input
+                        id="reg-cep"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="9"
+                        placeholder="00000-000"
+                        oninput="handleCepInput(this)"
+                        class="w-full h-11 px-3.5 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                      />
+                    </div>
+                    <p id="cep-status" class="text-xs text-slate-500 mt-1">Preenchimento automático via CEP</p>
+                  </div>
+
+                  <div class="sm:col-span-3">
+                    <label for="reg-street" class="block text-sm font-medium text-slate-700 mb-1.5">Logradouro *</label>
+                    <input
+                      id="reg-street"
+                      type="text"
+                      placeholder="Rua, Avenida..."
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-1">
+                    <label for="reg-number" class="block text-sm font-medium text-slate-700 mb-1.5">Número *</label>
+                    <input
+                      id="reg-number"
+                      type="text"
+                      placeholder="123"
+                      class="w-full h-11 px-3.5 text-sm tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label for="reg-district" class="block text-sm font-medium text-slate-700 mb-1.5">Bairro *</label>
+                    <input
+                      id="reg-district"
+                      type="text"
+                      placeholder="Centro"
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-3">
+                    <label for="reg-city" class="block text-sm font-medium text-slate-700 mb-1.5">Cidade *</label>
+                    <input
+                      id="reg-city"
+                      type="text"
+                      placeholder="São Paulo"
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-1">
+                    <label for="reg-uf" class="block text-sm font-medium text-slate-700 mb-1.5">UF *</label>
+                    <select
+                      id="reg-uf"
+                      class="w-full h-11 px-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    >
+                      <option value="">--</option>
+                      <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option>
+                      <option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option>
+                      <option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                      <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option>
+                      <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option>
+                      <option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                      <option value="SP" selected>SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="reg-password" class="block text-sm font-medium text-slate-700 mb-1.5">Criar senha de acesso *</label>
+                    <input
+                      id="reg-password"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="Mínimo 8 caracteres"
+                      oninput="updatePasswordStrength(this.value)"
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                    <div class="mt-2 flex items-center gap-2">
+                      <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="pwd-strength-bar" class="h-full bg-slate-400 progress-bar-fill" style="transform: scaleX(0);"></div>
+                      </div>
+                      <span id="pwd-strength-label" class="text-xs font-medium text-slate-500">Digite a senha</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="reg-password-confirm" class="block text-sm font-medium text-slate-700 mb-1.5">Confirmar senha *</label>
+                    <input
+                      id="reg-password-confirm"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="Repita a senha"
+                      class="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:border-cobalt-600"
+                    />
+                  </div>
+                </div>
+
+                <p id="reg-error-2" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5" role="alert"></p>
+
+                <div class="pt-2 flex items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onclick="goToRegStep(1)"
+                    class="text-slate-600 hover:text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer focus-ring"
+                  >
+                    Voltar
+                  </button>
+                  <button
+                    type="button"
+                    onclick="nextRegStep(2)"
+                    class="bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                  >
+                    Continuar para documentos
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3: Document Upload & Terms -->
+              <div id="reg-step-3" class="hidden space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="block border border-dashed border-slate-300 hover:border-cobalt-600 rounded-lg p-5 text-center cursor-pointer transition-colors bg-slate-50/70">
+                    <input id="doc-front-input" type="file" accept="image/*,.pdf" class="sr-only" onchange="handleDocFile(this, 'front')" />
+                    <span class="block text-sm font-semibold text-navy-900" id="doc-front-title">Documento com foto (Frente)</span>
+                    <span class="block text-xs text-slate-500 mt-1" id="doc-front-desc">CNH, RG ou Contrato Social · JPG, PNG ou PDF</span>
+                    <span id="doc-front-preview" class="hidden mt-3 text-xs font-medium text-emerald-700 block"></span>
+                  </label>
+
+                  <label class="block border border-dashed border-slate-300 hover:border-cobalt-600 rounded-lg p-5 text-center cursor-pointer transition-colors bg-slate-50/70">
+                    <input id="doc-address-input" type="file" accept="image/*,.pdf" class="sr-only" onchange="handleDocFile(this, 'address')" />
+                    <span class="block text-sm font-semibold text-navy-900" id="doc-address-title">Comprovante de residência</span>
+                    <span class="block text-xs text-slate-500 mt-1" id="doc-address-desc">Conta de consumo dos últimos 90 dias (opcional no teste)</span>
+                    <span id="doc-address-preview" class="hidden mt-3 text-xs font-medium text-emerald-700 block"></span>
+                  </label>
+                </div>
+
+                <div class="space-y-3 pt-3 border-t border-slate-200">
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input id="term-rules" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                    <span class="text-sm text-slate-700 leading-snug">
+                      Li e concordo com os <strong>Termos de Uso</strong> e o <strong>Regulamento Geral de Leilões</strong>, incluindo a comissão padrão de 5% e taxa administrativa sobre lotes arrematados.
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input id="term-truth" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                    <span class="text-sm text-slate-700 leading-snug">
+                      Declaro que os dados fornecidos são verdadeiros e compreendo que este portal opera em ambiente demonstrativo local.
+                    </span>
+                  </label>
+                </div>
+
+                <p id="reg-error-3" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5" role="alert"></p>
+
+                <div class="pt-2 flex items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onclick="goToRegStep(2)"
+                    class="text-slate-600 hover:text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer focus-ring"
+                  >
+                    Voltar
+                  </button>
+                  <button
+                    type="submit"
+                    class="bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                  >
+                    Concluir cadastro e habilitar
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Confirmation View (Step 4) -->
+            <div id="reg-success" class="hidden py-4 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                <div>
+                  <p class="text-sm font-semibold text-emerald-700">Conta habilitada com sucesso</p>
+                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1" id="success-user-name">Bem-vindo</h3>
+                </div>
+                <div class="sm:text-right">
+                  <p class="text-xs text-slate-500">Número de habilitação</p>
+                  <p class="font-mono text-xl font-bold text-cobalt-600 tabular-nums" id="success-bidder-id">LP-2026-0000</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div>
+                  <p class="text-xs text-slate-500">Perfil</p>
+                  <p class="font-semibold text-navy-900 mt-0.5" id="success-type">Pessoa Física</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Documento</p>
+                  <p class="font-mono font-semibold text-navy-900 tabular-nums mt-0.5" id="success-doc">—</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Cidade / UF</p>
+                  <p class="font-semibold text-navy-900 mt-0.5" id="success-city">—</p>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
+                <a
+                  href="#ao-vivo"
+                  class="bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-ring"
+                >
+                  Entrar no pregão ao vivo
+                </a>
+                <button
+                  type="button"
+                  onclick="openAccountDrawer()"
+                  class="border border-slate-300 hover:bg-slate-50 text-navy-900 text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                >
+                  Abrir Minha Conta
+                </button>
+                <button
+                  type="button"
+                  onclick="resetRegistration()"
+                  class="text-sm text-slate-500 hover:text-navy-900 font-medium px-3 py-2 cursor-pointer focus-ring"
+                >
+                  Editar dados
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VEHICLE CATALOG ================= -->
+    <section id="veiculos" class="py-16 lg:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <p class="text-sm font-semibold text-cobalt-600 mb-2">Catálogo verificado</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 leading-tight text-balance">
+              Lotes em destaque abertos para disputa
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">
+            Selecione um lote para abrir a ficha técnica completa, calcular comissão e taxas ou entrar direto no pregão.
+          </p>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200">
+          <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto" role="tablist" aria-label="Filtrar por categoria">
+            <button type="button" data-filter="todos" onclick="setCategoryFilter('todos')" class="filter-tab px-3.5 py-1.5 text-sm font-semibold rounded-md bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-ring">Todos</button>
+            <button type="button" data-filter="SUV" onclick="setCategoryFilter('SUV')" class="filter-tab px-3.5 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer focus-ring">SUVs</button>
+            <button type="button" data-filter="Sedan" onclick="setCategoryFilter('Sedan')" class="filter-tab px-3.5 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer focus-ring">Sedans</button>
+            <button type="button" data-filter="Picape" onclick="setCategoryFilter('Picape')" class="filter-tab px-3.5 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer focus-ring">Picapes</button>
+            <button type="button" data-filter="Hatch" onclick="setCategoryFilter('Hatch')" class="filter-tab px-3.5 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer focus-ring">Hatches</button>
+            <button type="button" data-filter="Moto" onclick="setCategoryFilter('Moto')" class="filter-tab px-3.5 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer focus-ring">Motos</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="catalog-search"
+                type="search"
+                oninput="renderCatalog()"
+                placeholder="Buscar lote, modelo ou pátio"
+                class="w-full sm:w-64 h-10 pl-9 pr-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600"
+              />
+            </div>
+            <select
+              id="catalog-sort"
+              onchange="renderCatalog()"
+              aria-label="Ordenar lotes"
+              class="h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600"
+            >
+              <option value="ending">Encerra primeiro</option>
+              <option value="price-asc">Menor lance</option>
+              <option value="price-desc">Maior lance</option>
+              <option value="year-desc">Ano mais novo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Uniform 3-Column Lot Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+        <div id="catalog-empty" class="hidden py-14 text-center text-slate-500">
+          <p class="text-base font-medium text-navy-900">Nenhum lote encontrado para este filtro.</p>
+          <button type="button" onclick="clearCatalogFilters()" class="mt-3 text-sm font-semibold text-cobalt-600 hover:underline cursor-pointer">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE AUCTION ROOM ================= -->
+    <section id="ao-vivo" class="py-16 lg:py-20 bg-navy-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-sm font-medium text-amberbid-400 mb-2">Pregão digital simulado · Tempo real</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight text-balance">
+              Sala de leilão ao vivo
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="sound-toggle-btn"
+              onclick="toggleAuctionSound()"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-white/20 text-slate-200 hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+            >
+              Som: desligado
+            </button>
+            <button
+              type="button"
+              onclick="resetLiveHammer()"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-white/20 text-slate-200 hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+            >
+              Reiniciar rodada
+            </button>
+          </div>
+        </div>
+
+        <!-- Lot Queue Strip -->
+        <div id="live-queue" class="flex items-center gap-2 pb-6 mb-6 border-b border-white/15 overflow-x-auto" aria-label="Fila de lotes ao vivo"></div>
+
+        <!-- 2-Column Live Cockpit -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Lot Stage -->
+          <div class="lg:col-span-7 flex flex-col bg-navy-800 rounded-xl border border-white/10 overflow-hidden">
+            <div class="relative aspect-[4/3] sm:aspect-[16/10] bg-navy-950 overflow-hidden">
+              <img id="live-img" src="/assets/lanceprime/lot-suv.jpg" alt="Lote atual no pregão ao vivo" referrerPolicy="no-referrer" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" aria-hidden="true"></div>
+              <div class="absolute bottom-0 inset-x-0 p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <p id="live-lot-meta" class="text-xs font-medium text-slate-300">Lote 4082 · São Paulo/SP</p>
+                  <h3 id="live-lot-title" class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">—</h3>
+                </div>
+                <div class="sm:text-right">
+                  <p id="live-stage-label" class="text-xs font-semibold text-amberbid-400">Aberto para lances</p>
+                  <p id="live-countdown" class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums">15s</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hammer Progress Bar -->
+            <div class="h-1.5 bg-navy-950 w-full overflow-hidden">
+              <div id="live-timer-bar" class="h-full bg-amberbid-400 progress-bar-fill" style="transform: scaleX(1);"></div>
+            </div>
+
+            <div class="p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+              <div>
+                <p class="text-xs text-slate-400">Ano / Modelo</p>
+                <p id="live-spec-year" class="font-semibold text-white tabular-nums mt-0.5">—</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Quilometragem</p>
+                <p id="live-spec-km" class="font-semibold text-white tabular-nums mt-0.5">—</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Classificação</p>
+                <p id="live-spec-damage" class="font-semibold text-white mt-0.5">—</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Tabela FIPE ref.</p>
+                <p id="live-spec-fipe" class="font-mono font-semibold text-white tabular-nums mt-0.5">—</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Bidding Panel & History -->
+          <div class="lg:col-span-5 flex flex-col bg-white text-slate-900 rounded-xl p-6 border border-slate-200">
+            <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
+              <div>
+                <p class="text-xs font-medium text-slate-500">Lance atual</p>
+                <p id="live-current-bid" class="font-mono text-3xl sm:text-4xl font-bold text-navy-900 tabular-nums mt-0.5">R$ 0</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-medium text-slate-500">Maior oferta</p>
+                <p id="live-leader" class="text-sm font-semibold text-cobalt-600 mt-1">—</p>
+              </div>
+            </div>
+
+            <!-- Quick Bid Increments -->
+            <div class="py-5 border-b border-slate-200 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span>Dar lance rápido</span>
+                <span id="live-total-est" class="font-mono tabular-nums">Total est.: —</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="placeUserBidIncrement(500)" class="live-bid-btn h-11 bg-cobalt-600 hover:bg-cobalt-700 text-white font-mono text-sm font-bold rounded-lg transition-colors tabular-nums cursor-pointer focus-ring">+ R$ 500</button>
+                <button type="button" onclick="placeUserBidIncrement(1000)" class="live-bid-btn h-11 bg-cobalt-600 hover:bg-cobalt-700 text-white font-mono text-sm font-bold rounded-lg transition-colors tabular-nums cursor-pointer focus-ring">+ R$ 1.000</button>
+                <button type="button" onclick="placeUserBidIncrement(2500)" class="live-bid-btn h-11 bg-navy-900 hover:bg-navy-800 text-white font-mono text-sm font-bold rounded-lg transition-colors tabular-nums cursor-pointer focus-ring">+ R$ 2.500</button>
+                <button type="button" onclick="placeUserBidIncrement(5000)" class="live-bid-btn h-11 bg-navy-900 hover:bg-navy-800 text-white font-mono text-sm font-bold rounded-lg transition-colors tabular-nums cursor-pointer focus-ring">+ R$ 5.000</button>
+              </div>
+
+              <!-- Auto Bid / Proxy Bid -->
+              <div class="pt-2 flex gap-2">
+                <input
+                  id="proxy-bid-input"
+                  type="number"
+                  step="500"
+                  placeholder="Teto para lance automático (R$)"
+                  aria-label="Teto para lance automático em reais"
+                  class="flex-1 h-10 px-3 text-sm font-mono tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600"
+                />
+                <button
+                  type="button"
+                  onclick="setProxyBid()"
+                  class="h-10 px-4 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring"
+                >
+                  Ativar teto
+                </button>
+              </div>
+              <p id="live-feedback" class="text-xs font-medium text-slate-600 min-h-[1rem]" role="status"></p>
+            </div>
+
+            <!-- Unregistered Prompt -->
+            <div id="live-unreg-note" class="mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs">
+              <span class="text-slate-600">Você pode testar livremente ou habilitar sua conta para salvar o arremate.</span>
+              <a href="#cadastro" class="font-semibold text-cobalt-600 hover:underline whitespace-nowrap shrink-0">Cadastrar</a>
+            </div>
+
+            <!-- Bid Feed -->
+            <div class="mt-4 flex-1 flex flex-col min-h-[180px]">
+              <p class="text-xs font-semibold text-slate-500 mb-2">Histórico de lances da sessão</p>
+              <div id="live-feed" class="feed-scroll flex-1 max-h-[210px] overflow-y-auto divide-y divide-slate-100 pr-1 text-sm"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="como-funciona" class="py-16 lg:py-20 bg-canvas border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-sm font-semibold text-cobalt-600 mb-2">Processo transparente</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 leading-tight text-balance">
+            Como funciona do cadastro até a retirada
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-slate-200 pt-8">
+          <div>
+            <p class="font-mono text-sm font-bold text-cobalt-600 mb-2">01</p>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-2">Cadastro e habilitação</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Crie sua conta PF ou PJ, informe o endereço e envie os documentos obrigatórios para liberar lances.</p>
+          </div>
+          <div>
+            <p class="font-mono text-sm font-bold text-cobalt-600 mb-2">02</p>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-2">Análise do lote</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Consulte fotos reais, classificação de monta, documentação e simule comissão e taxas antes de ofertar.</p>
+          </div>
+          <div>
+            <p class="font-mono text-sm font-bold text-cobalt-600 mb-2">03</p>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-2">Disputa online</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dê lances manuais ou configure seu teto automático na sala ao vivo acompanhando a contagem do martelo.</p>
+          </div>
+          <div>
+            <p class="font-mono text-sm font-bold text-cobalt-600 mb-2">04</p>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-2">Pagamento e retirada</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Após arrematar, quite via Pix ou TED no prazo informado e agende a retirada no pátio credenciado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AUCTION CALENDAR ================= -->
+    <section id="calendario" class="py-16 lg:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-sm font-semibold text-cobalt-600 mb-2">Agenda oficial</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 leading-tight text-balance">
+              Próximos leilões programados
+            </h2>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+              <tr>
+                <th class="py-3.5 px-5">Data e hora</th>
+                <th class="py-3.5 px-5">Pregão</th>
+                <th class="py-3.5 px-5">Pátio / Modalidade</th>
+                <th class="py-3.5 px-5 text-right">Lotes</th>
+                <th class="py-3.5 px-5 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="calendar-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8 border-b border-white/10">
+        <div class="max-w-md">
+          <span class="font-display text-2xl font-extrabold text-white tracking-tight">LancePrime</span>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            Plataforma independente de leilões automotivos online com foco em transparência de taxas, cadastro digital PF/PJ e pregão em tempo real.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-8 text-sm">
+          <div class="space-y-2.5">
+            <p class="font-semibold text-white">Navegação</p>
+            <a href="#veiculos" class="block text-slate-400 hover:text-white transition-colors">Catálogo de veículos</a>
+            <a href="#ao-vivo" class="block text-slate-400 hover:text-white transition-colors">Leilão ao vivo</a>
+            <a href="#cadastro" class="block text-slate-400 hover:text-white transition-colors">Cadastro PF e PJ</a>
+          </div>
+          <div class="space-y-2.5">
+            <p class="font-semibold text-white">Principais pátios</p>
+            <p class="text-slate-400">Guarulhos / SP</p>
+            <p class="text-slate-400">Betim / MG</p>
+            <p class="text-slate-400">Curitiba / PR</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© 2026 LancePrime Leilões Digitais. Marca própria original — sem vínculo com terceiros.</p>
+        <p>Lotes, valores e lances desta página são simulados para demonstração.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LOT DETAIL & COST CALCULATOR MODAL ================= -->
+  <div id="lot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-lot-title">
+    <div class="modal-backdrop absolute inset-0 bg-navy-950/75 backdrop-blur-sm" onclick="closeLotModal()"></div>
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-xl shadow-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-12">
+      <button
+        type="button"
+        onclick="closeLotModal()"
+        aria-label="Fechar detalhes"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-lg bg-white/95 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center cursor-pointer focus-ring"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Left: Photo & Specs -->
+      <div class="md:col-span-6 bg-slate-50 flex flex-col">
+        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+          <img id="modal-lot-img" src="" alt="" referrerPolicy="no-referrer" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5 space-y-4">
+          <div>
+            <p id="modal-lot-meta" class="text-xs font-medium text-slate-500"></p>
+            <h3 id="modal-lot-title" class="font-display text-2xl font-bold text-navy-900 mt-1"></h3>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 text-sm">
+            <div><span class="text-xs text-slate-500 block">Ano / Modelo</span><strong id="modal-spec-year" class="tabular-nums text-navy-900"></strong></div>
+            <div><span class="text-xs text-slate-500 block">Quilometragem</span><strong id="modal-spec-km" class="tabular-nums text-navy-900"></strong></div>
+            <div><span class="text-xs text-slate-500 block">Combustível</span><strong id="modal-spec-fuel" class="text-navy-900"></strong></div>
+            <div><span class="text-xs text-slate-500 block">Classificação</span><strong id="modal-spec-damage" class="text-navy-900"></strong></div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="text-xs font-semibold text-slate-600 mb-2">Checklist de vistoria</p>
+            <ul id="modal-checklist" class="space-y-1.5 text-sm text-slate-700"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Calculator & Actions -->
+      <div class="md:col-span-6 p-6 flex flex-col justify-between gap-6">
+        <div class="space-y-5">
+          <div>
+            <p class="text-xs text-slate-500">Lance atual</p>
+            <p id="modal-current-bid" class="font-mono text-3xl font-bold text-navy-900 tabular-nums mt-0.5"></p>
+            <p id="modal-fipe-compare" class="text-xs text-emerald-700 font-medium mt-1"></p>
+          </div>
+
+          <!-- Transparent Cost Calculator -->
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <p class="text-sm font-semibold text-navy-900">Calculadora de custo total</p>
+            <div>
+              <label for="calc-bid-input" class="block text-xs text-slate-500 mb-1">Simule seu valor de lance (R$)</label>
+              <input
+                id="calc-bid-input"
+                type="number"
+                step="500"
+                oninput="updateCostCalculator()"
+                class="w-full h-10 px-3 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-600"
+              />
+            </div>
+            <div class="space-y-2 text-sm pt-2">
+              <div class="flex justify-between"><span class="text-slate-600">Valor do lance</span><span id="calc-base" class="font-mono tabular-nums text-navy-900">—</span></div>
+              <div class="flex justify-between"><span class="text-slate-600">Comissão do leiloeiro (5%)</span><span id="calc-comm" class="font-mono tabular-nums text-navy-900">—</span></div>
+              <div class="flex justify-between"><span class="text-slate-600">Taxa administrativa</span><span id="calc-admin" class="font-mono tabular-nums text-navy-900">—</span></div>
+              <div class="flex justify-between"><span class="text-slate-600">Taxa de pátio e logística</span><span id="calc-yard" class="font-mono tabular-nums text-navy-900">—</span></div>
+              <div class="flex justify-between pt-2.5 border-t border-slate-200 font-bold text-navy-900">
+                <span>Total estimado</span>
+                <span id="calc-total" class="font-mono tabular-nums text-cobalt-600 text-base">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <button
+            type="button"
+            onclick="enterLiveFromModal()"
+            class="w-full h-11 bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer focus-ring"
+          >
+            Disputar este lote ao vivo
+          </button>
+          <button
+            type="button"
+            id="modal-fav-btn"
+            onclick="toggleFavFromModal()"
+            class="w-full h-10 border border-slate-300 hover:bg-slate-50 text-navy-900 text-sm font-semibold rounded-lg transition-colors cursor-pointer focus-ring"
+          >
+            Salvar nos favoritos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACCOUNT SLIDE-OVER DRAWER ================= -->
+  <div id="account-drawer-wrap" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Minha conta">
+    <div class="absolute inset-0 bg-navy-950/60 backdrop-blur-sm" onclick="closeAccountDrawer()"></div>
+    <aside id="account-drawer" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full">
+      <div class="h-16 px-6 flex items-center justify-between border-b border-slate-200">
+        <h3 class="font-display text-xl font-bold text-navy-900">Minha conta</h3>
+        <button type="button" onclick="closeAccountDrawer()" aria-label="Fechar painel" class="p-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer focus-ring">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="account-drawer-body" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+    </aside>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-navy-900 text-white text-sm font-medium px-5 py-3 rounded-lg shadow-xl border border-white/10" role="status" aria-live="polite"></div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    // ---------- STATE & STORAGE KEYS ----------
+    const STORAGE_USER_KEY = 'lanceprime_user_v1';
+    const STORAGE_FAVS_KEY = 'lanceprime_favs_v1';
+    const STORAGE_REMINDERS_KEY = 'lanceprime_reminders_v1';
+    const STORAGE_WON_KEY = 'lanceprime_won_v1';
+    const STORAGE_BIDS_KEY = 'lanceprime_user_bids_v1';
+
+    const ADMIN_FEE = 850;
+    const YARD_FEE = 420;
+    const COMMISSION_RATE = 0.05;
+
+    const LOTS = [
+      {
+        id: 'lot-4082',
+        number: '4082',
+        title: 'SUV Executivo 2.0 Turbo Automático',
+        category: 'SUV',
+        year: '2023/2024',
+        yearNum: 2024,
+        km: '24.800 km',
+        fuel: 'Flex',
+        yard: 'Guarulhos / SP',
+        damage: 'Pequena monta',
+        fipe: 148500,
+        currentBid: 68500,
+        endsInSec: 6138,
+        image: '/assets/lanceprime/lot-suv.jpg',
+        checklist: [
+          'Motor e câmbio funcionando normalmente',
+          'Chave reserva e manual presentes',
+          'Laudo cautelar disponível para consulta',
+          'Documentação prevista em até 15 dias úteis'
+        ]
+      },
+      {
+        id: 'lot-4105',
+        number: '4105',
+        title: 'Sedan Médio Touring 1.8 Automático',
+        category: 'Sedan',
+        year: '2022/2023',
+        yearNum: 2023,
+        km: '31.400 km',
+        fuel: 'Flex',
+        yard: 'Betim / MG',
+        damage: 'Sem sinistro · Frota',
+        fipe: 119200,
+        currentBid: 54000,
+        endsInSec: 4290,
+        image: '/assets/lanceprime/lot-sedan.jpg',
+        checklist: [
+          'Veículo oriundo de renovação de frota corporativa',
+          'Revisões registradas até 30.000 km',
+          'Interior íntegro e ar-condicionado revisado',
+          'Pronto para transferência após quitação'
+        ]
+      },
+      {
+        id: 'lot-4119',
+        number: '4119',
+        title: 'Picape Cabine Dupla 2.8 4x4 Diesel',
+        category: 'Picape',
+        year: '2023/2023',
+        yearNum: 2023,
+        km: '42.100 km',
+        fuel: 'Diesel',
+        yard: 'Curitiba / PR',
+        damage: 'Média monta',
+        fipe: 214000,
+        currentBid: 98500,
+        endsInSec: 8820,
+        image: '/assets/lanceprime/lot-pickup.jpg',
+        checklist: [
+          'Tração 4x4 testada em pátio',
+          'Pneus em bom estado de conservação',
+          'Requer reparo estético lateral dianteiro',
+          'Estrutura e chassi aprovados em vistoria'
+        ]
+      },
+      {
+        id: 'lot-4144',
+        number: '4144',
+        title: 'Hatch Compacto 1.4 TSI Automático',
+        category: 'Hatch',
+        year: '2021/2022',
+        yearNum: 2022,
+        km: '38.900 km',
+        fuel: 'Flex',
+        yard: 'Campinas / SP',
+        damage: 'Pequena monta',
+        fipe: 89400,
+        currentBid: 41000,
+        endsInSec: 2940,
+        image: '/assets/lanceprime/lot-hatch.jpg',
+        checklist: [
+          'Partida elétrica e câmbio revisados',
+          'Central multimídia e sensores de ré ativos',
+          'Sem restrição judicial ou bloqueio',
+          'Retirada agendada mediante comprovante'
+        ]
+      },
+      {
+        id: 'lot-4167',
+        number: '4167',
+        title: 'Moto Adventure Touring 900cc ABS',
+        category: 'Moto',
+        year: '2023/2024',
+        yearNum: 2024,
+        km: '9.600 km',
+        fuel: 'Gasolina',
+        yard: 'Rio de Janeiro / RJ',
+        damage: 'Sem sinistro · Retomada',
+        fipe: 69800,
+        currentBid: 34500,
+        endsInSec: 5340,
+        image: '/assets/lanceprime/lot-moto.jpg',
+        checklist: [
+          'Suportes de baú e protetor de motor instalados',
+          'Chave principal e reserva entregues no pátio',
+          'Baixa quilometragem e pneus originais',
+          'Documentação em dia para transferência'
+        ]
+      },
+      {
+        id: 'lot-4190',
+        number: '4190',
+        title: 'SUV Híbrido Premium AWD Automático',
+        category: 'SUV',
+        year: '2024/2024',
+        yearNum: 2024,
+        km: '11.200 km',
+        fuel: 'Híbrido',
+        yard: 'Goiânia / GO',
+        damage: 'Pequena monta',
+        fipe: 196000,
+        currentBid: 92000,
+        endsInSec: 11200,
+        image: '/assets/lanceprime/lot-suv.jpg',
+        checklist: [
+          'Sistema híbrido íntegro e verificado',
+          'Teto panorâmico e bancos em couro',
+          'Acompanha cabo de recarga original',
+          'Vistoria cautelar com pontuação integral'
+        ]
+      }
+    ];
+
+    const CALENDAR_EVENTS = [
+      { id: 'ev-1', date: 'Hoje · 14:00', name: 'Especial SUVs & Executivos', yard: 'Guarulhos / SP · Online', lots: 84, lotId: 'lot-4082' },
+      { id: 'ev-2', date: 'Amanhã · 10:00', name: 'Frota Corporativa & Sedans', yard: 'Betim / MG · Online', lots: 112, lotId: 'lot-4105' },
+      { id: 'ev-3', date: 'Sex · 15:30', name: 'Picapes & Utilitários 4x4', yard: 'Curitiba / PR · Híbrido', lots: 63, lotId: 'lot-4119' },
+      { id: 'ev-4', date: 'Sáb · 09:30', name: 'Motocicletas & Urbanos', yard: 'Rio de Janeiro / RJ · Online', lots: 95, lotId: 'lot-4167' },
+    ];
+
+    const BOT_NAMES = ['Comprador SP #841', 'Multimarcas BH #209', 'Frota PR #512', 'Investidor RJ #318', 'Arrematante GO #674'];
+
+    let activeCategory = 'todos';
+    let accountType = 'PF';
+    let currentRegStep = 1;
+    let docFiles = { front: null, address: null };
+    let modalLotId = null;
+
+    let liveLotId = LOTS[0].id;
+    let liveHammerSec = 15;
+    let liveSold = false;
+    let liveLeader = BOT_NAMES[0];
+    let liveIsUserLeading = false;
+    let liveProxyCeiling = 0;
+    let liveBotRepliesCount = 0;
+    let liveFeed = [];
+    let liveTimerInterval = null;
+    let soundEnabled = false;
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+
+    function formatBRL(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(Number(value) || 0);
+    }
+
+    function formatCountdown(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(rem).padStart(2, '0')}s`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function playChime(freq = 660, duration = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch {
+        // ignore audio errors
+      }
+    }
+
+    // ---------- MOBILE MENU ----------
+    function toggleMobileNav() {
+      const panel = document.getElementById('mobile-nav');
+      const btn = document.getElementById('mobile-menu-btn');
+      const open = panel.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+    }
+    function closeMobileNav() {
+      document.getElementById('mobile-nav').classList.add('hidden');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    // ---------- HEADER ACTION ----------
+    function getUser() {
+      return loadJson(STORAGE_USER_KEY, null);
+    }
+
+    function syncHeaderUser() {
+      const user = getUser();
+      const btn = document.getElementById('header-cta-btn');
+      const unregNote = document.getElementById('live-unreg-note');
+      if (user) {
+        const firstName = user.name.trim().split(/\s+/)[0];
+        btn.textContent = `Conta · ${firstName}`;
+        unregNote.classList.add('hidden');
+        showRegistrationSuccess(user);
+      } else {
+        btn.textContent = 'Criar conta';
+        unregNote.classList.remove('hidden');
+      }
+    }
+
+    function handleHeaderAction() {
+      const user = getUser();
+      if (user) {
+        openAccountDrawer();
+      } else {
+        document.getElementById('cadastro').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ---------- VALIDATORS & MASKS ----------
+    function digitsOnly(v) { return String(v || '').replace(/\D/g, ''); }
+
+    function maskCPF(d) {
+      d = d.slice(0, 11);
+      if (d.length <= 3) return d;
+      if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+      if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+      return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+    }
+
+    function maskCNPJ(d) {
+      d = d.slice(0, 14);
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return `${d.slice(0, 2)}.${d.slice(2)}`;
+      if (d.length <= 8) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5)}`;
+      if (d.length <= 12) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8)}`;
+      return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
+    }
+
+    function handleDocInput(input) {
+      const d = digitsOnly(input.value);
+      input.value = accountType === 'PF' ? maskCPF(d) : maskCNPJ(d);
+    }
+
+    function handlePhoneInput(input) {
+      let d = digitsOnly(input.value).slice(0, 11);
+      if (d.length <= 2) input.value = d ? `(${d}` : '';
+      else if (d.length <= 6) input.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      else if (d.length <= 10) input.value = `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      else input.value = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    }
+
+    let cepTimer = null;
+    function handleCepInput(input) {
+      let d = digitsOnly(input.value).slice(0, 8);
+      input.value = d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+      const status = document.getElementById('cep-status');
+      if (d.length === 8) {
+        status.textContent = 'Consultando CEP...';
+        clearTimeout(cepTimer);
+        cepTimer = setTimeout(async () => {
+          try {
+            const res = await fetch(`https://viacep.com.br/ws/${d}/json/`);
+            const data = await res.json();
+            if (!data.erro) {
+              if (data.logradouro) document.getElementById('reg-street').value = data.logradouro;
+              if (data.bairro) document.getElementById('reg-district').value = data.bairro;
+              if (data.localidade) document.getElementById('reg-city').value = data.localidade;
+              if (data.uf) document.getElementById('reg-uf').value = data.uf;
+              status.textContent = 'Endereço localizado automaticamente.';
+              status.className = 'text-xs text-emerald-700 mt-1';
+            } else {
+              status.textContent = 'CEP não localizado — preencha manualmente.';
+              status.className = 'text-xs text-amberbid-600 mt-1';
+            }
+          } catch {
+            status.textContent = 'Consulta indisponível — preencha manualmente.';
+            status.className = 'text-xs text-slate-500 mt-1';
+          }
+        }, 280);
+      } else {
+        status.textContent = 'Preenchimento automático via CEP';
+        status.className = 'text-xs text-slate-500 mt-1';
+      }
+    }
+
+    function updatePasswordStrength(pwd) {
+      const bar = document.getElementById('pwd-strength-bar');
+      const label = document.getElementById('pwd-strength-label');
+      let score = 0;
+      if (pwd.length >= 8) score += 1;
+      if (/[A-Z]/.test(pwd)) score += 1;
+      if (/\d/.test(pwd)) score += 1;
+      if (/[^A-Za-z0-9]/.test(pwd)) score += 1;
+
+      if (!pwd) {
+        bar.style.transform = 'scaleX(0)';
+        label.textContent = 'Digite a senha';
+        label.className = 'text-xs font-medium text-slate-500';
+      } else if (score <= 1) {
+        bar.style.transform = 'scaleX(0.33)';
+        bar.className = 'h-full bg-red-500 progress-bar-fill';
+        label.textContent = 'Fraca';
+        label.className = 'text-xs font-semibold text-red-600';
+      } else if (score <= 2) {
+        bar.style.transform = 'scaleX(0.66)';
+        bar.className = 'h-full bg-amberbid-500 progress-bar-fill';
+        label.textContent = 'Média';
+        label.className = 'text-xs font-semibold text-amberbid-600';
+      } else {
+        bar.style.transform = 'scaleX(1)';
+        bar.className = 'h-full bg-emerald-600 progress-bar-fill';
+        label.textContent = 'Forte';
+        label.className = 'text-xs font-semibold text-emerald-700';
+      }
+    }
+
+    // ---------- REGISTRATION WIZARD ----------
+    function setAccountType(type) {
+      accountType = type;
+      const btnPF = document.getElementById('btn-pf');
+      const btnPJ = document.getElementById('btn-pj');
+      const extraPJ = document.getElementById('pj-extra-field');
+      const docInput = document.getElementById('reg-doc');
+
+      if (type === 'PF') {
+        btnPF.className = 'px-4 py-2 text-sm font-semibold rounded-md bg-white text-navy-900 shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring';
+        btnPJ.className = 'px-4 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring';
+        document.getElementById('label-reg-name').textContent = 'Nome completo *';
+        document.getElementById('reg-name').placeholder = 'Ex.: Ricardo Almeida Silva';
+        document.getElementById('label-reg-doc').textContent = 'CPF *';
+        docInput.placeholder = '000.000.000-00';
+        document.getElementById('label-reg-birth').textContent = 'Data de nascimento *';
+        document.getElementById('doc-front-title').textContent = 'CNH ou RG (Frente)';
+        extraPJ.classList.add('hidden');
+      } else {
+        btnPJ.className = 'px-4 py-2 text-sm font-semibold rounded-md bg-white text-navy-900 shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring';
+        btnPF.className = 'px-4 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring';
+        document.getElementById('label-reg-name').textContent = 'Razão social *';
+        document.getElementById('reg-name').placeholder = 'Ex.: Almeida Veículos Ltda';
+        document.getElementById('label-reg-doc').textContent = 'CNPJ *';
+        docInput.placeholder = '00.000.000/0000-00';
+        document.getElementById('label-reg-birth').textContent = 'Data de fundação *';
+        document.getElementById('doc-front-title').textContent = 'Contrato social ou Cartão CNPJ';
+        extraPJ.classList.remove('hidden');
+      }
+      handleDocInput(docInput);
+    }
+
+    function updateStepperUI(step) {
+      document.querySelectorAll('[data-step-btn]').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-step-btn'));
+        const badge = btn.querySelector('span:first-child');
+        if (s < step) {
+          btn.className = 'flex items-center gap-2 text-sm font-semibold text-emerald-700 whitespace-nowrap shrink-0 cursor-pointer focus-ring rounded';
+          badge.className = 'font-mono text-xs w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center';
+          badge.textContent = '✓';
+        } else if (s === step) {
+          btn.className = 'flex items-center gap-2 text-sm font-semibold text-cobalt-600 whitespace-nowrap shrink-0 cursor-pointer focus-ring rounded';
+          badge.className = 'font-mono text-xs w-6 h-6 rounded-full bg-cobalt-600 text-white flex items-center justify-center';
+          badge.textContent = String(s);
+        } else {
+          btn.className = 'flex items-center gap-2 text-sm font-medium text-slate-500 whitespace-nowrap shrink-0 cursor-pointer focus-ring rounded';
+          badge.className = 'font-mono text-xs w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center';
+          badge.textContent = String(s);
+        }
+      });
+    }
+
+    function goToRegStep(step) {
+      if (step > currentRegStep && !validateRegStep(currentRegStep)) return;
+      currentRegStep = step;
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`reg-step-${n}`).classList.toggle('hidden', n !== step);
+        const err = document.getElementById(`reg-error-${n}`);
+        if (err) err.classList.add('hidden');
+      });
+      document.getElementById('registration-form').classList.remove('hidden');
+      document.getElementById('reg-stepper').classList.remove('hidden');
+      document.getElementById('reg-success').classList.add('hidden');
+      updateStepperUI(step);
+    }
+
+    function validateRegStep(step) {
+      const errEl = document.getElementById(`reg-error-${step}`);
+      const fail = (msg) => {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+        return false;
+      };
+      errEl.classList.add('hidden');
+
+      if (step === 1) {
+        const name = document.getElementById('reg-name').value.trim();
+        const docDigits = digitsOnly(document.getElementById('reg-doc').value);
+        const birth = document.getElementById('reg-birth').value;
+        const email = document.getElementById('reg-email').value.trim();
+        const phoneDigits = digitsOnly(document.getElementById('reg-phone').value);
+
+        if (name.length < 3) return fail(accountType === 'PF' ? 'Informe seu nome completo.' : 'Informe a razão social da empresa.');
+        if (accountType === 'PF' && docDigits.length !== 11) return fail('Digite um CPF válido com 11 números.');
+        if (accountType === 'PJ' && docDigits.length !== 14) return fail('Digite um CNPJ válido com 14 números.');
+        if (!birth) return fail(accountType === 'PF' ? 'Informe sua data de nascimento.' : 'Informe a data de fundação.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Digite um e-mail válido.');
+        if (phoneDigits.length < 10) return fail('Informe um celular ou WhatsApp válido com DDD.');
+        return true;
+      }
+
+      if (step === 2) {
+        const cep = digitsOnly(document.getElementById('reg-cep').value);
+        const street = document.getElementById('reg-street').value.trim();
+        const num = document.getElementById('reg-number').value.trim();
+        const city = document.getElementById('reg-city').value.trim();
+        const uf = document.getElementById('reg-uf').value;
+        const pwd = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-password-confirm').value;
+
+        if (cep.length !== 8) return fail('Informe um CEP válido com 8 dígitos.');
+        if (street.length < 3 || !num) return fail('Preencha logradouro e número.');
+        if (city.length < 2 || !uf) return fail('Informe cidade e UF.');
+        if (pwd.length < 8) return fail('A senha precisa ter pelo menos 8 caracteres.');
+        if (pwd !== confirm) return fail('As senhas não conferem.');
+        return true;
+      }
+
+      if (step === 3) {
+        if (!document.getElementById('term-rules').checked) return fail('Aceite os Termos de Uso e o Regulamento de Leilões.');
+        if (!document.getElementById('term-truth').checked) return fail('Confirme a declaração de veracidade dos dados.');
+        return true;
+      }
+
+      return true;
+    }
+
+    function nextRegStep(from) {
+      if (validateRegStep(from)) {
+        goToRegStep(from + 1);
+      }
+    }
+
+    function handleDocFile(input, kind) {
+      const file = input.files?.[0];
+      const preview = document.getElementById(`doc-${kind}-preview`);
+      if (!file) return;
+      docFiles[kind] = file.name;
+      preview.textContent = `Anexado: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+      preview.classList.remove('hidden');
+    }
+
+    function submitRegistration(event) {
+      event.preventDefault();
+      if (!validateRegStep(1)) { goToRegStep(1); return; }
+      if (!validateRegStep(2)) { goToRegStep(2); return; }
+      if (!validateRegStep(3)) return;
+
+      const docRaw = document.getElementById('reg-doc').value;
+      const d = digitsOnly(docRaw);
+      const maskedDoc = accountType === 'PF'
+        ? `***.***.${d.slice(6, 9)}-${d.slice(9, 11)}`
+        : `${d.slice(0, 2)}.***.***/****-${d.slice(12, 14)}`;
+
+      const user = {
+        name: document.getElementById('reg-name').value.trim(),
+        type: accountType,
+        docMasked: maskedDoc,
+        email: document.getElementById('reg-email').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim(),
+        city: document.getElementById('reg-city').value.trim(),
+        uf: document.getElementById('reg-uf').value,
+        bidderId: `LP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+        frontDoc: docFiles.front || 'Validado na simulação',
+        registeredAt: new Date().toLocaleDateString('pt-BR'),
+      };
+
+      saveJson(STORAGE_USER_KEY, user);
+      syncHeaderUser();
+      showToast(`Cadastro concluído! Habilitação ${user.bidderId} ativada.`);
+      playChime(820, 0.12);
+    }
+
+    function showRegistrationSuccess(user) {
+      document.getElementById('registration-form').classList.add('hidden');
+      document.getElementById('reg-stepper').classList.add('hidden');
+      document.getElementById('reg-success').classList.remove('hidden');
+      document.getElementById('success-user-name').textContent = user.name;
+      document.getElementById('success-bidder-id').textContent = user.bidderId;
+      document.getElementById('success-type').textContent = user.type === 'PF' ? 'Pessoa Física (CPF)' : 'Pessoa Jurídica (CNPJ)';
+      document.getElementById('success-doc').textContent = user.docMasked;
+      document.getElementById('success-city').textContent = `${user.city} / ${user.uf}`;
+    }
+
+    function resetRegistration() {
+      localStorage.removeItem(STORAGE_USER_KEY);
+      currentRegStep = 1;
+      syncHeaderUser();
+      goToRegStep(1);
+    }
+
+    // ---------- CATALOG & FAVORITES ----------
+    function getFavorites() {
+      return loadJson(STORAGE_FAVS_KEY, []);
+    }
+
+    function toggleFavorite(lotId, event) {
+      if (event) event.stopPropagation();
+      const favs = new Set(getFavorites());
+      if (favs.has(lotId)) {
+        favs.delete(lotId);
+        showToast('Lote removido dos favoritos.');
+      } else {
+        favs.add(lotId);
+        showToast('Lote salvo nos seus favoritos.');
+      }
+      saveJson(STORAGE_FAVS_KEY, Array.from(favs));
+      renderCatalog();
+      if (modalLotId === lotId) syncModalFavButton();
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        const isActive = tab.getAttribute('data-filter') === cat;
+        tab.className = isActive
+          ? 'filter-tab px-3.5 py-1.5 text-sm font-semibold rounded-md bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-ring'
+          : 'filter-tab px-3.5 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer focus-ring';
+      });
+      renderCatalog();
+    }
+
+    function clearCatalogFilters() {
+      document.getElementById('catalog-search').value = '';
+      setCategoryFilter('todos');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const empty = document.getElementById('catalog-empty');
+      const query = document.getElementById('catalog-search').value.trim().toLowerCase();
+      const sort = document.getElementById('catalog-sort').value;
+      const favs = new Set(getFavorites());
+
+      let list = LOTS.filter((lot) => {
+        if (activeCategory !== 'todos' && lot.category !== activeCategory) return false;
+        if (query) {
+          const hay = `${lot.number} ${lot.title} ${lot.yard} ${lot.category} ${lot.damage}`.toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      });
+
+      if (sort === 'ending') list.sort((a, b) => a.endsInSec - b.endsInSec);
+      else if (sort === 'price-asc') list.sort((a, b) => a.currentBid - b.currentBid);
+      else if (sort === 'price-desc') list.sort((a, b) => b.currentBid - a.currentBid);
+      else if (sort === 'year-desc') list.sort((a, b) => b.yearNum - a.yearNum);
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map((lot) => {
+        const isFav = favs.has(lot.id);
+        return `
+          <article class="lot-card bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="openLotModal('${lot.id}')">
+              <img
+                src="${lot.image}"
+                alt="${escapeHtml(lot.title)}"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                  <span class="font-mono tabular-nums">Lote ${lot.number}</span>
+                  <span>${escapeHtml(lot.yard)}</span>
+                </div>
+                <h3 onclick="openLotModal('${lot.id}')" class="font-display text-xl font-bold text-navy-900 mt-1.5 leading-snug cursor-pointer hover:text-cobalt-600 transition-colors">
+                  ${escapeHtml(lot.title)}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1.5 tabular-nums">
+                  ${lot.year} · ${lot.km} · ${lot.fuel} · ${escapeHtml(lot.damage)}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 space-y-3">
+                <div class="flex items-end justify-between gap-3">
+                  <div>
+                    <p class="text-xs text-slate-500">Lance atual</p>
+                    <p class="font-mono text-xl font-bold text-navy-900 tabular-nums">${formatBRL(lot.currentBid)}</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs text-slate-500">Encerra em</p>
+                    <p class="font-mono text-xs font-semibold text-amberbid-600 tabular-nums" data-lot-timer="${lot.id}">${formatCountdown(lot.endsInSec)}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openLotModal('${lot.id}')"
+                    class="flex-1 h-10 bg-navy-900 hover:bg-cobalt-600 text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-ring"
+                  >
+                    Ver ficha e custos
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleFavorite('${lot.id}', event)"
+                    aria-label="${isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}"
+                    class="h-10 w-10 border ${isFav ? 'border-amberbid-500 bg-amberbid-50 text-amberbid-600' : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'} rounded-lg flex items-center justify-center transition-colors shrink-0 cursor-pointer focus-ring"
+                  >
+                    <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------- LOT DETAIL MODAL & CALCULATOR ----------
+    function openLotModal(lotId) {
+      const lot = LOTS.find((l) => l.id === lotId);
+      if (!lot) return;
+      modalLotId = lotId;
+
+      document.getElementById('modal-lot-img').src = lot.image;
+      document.getElementById('modal-lot-img').alt = lot.title;
+      document.getElementById('modal-lot-meta').textContent = `Lote ${lot.number} · ${lot.yard}`;
+      document.getElementById('modal-lot-title').textContent = lot.title;
+      document.getElementById('modal-spec-year').textContent = lot.year;
+      document.getElementById('modal-spec-km').textContent = lot.km;
+      document.getElementById('modal-spec-fuel').textContent = lot.fuel;
+      document.getElementById('modal-spec-damage').textContent = lot.damage;
+      document.getElementById('modal-current-bid').textContent = formatBRL(lot.currentBid);
+      const diffPct = Math.round((1 - lot.currentBid / lot.fipe) * 100);
+      document.getElementById('modal-fipe-compare').textContent = `Referência FIPE ${formatBRL(lot.fipe)} (${diffPct}% abaixo no lance atual)`;
+
+      document.getElementById('modal-checklist').innerHTML = lot.checklist.map((item) => `
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-700 font-bold" aria-hidden="true">✓</span>
+          <span>${escapeHtml(item)}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('calc-bid-input').value = String(lot.currentBid + 1000);
+      updateCostCalculator();
+      syncModalFavButton();
+
+      document.getElementById('lot-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function syncModalFavButton() {
+      const isFav = getFavorites().includes(modalLotId);
+      document.getElementById('modal-fav-btn').textContent = isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos';
+    }
+
+    function toggleFavFromModal() {
+      if (modalLotId) toggleFavorite(modalLotId);
+    }
+
+    function closeLotModal() {
+      document.getElementById('lot-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateCostCalculator() {
+      const val = Math.max(0, Number(document.getElementById('calc-bid-input').value) || 0);
+      const comm = Math.round(val * COMMISSION_RATE);
+      const total = val + comm + ADMIN_FEE + YARD_FEE;
+      document.getElementById('calc-base').textContent = formatBRL(val);
+      document.getElementById('calc-comm').textContent = formatBRL(comm);
+      document.getElementById('calc-admin').textContent = formatBRL(ADMIN_FEE);
+      document.getElementById('calc-yard').textContent = formatBRL(YARD_FEE);
+      document.getElementById('calc-total').textContent = formatBRL(total);
+    }
+
+    function enterLiveFromModal() {
+      const targetId = modalLotId;
+      closeLotModal();
+      if (targetId) selectLiveLot(targetId);
+      document.getElementById('ao-vivo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------- LIVE AUCTION ROOM ----------
+    function toggleAuctionSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = soundEnabled ? 'Som: ativado' : 'Som: desligado';
+      if (soundEnabled) playChime(660, 0.08);
+    }
+
+    function getCurrentLiveLot() {
+      return LOTS.find((l) => l.id === liveLotId) || LOTS[0];
+    }
+
+    function renderLiveQueue() {
+      const el = document.getElementById('live-queue');
+      el.innerHTML = LOTS.map((lot) => {
+        const active = lot.id === liveLotId;
+        return `
+          <button
+            type="button"
+            onclick="selectLiveLot('${lot.id}')"
+            class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-ring ${active ? 'bg-cobalt-600 text-white' : 'bg-navy-800 text-slate-300 hover:bg-navy-700'}"
+          >
+            Lote ${lot.number} · ${lot.category}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLiveLot(lotId) {
+      liveLotId = lotId;
+      liveHammerSec = 15;
+      liveSold = false;
+      liveIsUserLeading = false;
+      liveProxyCeiling = 0;
+      liveBotRepliesCount = 0;
+      const lot = getCurrentLiveLot();
+      liveLeader = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)];
+      liveFeed = [
+        { bidder: liveLeader, amount: lot.currentBid, time: nowTime(), isUser: false },
+        { bidder: 'Abertura do lote', amount: Math.max(10000, lot.currentBid - 2500), time: 'Início', isUser: false }
+      ];
+      document.getElementById('proxy-bid-input').value = '';
+      document.getElementById('live-feedback').textContent = '';
+      renderLiveQueue();
+      renderLiveStage();
+      renderLiveFeed();
+    }
+
+    function resetLiveHammer() {
+      selectLiveLot(liveLotId);
+      showToast('Rodada reiniciada.');
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function renderLiveStage() {
+      const lot = getCurrentLiveLot();
+      document.getElementById('live-img').src = lot.image;
+      document.getElementById('live-img').alt = lot.title;
+      document.getElementById('live-lot-meta').textContent = `Lote ${lot.number} · ${lot.yard}`;
+      document.getElementById('live-lot-title').textContent = lot.title;
+      document.getElementById('live-spec-year').textContent = lot.year;
+      document.getElementById('live-spec-km').textContent = lot.km;
+      document.getElementById('live-spec-damage').textContent = lot.damage;
+      document.getElementById('live-spec-fipe').textContent = formatBRL(lot.fipe);
+      document.getElementById('live-current-bid').textContent = formatBRL(lot.currentBid);
+      document.getElementById('live-leader').textContent = liveLeader;
+
+      const totalEst = lot.currentBid + Math.round(lot.currentBid * COMMISSION_RATE) + ADMIN_FEE + YARD_FEE;
+      document.getElementById('live-total-est').textContent = `Total est.: ${formatBRL(totalEst)}`;
+
+      const stage = document.getElementById('live-stage-label');
+      const countEl = document.getElementById('live-countdown');
+      const bar = document.getElementById('live-timer-bar');
+
+      if (liveSold) {
+        stage.textContent = liveIsUserLeading ? 'Arrematado por você' : 'Lote encerrado';
+        stage.className = 'text-xs font-semibold text-emerald-400';
+        countEl.textContent = 'VENDIDO';
+        bar.style.transform = 'scaleX(0)';
+      } else if (liveHammerSec <= 3) {
+        stage.textContent = 'Dou-lhe duas...';
+        stage.className = 'text-xs font-semibold text-red-400';
+        countEl.textContent = `${liveHammerSec}s`;
+        bar.style.transform = `scaleX(${liveHammerSec / 15})`;
+      } else if (liveHammerSec <= 7) {
+        stage.textContent = 'Dou-lhe uma...';
+        stage.className = 'text-xs font-semibold text-amberbid-400';
+        countEl.textContent = `${liveHammerSec}s`;
+        bar.style.transform = `scaleX(${liveHammerSec / 15})`;
+      } else {
+        stage.textContent = 'Aberto para lances';
+        stage.className = 'text-xs font-semibold text-amberbid-400';
+        countEl.textContent = `${liveHammerSec}s`;
+        bar.style.transform = `scaleX(${liveHammerSec / 15})`;
+      }
+
+      document.querySelectorAll('.live-bid-btn').forEach((btn) => {
+        btn.disabled = liveSold;
+        btn.classList.toggle('opacity-50', liveSold);
+        btn.classList.toggle('cursor-not-allowed', liveSold);
+      });
+    }
+
+    function renderLiveFeed() {
+      const el = document.getElementById('live-feed');
+      el.innerHTML = liveFeed.map((item) => `
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-medium truncate ${item.isUser ? 'text-cobalt-600 font-semibold' : 'text-slate-700'}">${escapeHtml(item.bidder)}</p>
+            <p class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(item.time)}</p>
+          </div>
+          <span class="font-mono font-semibold tabular-nums shrink-0 ${item.isUser ? 'text-cobalt-600' : 'text-navy-900'}">${formatBRL(item.amount)}</span>
+        </div>
+      `).join('');
+    }
+
+    function recordUserBid(lot, amount) {
+      const bids = loadJson(STORAGE_BIDS_KEY, []);
+      bids.unshift({ lotNumber: lot.number, title: lot.title, amount, time: nowTime(), lotId: lot.id });
+      saveJson(STORAGE_BIDS_KEY, bids.slice(0, 30));
+    }
+
+    function placeUserBidIncrement(inc) {
+      if (liveSold) return;
+      const lot = getCurrentLiveLot();
+      const user = getUser();
+      const bidderLabel = user ? `${user.name.split(/\s+/)[0]} (${user.bidderId})` : 'Você (visitante)';
+      lot.currentBid += inc;
+      liveLeader = bidderLabel;
+      liveIsUserLeading = true;
+      liveHammerSec = 15;
+      liveFeed.unshift({ bidder: bidderLabel, amount: lot.currentBid, time: nowTime(), isUser: true });
+      recordUserBid(lot, lot.currentBid);
+      playChime(740, 0.08);
+      document.getElementById('live-feedback').textContent = `Lance registrado: ${formatBRL(lot.currentBid)}. Aguardando encerramento do martelo.`;
+      document.getElementById('live-feedback').className = 'text-xs font-semibold text-emerald-700 min-h-[1rem]';
+      renderLiveStage();
+      renderLiveFeed();
+      renderCatalog();
+      scheduleBotCounterBid(lot);
+    }
+
+    function setProxyBid() {
+      if (liveSold) return;
+      const lot = getCurrentLiveLot();
+      const ceiling = Number(document.getElementById('proxy-bid-input').value) || 0;
+      if (ceiling <= lot.currentBid) {
+        document.getElementById('live-feedback').textContent = `O teto precisa ser maior que ${formatBRL(lot.currentBid)}.`;
+        document.getElementById('live-feedback').className = 'text-xs font-semibold text-red-600 min-h-[1rem]';
+        return;
+      }
+      liveProxyCeiling = ceiling;
+      placeUserBidIncrement(500);
+      showToast(`Lance automático ativado até ${formatBRL(ceiling)}.`);
+    }
+
+    function scheduleBotCounterBid(lot) {
+      if (liveBotRepliesCount >= 2 || liveSold) return;
+      const targetLotId = lot.id;
+      const delay = 2200 + Math.floor(Math.random() * 1400);
+      setTimeout(() => {
+        if (liveLotId !== targetLotId || liveSold || !liveIsUserLeading) return;
+        liveBotRepliesCount += 1;
+        const bot = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)];
+        lot.currentBid += 500;
+        liveLeader = bot;
+        liveIsUserLeading = false;
+        liveHammerSec = 15;
+        liveFeed.unshift({ bidder: bot, amount: lot.currentBid, time: nowTime(), isUser: false });
+        playChime(520, 0.07);
+        document.getElementById('live-feedback').textContent = `${bot} cobriu seu lance com ${formatBRL(lot.currentBid)}.`;
+        document.getElementById('live-feedback').className = 'text-xs font-semibold text-amberbid-600 min-h-[1rem]';
+
+        // Handle user proxy ceiling automatically
+        if (liveProxyCeiling >= lot.currentBid + 500) {
+          setTimeout(() => {
+            if (liveLotId === targetLotId && !liveSold && !liveIsUserLeading) {
+              placeUserBidIncrement(500);
+              document.getElementById('live-feedback').textContent = `Seu teto automático cobriu com ${formatBRL(lot.currentBid)}.`;
+            }
+          }, 900);
+        }
+
+        renderLiveStage();
+        renderLiveFeed();
+        renderCatalog();
+      }, delay);
+    }
+
+    function startTimers() {
+      clearInterval(liveTimerInterval);
+      liveTimerInterval = setInterval(() => {
+        // Catalog timers
+        LOTS.forEach((lot) => {
+          if (lot.endsInSec > 0) lot.endsInSec -= 1;
+          const el = document.querySelector(`[data-lot-timer="${lot.id}"]`);
+          if (el) el.textContent = formatCountdown(lot.endsInSec);
+        });
+
+        // Live hammer timer
+        if (!liveSold) {
+          liveHammerSec -= 1;
+          if (liveHammerSec <= 0) {
+            liveHammerSec = 0;
+            liveSold = true;
+            const lot = getCurrentLiveLot();
+            playChime(440, 0.25);
+            if (liveIsUserLeading) {
+              const won = loadJson(STORAGE_WON_KEY, []);
+              won.unshift({
+                lotNumber: lot.number,
+                title: lot.title,
+                amount: lot.currentBid,
+                total: lot.currentBid + Math.round(lot.currentBid * COMMISSION_RATE) + ADMIN_FEE + YARD_FEE,
+                time: nowTime()
+              });
+              saveJson(STORAGE_WON_KEY, won);
+              showToast(`Parabéns! Você arrematou o Lote ${lot.number}.`);
+            }
+          }
+          renderLiveStage();
+        }
+      }, 1000);
+    }
+
+    // ---------- CALENDAR ----------
+    function renderCalendar() {
+      const tbody = document.getElementById('calendar-tbody');
+      const reminders = new Set(loadJson(STORAGE_REMINDERS_KEY, []));
+      tbody.innerHTML = CALENDAR_EVENTS.map((ev) => {
+        const hasRem = reminders.has(ev.id);
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-4 px-5 font-mono text-xs sm:text-sm font-semibold text-navy-900 tabular-nums whitespace-nowrap">${escapeHtml(ev.date)}</td>
+            <td class="py-4 px-5 font-semibold text-navy-900">${escapeHtml(ev.name)}</td>
+            <td class="py-4 px-5 text-slate-600">${escapeHtml(ev.yard)}</td>
+            <td class="py-4 px-5 text-right font-mono tabular-nums text-navy-900">${ev.lots}</td>
+            <td class="py-4 px-5 text-right whitespace-nowrap space-x-2">
+              <button type="button" onclick="toggleReminder('${ev.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border ${hasRem ? 'border-emerald-600 text-emerald-700 bg-emerald-50' : 'border-slate-300 text-slate-700 hover:bg-slate-100'} cursor-pointer focus-ring">
+                ${hasRem ? 'Lembrete ativo' : 'Lembrar'}
+              </button>
+              <button type="button" onclick="jumpToLiveLot('${ev.lotId}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white cursor-pointer focus-ring">
+                Entrar
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleReminder(id) {
+      const reminders = new Set(loadJson(STORAGE_REMINDERS_KEY, []));
+      if (reminders.has(id)) {
+        reminders.delete(id);
+        showToast('Lembrete removido.');
+      } else {
+        reminders.add(id);
+        showToast('Lembrete salvo na sua agenda local.');
+      }
+      saveJson(STORAGE_REMINDERS_KEY, Array.from(reminders));
+      renderCalendar();
+    }
+
+    function jumpToLiveLot(lotId) {
+      selectLiveLot(lotId);
+      document.getElementById('ao-vivo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------- ACCOUNT DRAWER ----------
+    function openAccountDrawer() {
+      renderAccountDrawer();
+      const wrap = document.getElementById('account-drawer-wrap');
+      const panel = document.getElementById('account-drawer');
+      wrap.classList.remove('hidden');
+      requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAccountDrawer() {
+      const wrap = document.getElementById('account-drawer-wrap');
+      const panel = document.getElementById('account-drawer');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        wrap.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 220);
+    }
+
+    function renderAccountDrawer() {
+      const user = getUser();
+      const body = document.getElementById('account-drawer-body');
+      const favIds = getFavorites();
+      const favLots = LOTS.filter((l) => favIds.includes(l.id));
+      const bids = loadJson(STORAGE_BIDS_KEY, []);
+      const won = loadJson(STORAGE_WON_KEY, []);
+
+      if (!user) {
+        body.innerHTML = `
+          <p class="text-sm text-slate-600">Você ainda não concluiu seu cadastro.</p>
+          <a href="#cadastro" onclick="closeAccountDrawer()" class="inline-block bg-cobalt-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Ir para o cadastro</a>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="pb-5 border-b border-slate-200 space-y-2">
+          <p class="text-xs font-semibold text-emerald-700">Habilitação ativa · ${escapeHtml(user.bidderId)}</p>
+          <h4 class="font-display text-2xl font-bold text-navy-900">${escapeHtml(user.name)}</h4>
+          <p class="text-xs text-slate-600">${user.type === 'PF' ? 'Pessoa Física' : 'Pessoa Jurídica'} · <span class="font-mono">${escapeHtml(user.docMasked)}</span></p>
+          <p class="text-xs text-slate-500">${escapeHtml(user.email)} · ${escapeHtml(user.city)}/${escapeHtml(user.uf)}</p>
+        </div>
+
+        <div class="space-y-3">
+          <h5 class="text-sm font-bold text-navy-900">Lotes arrematados (${won.length})</h5>
+          ${won.length ? won.map((w) => `
+            <div class="py-2.5 border-b border-slate-100 text-sm">
+              <p class="font-semibold text-navy-900">Lote ${escapeHtml(w.lotNumber)} · ${escapeHtml(w.title)}</p>
+              <p class="text-xs text-slate-500 font-mono tabular-nums mt-0.5">Lance: ${formatBRL(w.amount)} · Total est.: ${formatBRL(w.total)}</p>
+            </div>
+          `).join('') : '<p class="text-xs text-slate-500">Nenhum lote arrematado nesta sessão ainda.</p>'}
+        </div>
+
+        <div class="space-y-3">
+          <h5 class="text-sm font-bold text-navy-900">Seus favoritos (${favLots.length})</h5>
+          ${favLots.length ? favLots.map((l) => `
+            <div class="py-2 border-b border-slate-100 flex items-center justify-between gap-2 text-sm">
+              <button type="button" onclick="closeAccountDrawer(); openLotModal('${l.id}')" class="text-left font-medium text-cobalt-600 hover:underline truncate cursor-pointer">Lote ${l.number} · ${escapeHtml(l.title)}</button>
+              <span class="font-mono text-xs font-semibold tabular-nums shrink-0">${formatBRL(l.currentBid)}</span>
+            </div>
+          `).join('') : '<p class="text-xs text-slate-500">Clique no ícone de marcador em qualquer lote para salvar aqui.</p>'}
+        </div>
+
+        <div class="space-y-3">
+          <h5 class="text-sm font-bold text-navy-900">Últimos lances enviados (${bids.length})</h5>
+          ${bids.length ? bids.slice(0, 6).map((b) => `
+            <div class="py-2 border-b border-slate-100 flex items-center justify-between gap-2 text-xs">
+              <span class="text-slate-700 truncate">Lote ${escapeHtml(b.lotNumber)} · ${escapeHtml(b.time)}</span>
+              <span class="font-mono font-semibold text-navy-900 tabular-nums">${formatBRL(b.amount)}</span>
+            </div>
+          `).join('') : '<p class="text-xs text-slate-500">Você ainda não enviou lances.</p>'}
+        </div>
+
+        <div class="pt-4 border-t border-slate-200">
+          <button type="button" onclick="closeAccountDrawer(); resetRegistration();" class="text-xs font-semibold text-red-700 hover:underline cursor-pointer">Sair e limpar cadastro local</button>
+        </div>
+      `;
+    }
+
+    // ---------- KEYBOARD SHORTCUTS ----------
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLotModal();
+        closeAccountDrawer();
+      }
+    });
+
+    // ---------- INIT ----------
+    syncHeaderUser();
+    renderCatalog();
+    renderCalendar();
+    selectLiveLot(LOTS[0].id);
+    startTimers();
+  </script>
+</body>
+</html>

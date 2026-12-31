@@ -20,6 +20,34 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(lanceprime|lance-prime).*"
+        }
+      ],
+      "dest": "/lanceprime.html"
+    },
+    {
+      "src": "^/(lanceprime|lance-prime|leilao|leiloes|cadastro-leilao)/?$",
+      "dest": "/lanceprime.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(g4store|g4-store|lojag4|g4oficial).*"
+        }
+      ],
+      "dest": "/g4-store.html"
+    },
+    {
+      "src": "^/(g4-store|g4store|g4|loja-g4)/?$",
+      "dest": "/g4-store.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(carolinemaira|caroline-maira|dracaroline|dra-caroline|consultoriodentistas|consultorio-dentistas|consultorio-caroline).*"
         }
       ],
@@ -303,6 +331,26 @@
         }
       ],
       "dest": "/anakelly-martins.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(lanceprime|lance-prime).*"
+        }
+      ],
+      "dest": "/lanceprime.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(g4store|g4-store|lojag4|g4oficial).*"
+        }
+      ],
+      "dest": "/g4-store.html"
     },
     {
       "src": "/(.*)",

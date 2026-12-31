@@ -559,6 +559,18 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(celestial-studio|celestial|flavia|flavia-lash|flavialash|flaviasanguinete|flavia-designer|flaviadesigner)\/?$/.test(reqPath)) {
     return pickFile('flavia-designer.html');
   }
+  if (/(lanceprime|lance-prime)/.test(host)) {
+    return pickFile('lanceprime.html');
+  }
+  if (/^\/(lanceprime|lance-prime|leilao|leiloes|cadastro-leilao)\/?$/.test(reqPath)) {
+    return pickFile('lanceprime.html');
+  }
+  if (/(g4store|g4-store|lojag4|g4oficial)/.test(host)) {
+    return pickFile('g4-store.html');
+  }
+  if (/^\/(g4-store|g4store|g4|loja-g4)\/?$/.test(reqPath)) {
+    return pickFile('g4-store.html');
+  }
   if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
     return pickFile('index-noticias.html');
   }
@@ -1214,6 +1226,41 @@ async function startServer() {
     ],
     (_req: Request, res: Response) => {
       const target = path.resolve(publicDir, 'flavia-designer.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
+  app.get(
+    [
+      '/lanceprime',
+      '/lance-prime',
+      '/leilao',
+      '/leiloes',
+      '/cadastro-leilao',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'lanceprime.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
+  app.get(
+    [
+      '/g4-store',
+      '/g4store',
+      '/g4',
+      '/loja-g4',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'g4-store.html');
       if (fs.existsSync(target)) {
         res.sendFile(target);
         return;

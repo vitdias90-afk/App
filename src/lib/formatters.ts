@@ -90,6 +90,15 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   'flavia-lash-designer': 'https://flavia-designer.vercel.app',
   'flavia-designer': 'https://flavia-designer.vercel.app',
   flaviadesigner: 'https://flavia-designer.vercel.app',
+  lanceprime: 'https://lanceprime.vercel.app',
+  'lance-prime': 'https://lanceprime.vercel.app',
+  leilao: 'https://lanceprime.vercel.app',
+  leiloes: 'https://lanceprime.vercel.app',
+  'cadastro-leilao': 'https://lanceprime.vercel.app',
+  'g4-store': 'https://g4store.vercel.app',
+  g4store: 'https://g4store.vercel.app',
+  g4: 'https://g4store.vercel.app',
+  'loja-g4': 'https://g4store.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 

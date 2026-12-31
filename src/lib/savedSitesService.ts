@@ -151,6 +151,28 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'R. Pres. Euríco Gaspar Dutra, 257 · Pirapora - MG · @_celestial.stu',
   },
   {
+    id: 'builtin-lanceprime',
+    title: 'LancePrime · Leilões Online de Veículos',
+    path: '/lanceprime.html',
+    aliases: ['/lanceprime', '/leilao', '/leiloes', '/cadastro-leilao'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Plataforma original de leilões online de veículos com cadastro de arrematante em 3 etapas (PF/PJ, ViaCEP, envio de documentos), catálogo filtrável com calculadora de custos, sala de leilão ao vivo e calendário.',
+    highlightNote: 'Rota direta (/lanceprime) · Domínio planejado: lanceprime.vercel.app',
+  },
+  {
+    id: 'builtin-g4-store',
+    title: 'G4 Store · Moda Masculina & Streetwear',
+    path: '/g4-store.html',
+    aliases: ['/g4-store', '/g4store', '/g4', '/loja-g4'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Flagship Store em Preto Ônix e Dourado Metálico com palco 3D, catálogo inteligente (8 peças + filtros + busca), modal com Guia de Medidas, galeria panorâmica da boutique física e checkout WhatsApp com 5% OFF no Pix.',
+    highlightNote: 'Rua João França Barreto, Nº 210 · Pq. Eldorado · @g4.store_',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',
