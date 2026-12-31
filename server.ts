@@ -553,6 +553,12 @@ function resolveProductionHtml(req: Request, distDir: string): string {
   if (/^\/(anakelly|anakellymartins|anakelly-martins|espaco-kelly-beauty|espacokellybeauty|kellybeauty|kelly-beauty)\/?$/.test(reqPath)) {
     return pickFile('anakelly-martins.html');
   }
+  if (/(celestial|celestialstudio|celestial-studio|flaviasanguinete|flavia-lash|flavialash|flavia|flavia-designer|flaviadesigner)/.test(host)) {
+    return pickFile('flavia-designer.html');
+  }
+  if (/^\/(celestial-studio|celestial|flavia|flavia-lash|flavialash|flaviasanguinete|flavia-designer|flaviadesigner)\/?$/.test(reqPath)) {
+    return pickFile('flavia-designer.html');
+  }
   if (/^\/(gcmemfoco|gcm-em-foco|noticias|portal|jornal|diario)(\/[^/]+)?\/?$/.test(reqPath)) {
     return pickFile('index-noticias.html');
   }
@@ -1031,6 +1037,20 @@ async function startServer() {
   // 3. Direct MP4 Download (Attachment) & Streaming (Inline Range)
   app.get('/api/video/download/:file', (req: Request, res: Response) => {
     const rawFile = String(req.params.file || '');
+    if (rawFile === 'video-cortado.mp4' || rawFile === 'video-cortado') {
+      const publicCortado = path.resolve(__dirname, 'public/video-cortado.mp4');
+      if (fs.existsSync(publicCortado)) {
+        res.download(publicCortado, 'video-cortado.mp4');
+        return;
+      }
+    }
+    if (rawFile === 'capa-video-cortado.jpg') {
+      const publicCortadoCover = path.resolve(__dirname, 'public/capa-video-cortado.jpg');
+      if (fs.existsSync(publicCortadoCover)) {
+        res.download(publicCortadoCover, 'capa-video-cortado.jpg');
+        return;
+      }
+    }
     if (rawFile === 'video-clinica-victor-dias-9x16.mp4') {
       const publicClinica = path.resolve(__dirname, 'public/video-clinica-victor-dias-9x16.mp4');
       if (fs.existsSync(publicClinica)) {
@@ -1151,6 +1171,15 @@ async function startServer() {
     },
   );
 
+  app.get(['/video-player', '/player', '/ver-video'], (_req: Request, res: Response) => {
+    const target = path.resolve(publicDir, 'video-player.html');
+    if (fs.existsSync(target)) {
+      res.sendFile(target);
+      return;
+    }
+    res.status(404).send('Not found');
+  });
+
   app.get(
     [
       '/dra-caroline-maira',
@@ -1170,7 +1199,39 @@ async function startServer() {
     },
   );
 
+  app.get(
+    [
+      '/flavia-designer',
+      '/flaviadesigner',
+      '/flavia',
+      '/flavia-lash',
+      '/flavialash',
+      '/flaviasanguinete',
+      '/flavia-lash-designer',
+      '/lash-designer',
+      '/celestial-studio',
+      '/celestial',
+    ],
+    (_req: Request, res: Response) => {
+      const target = path.resolve(publicDir, 'flavia-designer.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      res.status(404).send('Not found');
+    },
+  );
+
   if (process.env.NODE_ENV !== 'production') {
+    app.get('/', (_req: Request, res: Response, next) => {
+      const target = path.resolve(publicDir, 'flavia-designer.html');
+      if (fs.existsSync(target)) {
+        res.sendFile(target);
+        return;
+      }
+      next();
+    });
+
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

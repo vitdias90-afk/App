@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flávia Designer | Cílios & Sobrancelhas • Pirapora/MG</title>
+  <meta name="google" content="notranslate" />
+  <meta name="description" content="Extensão de Cílios e Design de Sobrancelhas por Flávia Designer em Pirapora - MG. Volume Brasileiro, Egípcio, Fox Eyes, 5D, Lash Lifting e Visagismo. Agende no WhatsApp." />
+  <meta name="theme-color" content="#0A0908" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0908'/%3E%3Cpath d='M14 36c8-10 28-10 36 0-4-3-12-6-18-6s-14 3-18 6z' fill='%23D4A396'/%3E%3Cpath d='M20 28c4-6 16-6 24 0M25 22c3-4 11-4 14 0' stroke='%23E8C7B8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='39' r='3' fill='%23D4A396'/%3E%3C/svg%3E" />
+
+  <!-- Canonical & OpenGraph -->
+  <link rel="canonical" href="https://flavia-designer.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flávia Designer • Cílios & Sobrancelhas" />
+  <meta property="og:url" content="https://flavia-designer.vercel.app/" />
+  <meta property="og:title" content="Flávia Designer | Lash Designer & Sobrancelhas • Pirapora/MG" />
+  <meta property="og:description" content="Realce sua beleza com estilo! Extensão de cílios de alta retenção e design de sobrancelhas em Pirapora - MG." />
+  <meta property="og:image" content="https://flavia-designer.vercel.app/og-flavia-lash.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://flavia-designer.vercel.app/og-flavia-lash.jpg" />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0908',
+            'obsidian-light': '#12100E',
+            'obsidian-card': '#171513',
+            'rose-gold': '#D4A396',
+            'rose-gold-light': '#E2B5A9',
+            'rose-gold-dark': '#B88275',
+            champagne: '#E8C7B8',
+            'champagne-light': '#F3DCD1',
+            'off-white': '#F9F6F4',
+            'muted-gold': '#A89F91',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar & Luxury Glows */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2421;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 163, 150, 0.2);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4A396;
+    }
+
+    .glass-luxury {
+      background: rgba(18, 16, 14, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 163, 150, 0.16);
+    }
+
+    .glass-luxury-hover {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-luxury-hover:hover {
+      background: rgba(26, 23, 20, 0.88);
+      border-color: rgba(212, 163, 150, 0.45);
+      box-shadow: 0 16px 40px -10px rgba(212, 163, 150, 0.18);
+    }
+
+    .text-gradient-rose {
+      background: linear-gradient(135deg, #F9F6F4 20%, #E8C7B8 50%, #D4A396 85%, #B88275 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-rose-shimmer {
+      background: linear-gradient(135deg, #D4A396 0%, #E8C7B8 50%, #C58F81 100%);
+      background-size: 200% 200%;
+      transition: all 0.4s ease;
+    }
+    .btn-rose-shimmer:hover {
+      background-position: 100% 100%;
+      box-shadow: 0 8px 30px rgba(212, 163, 150, 0.35);
+    }
+
+    /* 3D Tilt perspective */
+    .tilt-card {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+    .tilt-inner {
+      transform: translateZ(24px);
+    }
+
+    /* Subtle shimmer border */
+    @keyframes borderGlow {
+      0%, 100% { border-color: rgba(212, 163, 150, 0.2); }
+      50% { border-color: rgba(232, 199, 184, 0.5); }
+    }
+    .border-glow {
+      animation: borderGlow 4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-off-white font-sans antialiased selection:bg-rose-gold selection:text-obsidian overflow-x-hidden">
+
+  <!-- ================= TOP LUXURY STATUS BAR ================= -->
+  <div class="w-full bg-[#080706] border-b border-rose-gold/15 py-2 px-4 text-xs tracking-wider z-50 relative">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-muted-gold">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-rose-gold font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-gold"></span>
+          PIRAPORA / MG • STUDIO PREMIUM
+        </span>
+        <span class="hidden sm:inline text-rose-gold/30">|</span>
+        <span class="hidden sm:inline">R. Pres. Euríco Gaspar Dutra, 257</span>
+      </div>
+      <div class="flex items-center gap-4 text-rose-gold-light font-medium">
+        <a href="https://instagram.com/_celestial.stu" target="_blank" rel="noopener" class="hover:text-off-white transition-colors flex items-center gap-1">
+          <span>@_celestial.stu</span>
+        </a>
+        <span class="text-rose-gold/30">•</span>
+        <a href="https://instagram.com/flaviasanguinete_" target="_blank" rel="noopener" class="hover:text-off-white transition-colors">
+          @flaviasanguinete_
+        </a>
+        <span class="text-rose-gold/30">•</span>
+        <a href="https://wa.me/5538984258315" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 transition-colors">
+          (38) 98425-8315
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 w-full z-40 bg-obsidian/85 backdrop-blur-md border-b border-rose-gold/15 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full border border-rose-gold/40 flex items-center justify-center bg-obsidian-light group-hover:border-rose-gold transition-colors">
+          <span class="font-serif italic text-2xl text-rose-gold">F</span>
+        </div>
+        <div>
+          <span class="font-serif text-2xl tracking-wider text-off-white font-semibold block leading-tight">Flávia</span>
+          <span class="text-[10px] tracking-[0.24em] uppercase text-rose-gold block font-semibold">Flávia Designer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-off-white/80">
+        <a href="#inicio" class="hover:text-rose-gold transition-colors">Início</a>
+        <a href="#catalogo" class="hover:text-rose-gold transition-colors">Catálogo 3D</a>
+        <a href="#metodo" class="hover:text-rose-gold transition-colors">O Procedimento</a>
+        <a href="#cuidados" class="hover:text-rose-gold transition-colors">Pré & Pós</a>
+        <a href="#studio" class="hover:text-rose-gold transition-colors">O Studio</a>
+        <a href="#localizacao" class="hover:text-rose-gold transition-colors">Localização</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a
+          href="#agendamento"
+          class="btn-rose-shimmer text-obsidian px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-lg shadow-rose-gold/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Agendar Horário
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="btnMobileMenu"
+        onclick="toggleMobileMenu()"
+        type="button"
+        class="md:hidden p-2 text-rose-gold hover:text-off-white focus:outline-none"
+        aria-label="Abrir menu"
+      >
+        <svg id="iconMenu" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden bg-obsidian-card border-b border-rose-gold/20 px-6 py-6 space-y-4">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block text-base font-medium text-off-white hover:text-rose-gold">Início</a>
+      <a href="#catalogo" onclick="toggleMobileMenu()" class="block text-base font-medium text-off-white hover:text-rose-gold">Catálogo de Serviços</a>
+      <a href="#metodo" onclick="toggleMobileMenu()" class="block text-base font-medium text-off-white hover:text-rose-gold">Passo a Passo da Sessão</a>
+      <a href="#cuidados" onclick="toggleMobileMenu()" class="block text-base font-medium text-off-white hover:text-rose-gold">Instruções Pré & Pós</a>
+      <a href="#studio" onclick="toggleMobileMenu()" class="block text-base font-medium text-off-white hover:text-rose-gold">Conheça o Studio</a>
+      <a href="#localizacao" onclick="toggleMobileMenu()" class="block text-base font-medium text-off-white hover:text-rose-gold">Localização & Mapa</a>
+      <a
+        href="#agendamento"
+        onclick="toggleMobileMenu()"
+        class="block text-center btn-rose-shimmer text-obsidian py-3 rounded-full text-xs font-bold uppercase tracking-wider mt-4"
+      >
+        Agendar Horário no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (100VW X 100VH) WITH THREE.JS ================= -->
+  <section id="inicio" class="relative w-full min-h-[92vh] lg:min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- WebGL Canvas for 3D silk curve & rose gold particles -->
+    <canvas id="threeCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Subtle radial dark scrim for readability -->
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,163,150,0.06)_0%,transparent_70%)] z-10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-20 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Editorial Typography & CTAs -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+          
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-rose-gold/30 bg-obsidian-light/80 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-rose-gold"></span>
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-rose-gold-light">
+              PIRAPORA / MG • STUDIO PREMIUM
+            </span>
+          </div>
+
+          <!-- Main Title -->
+          <div class="space-y-1">
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-normal tracking-tight text-off-white leading-[1.05]">
+              Flávia <span class="italic text-gradient-rose font-light block sm:inline">Lash Designer</span>
+            </h1>
+            <p class="font-serif text-2xl sm:text-3xl text-champagne/90 italic pt-1">
+              & Design de Sobrancelhas de Alto Padrão
+            </p>
+          </div>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-off-white/80 max-w-xl font-light leading-relaxed">
+            Realce sua beleza com estilo! Extensões de cílios com retenção extrema, isolamento fio a fio de precisão e visagismo facial em Pirapora.
+          </p>
+
+          <!-- Quote Card -->
+          <div class="glass-luxury p-4 sm:p-5 rounded-2xl border-l-4 border-l-rose-gold max-w-lg shadow-xl">
+            <p class="font-serif italic text-lg sm:text-xl text-off-white leading-snug">
+              “Beleza é cuidado, e cada detalhe faz toda a diferença.”
+            </p>
+            <span class="text-xs tracking-wider text-rose-gold-light block mt-2 font-medium">
+              — Flávia Sanguinete • Flávia Designer
+            </span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a
+              href="#agendamento"
+              class="btn-rose-shimmer text-obsidian px-8 py-4 rounded-full font-bold text-sm tracking-wider uppercase shadow-xl shadow-rose-gold/25 hover:scale-[1.03] active:scale-[0.98] transition-all flex items-center gap-3"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Agendar Horário
+            </a>
+
+            <a
+              href="#catalogo"
+              class="px-8 py-4 rounded-full font-semibold text-sm tracking-wider uppercase border border-rose-gold/40 text-off-white hover:border-rose-gold hover:bg-rose-gold/10 active:scale-[0.98] transition-all flex items-center gap-2 glass-luxury"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              Explorar Catálogo 3D
+            </a>
+          </div>
+
+          <!-- Badges Bar -->
+          <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-muted-gold border-t border-rose-gold/15 max-w-xl">
+            <div class="flex items-center gap-2">
+              <span class="text-rose-gold">✦</span> Fio a Fio Seguro
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-rose-gold">✦</span> Fios Tecnológicos
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-rose-gold">✦</span> Alta Retenção
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-rose-gold">✦</span> Visagismo Facial
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Flávia Portrait / Studio Highlight Frame -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-md aspect-[3/4] rounded-3xl overflow-hidden border border-rose-gold/30 shadow-2xl shadow-rose-gold/10 group">
+            <img
+              src="/assets/flavia/flavia-studio-espelho.jpg"
+              alt="Flávia Lash Designer no estúdio em Pirapora"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+
+            <!-- Floating Stamp -->
+            <div class="absolute top-4 right-4 glass-luxury py-2 px-3.5 rounded-full border border-rose-gold/30 flex items-center gap-2 text-[11px] text-rose-gold font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-rose-gold"></span>
+              Studio Aberto
+            </div>
+
+            <!-- Bottom Caption -->
+            <div class="absolute bottom-5 left-5 right-5 glass-luxury p-4 rounded-2xl border border-rose-gold/25">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-off-white">Flávia Sanguinete</h3>
+                  <p class="text-xs text-rose-gold-light">Lash Designer & Sobrancelhas</p>
+                </div>
+                <a
+                  href="https://instagram.com/_celestial.stu"
+                  target="_blank"
+                  rel="noopener"
+                  class="w-9 h-9 rounded-full bg-rose-gold/20 border border-rose-gold/40 flex items-center justify-center hover:bg-rose-gold hover:text-obsidian transition-colors text-rose-gold"
+                  title="Abrir Instagram"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE 3D CATALOG SECTION ================= -->
+  <section id="catalogo" class="py-24 relative bg-obsidian-light border-t border-b border-rose-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-gold/30 bg-obsidian text-rose-gold text-xs font-bold tracking-widest uppercase mb-3">
+          ✦ Catálogo Completo de Procedimentos ✦
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-off-white font-normal">
+          Menu de Serviços <span class="italic text-gradient-rose">& Valores</span>
+        </h2>
+        <p class="text-off-white/70 text-sm sm:text-base mt-3 font-light">
+          Técnicas modernas com fios tecnológicos e matérias-primas de alta pureza. Clique em <strong class="text-rose-gold font-semibold">“Como funciona?”</strong> para ver a ficha técnica detalhada.
+        </p>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <button
+            onclick="filterCatalog('all')"
+            id="tab-all"
+            class="catalog-tab px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-rose-gold text-obsidian shadow-md shadow-rose-gold/20"
+          >
+            Todos os Serviços (9)
+          </button>
+          <button
+            onclick="filterCatalog('cilios')"
+            id="tab-cilios"
+            class="catalog-tab px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-obsidian-card border border-rose-gold/25 text-off-white/80 hover:border-rose-gold"
+          >
+            Extensão de Cílios (7)
+          </button>
+          <button
+            onclick="filterCatalog('sobrancelhas')"
+            id="tab-sobrancelhas"
+            class="catalog-tab px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-obsidian-card border border-rose-gold/25 text-off-white/80 hover:border-rose-gold"
+          >
+            Design de Sobrancelhas (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Services Grid with 3D Tilt -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Javascript populates 9 dynamic cards with tilt effects -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PASSO A PASSO DA SESSÃO (EXPERIÊNCIA NO STUDIO) ================= -->
+  <section id="metodo" class="py-24 relative bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-rose-gold block mb-2">Protocolo de Excelência</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-off-white">
+          Como Funciona a Sua <span class="italic text-gradient-rose">Sessão no Studio</span>
+        </h2>
+        <p class="text-off-white/70 text-sm sm:text-base mt-2 font-light">
+          Um ambiente climatizado, acolhedor e biosseguro preparado para seu momento de autocuidado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Step 1 -->
+        <div class="glass-luxury glass-luxury-hover p-6 rounded-3xl relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-2xl bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold font-serif text-2xl font-bold mb-5 group-hover:scale-110 transition-transform">
+            01
+          </div>
+          <h3 class="font-serif text-2xl text-off-white font-semibold mb-2">Visagismo & Mapeamento</h3>
+          <p class="text-xs sm:text-sm text-off-white/70 leading-relaxed font-light">
+            Análise aprofundada do formato dos seus olhos, curvatura natural dos fios e o estilo ideal que valoriza a simetria única do seu rosto.
+          </p>
+          <div class="mt-4 pt-4 border-t border-rose-gold/15 text-[11px] text-rose-gold-light uppercase tracking-wider font-semibold">
+            ✦ Análise Personalizada
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-luxury glass-luxury-hover p-6 rounded-3xl relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-2xl bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold font-serif text-2xl font-bold mb-5 group-hover:scale-110 transition-transform">
+            02
+          </div>
+          <h3 class="font-serif text-2xl text-off-white font-semibold mb-2">Higienização Profunda</h3>
+          <p class="text-xs sm:text-sm text-off-white/70 leading-relaxed font-light">
+            Limpeza delicada com espuma oftalmologicamente testada para remover resíduos e oleosidade, garantindo fixação prolongada.
+          </p>
+          <div class="mt-4 pt-4 border-t border-rose-gold/15 text-[11px] text-rose-gold-light uppercase tracking-wider font-semibold">
+            ✦ Máxima Retenção
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-luxury glass-luxury-hover p-6 rounded-3xl relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-2xl bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold font-serif text-2xl font-bold mb-5 group-hover:scale-110 transition-transform">
+            03
+          </div>
+          <h3 class="font-serif text-2xl text-off-white font-semibold mb-2">Isolamento Fio a Fio</h3>
+          <p class="text-xs sm:text-sm text-off-white/70 leading-relaxed font-light">
+            Aplicação 100% individual sem colar na pálpebra ou unir fios. Conforto absoluto durante toda a sessão (1h30 a 2h de relaxamento).
+          </p>
+          <div class="mt-4 pt-4 border-t border-rose-gold/15 text-[11px] text-rose-gold-light uppercase tracking-wider font-semibold">
+            ✦ 100% Livre de Dor
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-luxury glass-luxury-hover p-6 rounded-3xl relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-2xl bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold font-serif text-2xl font-bold mb-5 group-hover:scale-110 transition-transform">
+            04
+          </div>
+          <h3 class="font-serif text-2xl text-off-white font-semibold mb-2">Finalização & Escovinha</h3>
+          <p class="text-xs sm:text-sm text-off-white/70 leading-relaxed font-light">
+            Polimerização com nano-bruma, alinhamento dos fios e entrega do kit de escovinha personalizada para seus cuidados diários em casa.
+          </p>
+          <div class="mt-4 pt-4 border-t border-rose-gold/15 text-[11px] text-rose-gold-light uppercase tracking-wider font-semibold">
+            ✦ Kit Cuidados Incluso
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= GUIA DE PRÉ E PÓS ATENDIMENTO ================= -->
+  <section id="cuidados" class="py-24 relative bg-obsidian-light border-t border-b border-rose-gold/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-rose-gold block mb-2">Orientações Essenciais</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-off-white">
+          Guia de <span class="italic text-gradient-rose">Pré & Pós-Atendimento</span>
+        </h2>
+        <p class="text-off-white/70 text-sm mt-2 font-light">
+          Seguir estas orientações garante segurança cirúrgica, durabilidade estendida e a retenção máxima dos seus fios.
+        </p>
+
+        <!-- Guide Selector Tabs -->
+        <div class="inline-flex p-1.5 rounded-full bg-obsidian border border-rose-gold/25 mt-6">
+          <button
+            onclick="switchGuide('pre')"
+            id="guide-tab-pre"
+            class="px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-rose-gold text-obsidian shadow-md"
+          >
+            Pré-Atendimento (Antes)
+          </button>
+          <button
+            onclick="switchGuide('pos')"
+            id="guide-tab-pos"
+            class="px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all text-off-white/70 hover:text-off-white"
+          >
+            Pós-Atendimento (Depois)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content: Pré-Atendimento -->
+      <div id="content-pre" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-full bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-off-white mb-2">Tempo da Sessão</h3>
+            <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+              Duração média de <strong>1h30 a 2h</strong>. O procedimento é realizado com isolamento calmo e seguro fio a fio para preservar sua saúde ocular.
+            </p>
+          </div>
+          <span class="text-[11px] text-rose-gold font-medium mt-4">✓ Reserve seu momento</span>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-full bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-off-white mb-2">Zero Maquiagem</h3>
+            <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+              Evite vir maquiada na região dos olhos, <strong>principalmente usando rímel</strong> ou delineadores à prova d'água, para não prejudicar a aderência da cola.
+            </p>
+          </div>
+          <span class="text-[11px] text-rose-gold font-medium mt-4">✓ Olhos 100% limpos</span>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-full bg-rose-gold/15 border border-rose-gold/40 flex items-center justify-center text-rose-gold mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-off-white mb-2">Lentes de Contato</h3>
+            <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+              Caso utilize lentes de contato gelatinosas ou rígidas, <strong>retire-as antes de iniciar</strong> a sessão para evitar qualquer ressecamento ou desconforto.
+            </p>
+          </div>
+          <span class="text-[11px] text-rose-gold font-medium mt-4">✓ Traga o estojo das lentes</span>
+        </div>
+      </div>
+
+      <!-- Tab Content: Pós-Atendimento (Hidden initially) -->
+      <div id="content-pos" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20">
+          <div class="text-rose-gold text-lg mb-2 font-bold">01. Primeiras 24 Horas</div>
+          <h3 class="font-serif text-xl text-off-white font-semibold mb-2">Sem Molhar</h3>
+          <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+            Fique no mínimo 24h sem molhar os cílios ou expô-los a vapor de chuveiro para que a cura do adesivo seja completada perfeitamente.
+          </p>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20">
+          <div class="text-rose-gold text-lg mb-2 font-bold">02. Fontes de Calor</div>
+          <h3 class="font-serif text-xl text-off-white font-semibold mb-2">Evitar Calor Intenso</h3>
+          <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+            Evite saunas, fogão aberto diretamente no rosto e secadores de cabelo muito próximos, que podem alterar a curvatura da fibra sintética.
+          </p>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20">
+          <div class="text-rose-gold text-lg mb-2 font-bold">03. Não Puxar</div>
+          <h3 class="font-serif text-xl text-off-white font-semibold mb-2">Remoção Profissional</h3>
+          <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+            Nunca puxe ou arranque as extensões em casa. O ciclo natural do fio faz ele cair sozinho, ou agende uma remoção química sem danos.
+          </p>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20">
+          <div class="text-rose-gold text-lg mb-2 font-bold">04. Higienização Diária</div>
+          <h3 class="font-serif text-xl text-off-white font-semibold mb-2">Sabonete Neutro</h3>
+          <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+            Lave os cílios diariamente após as 24h usando sabonete facial neutro líquido. Cílios limpos duram muito mais tempo!
+          </p>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20">
+          <div class="text-rose-gold text-lg mb-2 font-bold">05. Alinhamento</div>
+          <h3 class="font-serif text-xl text-off-white font-semibold mb-2">Escovinha Diária</h3>
+          <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+            Penteie delicadamente com a escovinha que você recebeu no final do seu atendimento, sempre da metade para as pontas.
+          </p>
+        </div>
+
+        <div class="glass-luxury p-6 rounded-3xl border border-rose-gold/20">
+          <div class="text-rose-gold text-lg mb-2 font-bold">06. Manutenção em Dia</div>
+          <h3 class="font-serif text-xl text-off-white font-semibold mb-2">A Cada 15 a 20 Dias</h3>
+          <p class="text-xs sm:text-sm text-off-white/75 font-light leading-relaxed">
+            Para manter o olhar sempre impecável e preenchido, agende sua manutenção periódica dentro da janela de 15 a 20 dias.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SIMULADOR DE AGENDAMENTO INTELIGENTE (WHATSAPP) ================= -->
+  <section id="agendamento" class="py-24 relative bg-obsidian">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="glass-luxury p-6 sm:p-10 lg:p-12 rounded-3xl border-glow relative overflow-hidden shadow-2xl">
+        
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-rose-gold block mb-2">Agendamento Exclusivo</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-off-white">
+            Simulador de <span class="italic text-gradient-rose">Pré-Agendamento</span>
+          </h2>
+          <p class="text-off-white/70 text-xs sm:text-sm mt-2 font-light">
+            Selecione o serviço e horário desejados. O valor é calculado automaticamente e a mensagem é enviada pronta para o WhatsApp da Flávia.
+          </p>
+        </div>
+
+        <form id="scheduleForm" onsubmit="handleScheduleSubmit(event)" class="space-y-6">
+          
+          <!-- Grid Form Inputs -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- 1. Procedimento -->
+            <div class="space-y-2">
+              <label for="schedService" class="block text-xs font-bold uppercase tracking-wider text-rose-gold-light">
+                1. Escolha o Procedimento
+              </label>
+              <select
+                id="schedService"
+                onchange="updateScheduleCalculation()"
+                class="w-full bg-obsidian-card border border-rose-gold/30 rounded-xl px-4 py-3.5 text-sm text-off-white focus:outline-none focus:border-rose-gold transition-colors"
+                required
+              >
+                <optgroup label="Extensão de Cílios">
+                  <option value="Volume Brasileiro" selected>Volume Brasileiro</option>
+                  <option value="Volume Egípcio">Volume Egípcio</option>
+                  <option value="Efeito Fox (Fox Eyes)">Efeito Fox (Fox Eyes)</option>
+                  <option value="Volume 5D">Volume 5D</option>
+                  <option value="Volume Luxo">Volume Luxo</option>
+                  <option value="Volume 5D Marrom">Volume 5D Marrom</option>
+                  <option value="Lash Lifting">Lash Lifting (R$ 85,00)</option>
+                </optgroup>
+                <optgroup label="Design de Sobrancelhas">
+                  <option value="Design Simples">Design Simples (R$ 20,00)</option>
+                  <option value="Design com Henna">Design com Henna (R$ 30,00)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- 2. Tipo de Atendimento -->
+            <div class="space-y-2">
+              <label for="schedType" class="block text-xs font-bold uppercase tracking-wider text-rose-gold-light">
+                2. Tipo de Sessão
+              </label>
+              <select
+                id="schedType"
+                onchange="updateScheduleCalculation()"
+                class="w-full bg-obsidian-card border border-rose-gold/30 rounded-xl px-4 py-3.5 text-sm text-off-white focus:outline-none focus:border-rose-gold transition-colors"
+                required
+              >
+                <option value="aplicacao">Aplicação Inicial Completa</option>
+                <option value="manutencao_15_20">Manutenção (15 a 20 dias)</option>
+                <option value="manutencao_20_plus">Manutenção (+20 dias)</option>
+              </select>
+            </div>
+
+            <!-- 3. Data Desejada -->
+            <div class="space-y-2">
+              <label for="schedDate" class="block text-xs font-bold uppercase tracking-wider text-rose-gold-light">
+                3. Data Preferida
+              </label>
+              <input
+                type="date"
+                id="schedDate"
+                onchange="updateScheduleCalculation()"
+                class="w-full bg-obsidian-card border border-rose-gold/30 rounded-xl px-4 py-3.5 text-sm text-off-white focus:outline-none focus:border-rose-gold transition-colors"
+                required
+              />
+            </div>
+
+            <!-- 4. Período do Dia -->
+            <div class="space-y-2">
+              <label for="schedPeriod" class="block text-xs font-bold uppercase tracking-wider text-rose-gold-light">
+                4. Período do Dia
+              </label>
+              <select
+                id="schedPeriod"
+                onchange="updateScheduleCalculation()"
+                class="w-full bg-obsidian-card border border-rose-gold/30 rounded-xl px-4 py-3.5 text-sm text-off-white focus:outline-none focus:border-rose-gold transition-colors"
+                required
+              >
+                <option value="Manhã (09:00 às 12:00)">Manhã (09:00 às 12:00)</option>
+                <option value="Tarde (13:30 às 18:00)" selected>Tarde (13:30 às 18:00)</option>
+                <option value="Noite (A partir das 18:00)">Noite (A partir das 18:00)</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Dynamic Price Showcase Box -->
+          <div class="bg-obsidian-card/90 border border-rose-gold/25 p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-rose-gold uppercase tracking-wider font-semibold block">Valor do Procedimento</span>
+              <span id="priceLabelDetails" class="text-xs text-off-white/70 block mt-0.5">Aplicação inicial de Volume Brasileiro</span>
+            </div>
+            <div class="text-right">
+              <span id="priceDisplay" class="font-serif text-3xl sm:text-4xl font-bold text-gradient-rose">
+                R$ 100,00
+              </span>
+            </div>
+          </div>
+
+          <!-- Checkbox Pre-Care awareness -->
+          <div class="flex items-start gap-3 bg-obsidian p-4 rounded-xl border border-rose-gold/20">
+            <input
+              type="checkbox"
+              id="schedConsent"
+              class="mt-1 w-4 h-4 rounded border-rose-gold/40 text-rose-gold focus:ring-rose-gold bg-obsidian-card"
+              required
+            />
+            <label for="schedConsent" class="text-xs text-off-white/80 leading-relaxed cursor-pointer select-none">
+              Li e estou ciente das instruções de <strong>Pré-Atendimento</strong> (vir sem maquiagem/rímel nos olhos e ciente da duração média de 1h30 a 2h para isolamento seguro dos fios).
+            </label>
+          </div>
+
+          <!-- Live WhatsApp Message Preview -->
+          <div class="space-y-1.5">
+            <span class="text-[11px] uppercase tracking-wider text-muted-gold font-semibold block">
+              Pré-visualização da Mensagem no WhatsApp:
+            </span>
+            <div id="waPreview" class="bg-obsidian-light p-3.5 rounded-xl border border-rose-gold/15 text-xs text-off-white/80 font-mono whitespace-pre-wrap leading-relaxed">
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="w-full btn-rose-shimmer text-obsidian py-4 px-6 rounded-2xl font-bold text-sm tracking-wider uppercase shadow-xl shadow-rose-gold/25 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-3"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3"/></svg>
+            Confirmar Pré-Agendamento no WhatsApp
+          </button>
+
+          <p class="text-center text-[11px] text-muted-gold">
+            Número oficial: <strong>+55 (38) 98425-8315</strong> • Atendimento humanizado direto com a Flávia
+          </p>
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SOBRE A FLÁVIA & O STUDIO ================= -->
+  <section id="studio" class="py-24 relative bg-obsidian-light border-t border-rose-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Image Collage -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="rounded-3xl overflow-hidden border border-rose-gold/25 shadow-xl aspect-[3/4]">
+              <img
+                src="/assets/flavia/flavia-perfil-celestial.jpg"
+                alt="Flávia Flávia Designer Pirapora"
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="glass-luxury p-4 rounded-2xl border border-rose-gold/20 text-center">
+              <span class="font-serif text-2xl font-bold text-gradient-rose block">100%</span>
+              <span class="text-[11px] text-off-white/70 uppercase tracking-wider">Isolamento Seguro</span>
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-8">
+            <div class="glass-luxury p-4 rounded-2xl border border-rose-gold/20 text-center">
+              <span class="font-serif text-2xl font-bold text-gradient-rose block">Premium</span>
+              <span class="text-[11px] text-off-white/70 uppercase tracking-wider">Fios Tecnológicos</span>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-rose-gold/25 shadow-xl aspect-[3/4]">
+              <img
+                src="/assets/flavia/cilios-volume-luxo.jpg"
+                alt="Extensão de Cílios de Luxo em Pirapora"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Institutional Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-rose-gold block">Sobre a Especialista</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-off-white leading-tight">
+            Flávia Sanguinete <br />
+            <span class="italic text-gradient-rose font-light">Lash & Brow Designer</span>
+          </h2>
+
+          <p class="text-off-white/80 text-sm sm:text-base font-light leading-relaxed">
+            Localizada em Pirapora/MG, Flávia é especialista dedicada a realçar a beleza feminina através de técnicas avançadas de extensão de cílios tecnológica e visagismo de sobrancelhas.
+          </p>
+
+          <p class="text-off-white/80 text-sm sm:text-base font-light leading-relaxed">
+            Com a <strong>Flávia Designer</strong>, cada atendimento é personalizado. Respeitamos a fisiologia e o ciclo de crescimento dos seus fios naturais com isolamento individual milimétrico, garantindo conforto, leveza extrema e zero ardência ou peso nos olhos.
+          </p>
+
+          <!-- Quote Highlight -->
+          <div class="glass-luxury p-5 rounded-2xl border-l-4 border-l-rose-gold">
+            <p class="font-serif italic text-lg text-off-white">
+              “Realçar sua beleza é um ato de cuidado e amor próprio. Permita que seus cílios e sobrancelhas expressem a confiança que você merece!”
+            </p>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="https://instagram.com/_celestial.stu"
+              target="_blank"
+              rel="noopener"
+              class="glass-luxury px-5 py-3 rounded-full text-xs font-semibold text-off-white hover:text-rose-gold hover:border-rose-gold transition-colors flex items-center gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @_celestial.stu
+            </a>
+
+            <a
+              href="https://instagram.com/flaviasanguinete_"
+              target="_blank"
+              rel="noopener"
+              class="glass-luxury px-5 py-3 rounded-full text-xs font-semibold text-off-white hover:text-rose-gold hover:border-rose-gold transition-colors flex items-center gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @flaviasanguinete_
+            </a>
+
+            <a
+              href="https://wa.me/5538984258315"
+              target="_blank"
+              rel="noopener"
+              class="btn-rose-shimmer text-obsidian px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider shadow-md hover:scale-105 transition-all"
+            >
+              Falar no WhatsApp
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LOCALIZAÇÃO & GOOGLE MAPS ================= -->
+  <section id="localizacao" class="py-24 relative bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-rose-gold block mb-2">Venha nos Conhecer</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-off-white">
+          Localização <span class="italic text-gradient-rose">do Studio</span>
+        </h2>
+        <p class="text-off-white/70 text-sm mt-2 font-light">
+          Ambiente privativo, seguro e de fácil acesso no coração de Pirapora / MG.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Address Card -->
+        <div class="lg:col-span-5 glass-luxury p-8 rounded-3xl border border-rose-gold/25 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-gold/15 text-rose-gold text-xs font-semibold">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Endereço Oficial
+            </div>
+
+            <h3 class="font-serif text-2xl text-off-white font-bold">
+              Flávia Designer • Flávia
+            </h3>
+
+            <p class="text-sm text-off-white/80 leading-relaxed font-light">
+              <strong>Rua Pres. Euríco Gaspar Dutra, 257</strong><br />
+              Pirapora - MG, Brasil
+            </p>
+
+            <div class="pt-4 border-t border-rose-gold/15 space-y-2 text-xs text-muted-gold">
+              <p><strong class="text-off-white">Horário de Atendimento:</strong> Segunda a Sábado com agendamento prévio</p>
+              <p><strong class="text-off-white">WhatsApp Direto:</strong> +55 (38) 98425-8315</p>
+              <p><strong class="text-off-white">Instagram:</strong> @_celestial.stu</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-4">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Presidente+Eurico+Gaspar+Dutra+257+Pirapora+MG"
+              target="_blank"
+              rel="noopener"
+              class="w-full py-3.5 px-5 rounded-2xl bg-rose-gold text-obsidian text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 hover:bg-rose-gold-light transition-all shadow-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Abrir Rota no Google Maps / Waze
+            </a>
+          </div>
+        </div>
+
+        <!-- Google Maps Iframe -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-rose-gold/25 shadow-2xl min-h-[380px]">
+          <iframe
+            src="https://maps.google.com/maps?q=Rua+Presidente+Eurico+Gaspar+Dutra,+257,+Pirapora+-+MG&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0; min-height: 420px; filter: invert(90%) hue-rotate(180deg) contrast(90%);"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Flávia Designer Flávia em Pirapora MG"
+          ></iframe>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MODAL DETALHADO DO SERVIÇO ("COMO FUNCIONA?") ================= -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md">
+    <div class="glass-luxury w-full max-w-xl rounded-3xl border border-rose-gold/30 p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      
+      <!-- Close button -->
+      <button
+        onclick="closeModal()"
+        type="button"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian-card border border-rose-gold/30 flex items-center justify-center text-rose-gold hover:text-off-white hover:border-rose-gold transition-colors"
+        aria-label="Fechar modal"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Modal Content Area -->
+      <div id="modalBody">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FOOTER EDITORIAL ================= -->
+  <footer class="bg-[#070605] border-t border-rose-gold/15 py-16 text-off-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-rose-gold/15 items-center">
+        
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-rose-gold/40 flex items-center justify-center bg-obsidian text-rose-gold font-serif text-xl italic font-bold">
+              F
+            </div>
+            <div>
+              <span class="font-serif text-2xl font-bold text-off-white block">Flávia Sanguinete</span>
+              <span class="text-xs uppercase tracking-widest text-rose-gold block font-semibold">Flávia Designer • Pirapora/MG</span>
+            </div>
+          </div>
+          <p class="font-serif italic text-base sm:text-lg text-champagne/90 max-w-md font-light leading-relaxed">
+            “Realçar sua beleza é um ato de cuidado e amor próprio. Permita que seus cílios e sobrancelhas expressem a confiança que você merece!”
+          </p>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col md:items-end space-y-3 text-sm">
+          <p class="text-off-white font-medium">📍 R. Pres. Euríco Gaspar Dutra, 257 — Pirapora/MG</p>
+          <div class="flex flex-wrap gap-4 text-xs">
+            <a href="https://instagram.com/_celestial.stu" target="_blank" rel="noopener" class="text-rose-gold hover:text-off-white transition-colors">
+              Instagram: @_celestial.stu
+            </a>
+            <span class="text-rose-gold/30">•</span>
+            <a href="https://instagram.com/flaviasanguinete_" target="_blank" rel="noopener" class="text-rose-gold hover:text-off-white transition-colors">
+              Pessoal: @flaviasanguinete_
+            </a>
+          </div>
+          <p class="text-emerald-400 font-semibold text-sm">
+            WhatsApp: +55 (38) 98425-8315
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-gold gap-4">
+        <p>© 2026 Flávia Designer. Todos os direitos reservados.</p>
+        <p class="font-light">Design Editorial 3D de Alto Padrão</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <a
+    href="https://wa.me/5538984258315?text=Ol%C3%A1%20Fl%C3%A1via!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20com%20a%20Fl%C3%A1via%20Designer."
+    target="_blank"
+    rel="noopener"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3.5 px-5 rounded-full shadow-2xl shadow-emerald-950/60 transition-all hover:scale-105 active:scale-95 group"
+    aria-label="Falar no WhatsApp com a Flávia"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3"/></svg>
+    <span class="hidden sm:inline text-xs uppercase tracking-wider">Agendar no WhatsApp</span>
+  </a>
+
+  <!-- ================= SCRIPTS & 3D WEBGL LOGIC ================= -->
+  <script>
+    // 1. DATA OF THE 9 PROCEDURES
+    const SERVICES = [
+      {
+        id: 'vol-brasileiro',
+        name: 'Volume Brasileiro',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-volume-brasileiro.jpg',
+        tag: 'Mais Pedido',
+        badgeColor: 'bg-rose-gold text-obsidian',
+        prices: {
+          aplicacao: 100,
+          manutencao_15_20: 60,
+          manutencao_20_plus: 70
+        },
+        summary: 'Fios tecnológicos em formato "Y" entrelaçados para volume marcante com leveza extrema e retenção máxima.',
+        techDetails: 'Utiliza fios tecnológicos ultrafinos prensados em formato de "Y" que abraçam o fio natural. Proporciona um efeito visual encorpado, simétrico e extremamente fofo, pesando menos de metade de um tufo tradicional.',
+        duration: '1h30 a 2h00',
+        durability: 'Manutenção recomendada a cada 15 a 20 dias'
+      },
+      {
+        id: 'vol-egipcio',
+        name: 'Volume Egípcio',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-volume-egipcio.jpg',
+        tag: 'Efeito Aveludado',
+        badgeColor: 'bg-champagne text-obsidian',
+        prices: {
+          aplicacao: 100,
+          manutencao_15_20: 60,
+          manutencao_20_plus: 70
+        },
+        summary: 'Fios tridimensionais em formato "W" que criam acabamento denso, olhar magnético e alta maciez.',
+        techDetails: 'Tecnologia de ponta com leques pré-formados em "W" (3D). Garante preenchimento imediato de falhas naturais, criando uma linha de cílios homogênea, efeito delineado sutil e suavidade ao toque.',
+        duration: '1h40 a 2h00',
+        durability: 'Manutenção recomendada a cada 15 a 20 dias'
+      },
+      {
+        id: 'fox-eyes',
+        name: 'Efeito Fox (Fox Eyes)',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-efeito-fox.jpg',
+        tag: 'Olhar Marcante',
+        badgeColor: 'bg-rose-gold text-obsidian',
+        prices: {
+          aplicacao: 100,
+          manutencao_15_20: 60,
+          manutencao_20_plus: 60
+        },
+        summary: 'Mapeamento estratégico com fios alongados no canto externo que levantam o olhar estilo delineado sensual.',
+        techDetails: 'Mapping exclusivo com transição suave de curvaturas (C para L/M) no terço final dos olhos. Produz efeito visual de lifting instantâneo, sensualidade e elegância.',
+        duration: '1h40 a 2h00',
+        durability: 'Manutenção recomendada a cada 15 a 20 dias'
+      },
+      {
+        id: 'vol-5d',
+        name: 'Volume 5D',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-volume-luxo.jpg',
+        tag: 'Densidade Máxima',
+        badgeColor: 'bg-rose-gold-dark text-off-white',
+        prices: {
+          aplicacao: 100,
+          manutencao_15_20: 60,
+          manutencao_20_plus: 70
+        },
+        summary: 'Leques artesanais com 5 fios ultrafinos para quem deseja impacto cinematográfico e olhar dramático.',
+        techDetails: 'Aplicação com fans 5D de espessura 0.05mm ultra-leve, respeitando o peso saudável do fio natural. Ideal para eventos especiais, sessões fotográficas ou para quem ama densidade absoluta.',
+        duration: '2h00',
+        durability: 'Manutenção recomendada a cada 15 a 20 dias'
+      },
+      {
+        id: 'vol-luxo',
+        name: 'Volume Luxo',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-volume-luxo.jpg',
+        tag: 'Assinatura Exclusiva',
+        badgeColor: 'bg-rose-gold text-obsidian',
+        prices: {
+          aplicacao: 100,
+          manutencao_15_20: 60,
+          manutencao_20_plus: 70
+        },
+        summary: 'Combinação refinada de curvaturas e texturas exclusivas desenhadas sob medida para sua simetria facial.',
+        techDetails: 'Protocolo de assinatura da Flávia Designer com fios de seda matte e curvaturas híbridas. Cria um degradê com profundidade multidimensional, acabamento impecável e caimento natural.',
+        duration: '2h00',
+        durability: 'Manutenção recomendada a cada 15 a 20 dias'
+      },
+      {
+        id: 'vol-5d-marrom',
+        name: 'Volume 5D Marrom',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-volume-marrom.jpg',
+        tag: 'Tendência 2026',
+        badgeColor: 'bg-amber-800 text-amber-100',
+        prices: {
+          aplicacao: 100,
+          manutencao_15_20: 60,
+          manutencao_20_plus: 70
+        },
+        summary: 'Toda a densidade do 5D em fios tonalidade marrom chocolate para um olhar doce, sofisticado e harmônico.',
+        techDetails: 'Fios tingidos em tom café/chocolate de alto brilho. Perfeito para peles claras, loiras, ruivas ou para quem busca a densidade volumosa com uma suavidade visual sem o contraste pesado do preto.',
+        duration: '2h00',
+        durability: 'Manutenção recomendada a cada 15 a 20 dias'
+      },
+      {
+        id: 'lash-lifting',
+        name: 'Lash Lifting',
+        category: 'cilios',
+        image: '/assets/flavia/cilios-lash-lifting.jpg',
+        tag: 'Fios Naturais',
+        badgeColor: 'bg-teal-900/80 text-teal-200 border border-teal-500/30',
+        prices: {
+          aplicacao: 85,
+          manutencao_15_20: 85,
+          manutencao_20_plus: 85
+        },
+        summary: 'Nutrição profunda, alinhamento e tintura dos próprios cílios naturais. Efeito rímel duradouro sem extensões.',
+        techDetails: 'Tratamento à base de queratina e aminoácidos que acopla, curva desde a raiz e pigmenta seus cílios naturais. Não requer manutenções quinzenais e permite usar rímel e molhar normalmente após 24h.',
+        duration: '1h00 a 1h15',
+        durability: 'Duração média de 6 a 8 semanas'
+      },
+      {
+        id: 'design-simples',
+        name: 'Design Simples (Visagismo)',
+        category: 'sobrancelhas',
+        image: '/assets/flavia/sobrancelha-design-piercing.jpg',
+        tag: 'Harmonização',
+        badgeColor: 'bg-rose-gold text-obsidian',
+        prices: {
+          aplicacao: 20,
+          manutencao_15_20: 20,
+          manutencao_20_plus: 20
+        },
+        summary: 'Mapeamento geométrico facial preciso e remoção de excessos para um alinhamento natural e elegante.',
+        techDetails: 'Medição com paquímetro e visagismo facial para respeitar a estrutura óssea do rosto. Remoção milimétrica com pinça de precisão e finalização calmante.',
+        duration: '30 a 40 minutos',
+        durability: 'Manutenção a cada 15 a 20 dias'
+      },
+      {
+        id: 'design-henna',
+        name: 'Design com Henna',
+        category: 'sobrancelhas',
+        image: '/assets/flavia/sobrancelha-design-henna.jpg',
+        tag: 'Alta Fixação',
+        badgeColor: 'bg-champagne text-obsidian',
+        prices: {
+          aplicacao: 30,
+          manutencao_15_20: 30,
+          manutencao_20_plus: 30
+        },
+        summary: 'Mapeamento estratégico com henna de fixação premium para preencher falhas e dar volume sombreado natural.',
+        techDetails: 'Design completo com aplicação de henna premium na tonalidade ideal da sua pele e cabelo. Efeito degradê (ombré brows) que não pesa na expressão e realça o contorno do olhar.',
+        duration: '45 minutos',
+        durability: 'Fixação de 7 a 15 dias dependendo do tipo de pele'
+      }
+    ];
+
+    // 2. RENDER CATALOG CARDS WITH 3D TILT
+    function renderCatalogCards(items) {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = items.map(s => {
+        const isSinglePrice = s.category === 'sobrancelhas' || s.id === 'lash-lifting';
+        const priceLabel = isSinglePrice
+          ? `<div class="text-xl font-bold font-serif text-rose-gold">R$ ${s.prices.aplicacao.toFixed(2).replace('.', ',')}</div>`
+          : `
+            <div class="space-y-0.5 text-right">
+              <div class="text-xs text-muted-gold">Aplicação: <strong class="text-off-white text-sm">R$ ${s.prices.aplicacao.toFixed(2).replace('.', ',')}</strong></div>
+              <div class="text-[11px] text-rose-gold-light">Manut. 15-20d: R$ ${s.prices.manutencao_15_20.toFixed(2).replace('.', ',')}</div>
+            </div>
+          `;
+
+        return `
+          <div class="tilt-card group" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+            <div class="tilt-inner glass-luxury p-5 rounded-3xl border border-rose-gold/20 flex flex-col justify-between h-full transition-all duration-300 group-hover:border-rose-gold/50 group-hover:shadow-2xl group-hover:shadow-rose-gold/15">
+              
+              <!-- Card Image & Badge -->
+              <div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 border border-rose-gold/20">
+                <img
+                  src="${s.image}"
+                  alt="${s.name}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${s.badgeColor} shadow-md">
+                  ${s.tag}
+                </span>
+              </div>
+
+              <!-- Title & Category -->
+              <div class="space-y-2 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-rose-gold block">
+                    ${s.category === 'cilios' ? 'Extensão de Cílios' : 'Design de Sobrancelhas'}
+                  </span>
+                  <h3 class="font-serif text-2xl text-off-white font-semibold">${s.name}</h3>
+                  <p class="text-xs text-off-white/70 mt-1 font-light leading-relaxed line-clamp-3">
+                    ${s.summary}
+                  </p>
+                </div>
+
+                <!-- Price and Action Row -->
+                <div class="pt-4 border-t border-rose-gold/15 mt-4 flex items-center justify-between">
+                  <div>
+                    ${priceLabel}
+                  </div>
+                  <button
+                    onclick="openModal('${s.id}')"
+                    type="button"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-gold border border-rose-gold/30 hover:bg-rose-gold hover:text-obsidian transition-colors"
+                  >
+                    Como funciona?
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3. TILT EFFECT HANDLERS
+    function handleTilt(e, card) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -9;
+      const rotateY = ((x - centerX) / centerX) * 9;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    }
+
+    function resetTilt(card) {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    }
+
+    // 4. CATALOG FILTERING
+    function filterCatalog(category) {
+      const tabs = ['all', 'cilios', 'sobrancelhas'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (t === category) {
+          btn.className = 'catalog-tab px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-rose-gold text-obsidian shadow-md shadow-rose-gold/20';
+        } else {
+          btn.className = 'catalog-tab px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-obsidian-card border border-rose-gold/25 text-off-white/80 hover:border-rose-gold';
+        }
+      });
+
+      if (category === 'all') {
+        renderCatalogCards(SERVICES);
+      } else {
+        renderCatalogCards(SERVICES.filter(s => s.category === category));
+      }
+    }
+
+    // 5. MODAL SYSTEM
+    function openModal(serviceId) {
+      const s = SERVICES.find(x => x.id === serviceId);
+      if (!s) return;
+
+      const isSinglePrice = s.category === 'sobrancelhas' || s.id === 'lash-lifting';
+      const pricesHtml = isSinglePrice
+        ? `<div class="p-3 bg-obsidian rounded-xl border border-rose-gold/20 text-center"><span class="text-xs text-rose-gold block">Valor Único</span><strong class="font-serif text-2xl text-off-white">R$ ${s.prices.aplicacao.toFixed(2).replace('.', ',')}</strong></div>`
+        : `
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2.5 bg-obsidian rounded-xl border border-rose-gold/20">
+              <span class="text-[10px] text-muted-gold block">Aplicação</span>
+              <strong class="text-off-white text-sm">R$ ${s.prices.aplicacao.toFixed(2).replace('.', ',')}</strong>
+            </div>
+            <div class="p-2.5 bg-obsidian rounded-xl border border-rose-gold/20">
+              <span class="text-[10px] text-rose-gold block">Manut. 15-20d</span>
+              <strong class="text-off-white text-sm">R$ ${s.prices.manutencao_15_20.toFixed(2).replace('.', ',')}</strong>
+            </div>
+            <div class="p-2.5 bg-obsidian rounded-xl border border-rose-gold/20">
+              <span class="text-[10px] text-rose-gold-light block">Manut. +20d</span>
+              <strong class="text-off-white text-sm">R$ ${s.prices.manutencao_20_plus.toFixed(2).replace('.', ',')}</strong>
+            </div>
+          </div>
+        `;
+
+      const modalBody = document.getElementById('modalBody');
+      modalBody.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-gold bg-rose-gold/15 px-3 py-1 rounded-full border border-rose-gold/30">
+              ${s.tag}
+            </span>
+            <span class="text-xs text-muted-gold">Flávia Designer • Pirapora</span>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <img src="${s.image}" alt="${s.name}" class="w-20 h-20 rounded-2xl object-cover border border-rose-gold/30" />
+            <div>
+              <h3 class="font-serif text-3xl font-bold text-off-white">${s.name}</h3>
+              <p class="text-xs text-rose-gold-light mt-0.5">Duração média: ${s.duration}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-gold">Explicação Técnica & Benefícios:</h4>
+            <p class="text-sm text-off-white/80 leading-relaxed font-light">
+              ${s.techDetails}
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-gold">Tabela de Investimento:</h4>
+            ${pricesHtml}
+          </div>
+
+          <div class="p-3.5 bg-obsidian-light rounded-xl border border-rose-gold/15 text-xs text-muted-gold flex items-center gap-2">
+            <span class="text-rose-gold text-base">✦</span>
+            <span>${s.durability}</span>
+          </div>
+
+          <div class="pt-2 flex gap-3">
+            <button
+              onclick="selectServiceInScheduler('${s.name}')"
+              type="button"
+              class="w-full btn-rose-shimmer text-obsidian py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Selecionar no Agendador WhatsApp
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('serviceModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('serviceModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close on background click
+    document.getElementById('serviceModal')?.addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // 6. SCHEDULER & WHATSAPP LOGIC
+    function selectServiceInScheduler(serviceName) {
+      closeModal();
+      const select = document.getElementById('schedService');
+      if (select) {
+        select.value = serviceName;
+        updateScheduleCalculation();
+      }
+      const anchor = document.getElementById('agendamento');
+      anchor?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateScheduleCalculation() {
+      const serviceName = document.getElementById('schedService').value;
+      const type = document.getElementById('schedType').value;
+      const dateVal = document.getElementById('schedDate').value;
+      const period = document.getElementById('schedPeriod').value;
+
+      const s = SERVICES.find(x => x.name === serviceName) || SERVICES[0];
+
+      let price = s.prices.aplicacao;
+      let typeLabel = 'Aplicação Inicial';
+
+      const isSinglePrice = s.category === 'sobrancelhas' || s.id === 'lash-lifting';
+
+      // Hide or show type selector if single price
+      const typeSelect = document.getElementById('schedType');
+      if (isSinglePrice) {
+        price = s.prices.aplicacao;
+        typeLabel = 'Procedimento Completo';
+        typeSelect.disabled = true;
+        typeSelect.classList.add('opacity-50');
+      } else {
+        typeSelect.disabled = false;
+        typeSelect.classList.remove('opacity-50');
+        if (type === 'manutencao_15_20') {
+          price = s.prices.manutencao_15_20;
+          typeLabel = 'Manutenção (15 a 20 dias)';
+        } else if (type === 'manutencao_20_plus') {
+          price = s.prices.manutencao_20_plus;
+          typeLabel = 'Manutenção (+20 dias)';
+        }
+      }
+
+      document.getElementById('priceDisplay').textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
+      document.getElementById('priceLabelDetails').textContent = `${serviceName} • ${typeLabel}`;
+
+      let formattedDate = 'A combinar';
+      if (dateVal) {
+        const parts = dateVal.split('-');
+        if (parts.length === 3) formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      const message = `Olá Flávia! Gostaria de pré-agendar um horário com a Flávia Designer:
+
+✦ Serviço: ${serviceName}
+✦ Tipo: ${typeLabel}
+✦ Investimento: R$ ${price.toFixed(2).replace('.', ',')}
+✦ Data preferida: ${formattedDate}
+✦ Período: ${period}
+
+Já li e estou ciente das instruções de pré-atendimento. Você tem disponibilidade neste horário?`;
+
+      document.getElementById('waPreview').textContent = message;
+    }
+
+    function handleScheduleSubmit(e) {
+      e.preventDefault();
+      const message = document.getElementById('waPreview').textContent;
+      const phone = '5538984258315';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // 7. PRE & POST CARE TABS
+    function switchGuide(type) {
+      const preBtn = document.getElementById('guide-tab-pre');
+      const posBtn = document.getElementById('guide-tab-pos');
+      const preContent = document.getElementById('content-pre');
+      const posContent = document.getElementById('content-pos');
+
+      if (type === 'pre') {
+        preBtn.className = 'px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-rose-gold text-obsidian shadow-md';
+        posBtn.className = 'px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all text-off-white/70 hover:text-off-white';
+        preContent.classList.remove('hidden');
+        posContent.classList.add('hidden');
+      } else {
+        posBtn.className = 'px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-rose-gold text-obsidian shadow-md';
+        preBtn.className = 'px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all text-off-white/70 hover:text-off-white';
+        posContent.classList.remove('hidden');
+        preContent.classList.add('hidden');
+      }
+    }
+
+    // 8. MOBILE DRAWER
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Set default tomorrow date in datepicker
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalogCards(SERVICES);
+      
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const yyyy = tomorrow.getFullYear();
+      const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const dd = String(tomorrow.getDate()).padStart(2, '0');
+      const dateInput = document.getElementById('schedDate');
+      if (dateInput) {
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+      updateScheduleCalculation();
+
+      // Init Three.js Background
+      initThreeHero();
+    });
+
+    // 9. THREE.JS 3D HERO CANVAS (Rose Gold Particles & Parametric Curved Silk Lash)
+    function initThreeHero() {
+      const canvas = document.getElementById('threeCanvas');
+      if (!canvas || !window.THREE) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 24;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+      scene.add(ambientLight);
+
+      const pointLight1 = new THREE.PointLight(0xD4A396, 2.5, 50);
+      pointLight1.position.set(12, 10, 15);
+      scene.add(pointLight1);
+
+      const pointLight2 = new THREE.PointLight(0xE8C7B8, 1.8, 50);
+      pointLight2.position.set(-12, -8, 10);
+      scene.add(pointLight2);
+
+      // Group for mouse parallax
+      const heroGroup = new THREE.Group();
+      scene.add(heroGroup);
+
+      // Parametric Curved Silk Lash Ribbon
+      class LashCurve extends THREE.Curve {
+        getPoint(t, optionalTarget = new THREE.Vector3()) {
+          const u = t * Math.PI * 2;
+          const x = Math.sin(u) * 6.5;
+          const y = Math.sin(u * 2) * 2.8 + Math.cos(u) * 1.5;
+          const z = Math.cos(u) * 4.5;
+          return optionalTarget.set(x, y, z);
+        }
+      }
+
+      const path = new LashCurve();
+      const tubeGeo = new THREE.TubeGeometry(path, 120, 0.35, 16, true);
+      const tubeMat = new THREE.MeshStandardMaterial({
+        color: 0xD4A396,
+        metalness: 0.85,
+        roughness: 0.22,
+        wireframe: false,
+      });
+      const lashMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      lashMesh.position.set(7, 0, -2);
+      heroGroup.add(lashMesh);
+
+      // Inner Rose Gold Spheres
+      const sphereGeo = new THREE.SphereGeometry(1.6, 32, 32);
+      const sphereMat = new THREE.MeshStandardMaterial({
+        color: 0xE8C7B8,
+        metalness: 0.95,
+        roughness: 0.15,
+      });
+      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+      sphere.position.set(7, 0, -2);
+      heroGroup.add(sphere);
+
+      // 400 Rose Gold Dust Particles
+      const particleCount = 420;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      const scales = new Float32Array(particleCount);
+
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 45;
+        positions[i + 1] = (Math.random() - 0.5) * 35;
+        positions[i + 2] = (Math.random() - 0.5) * 30;
+        scales[i / 3] = Math.random() * 2.5 + 0.5;
+      }
+
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xD4A396,
+        size: 0.16,
+        transparent: true,
+        opacity: 0.75,
+      });
+
+      const particleSystem = new THREE.Points(particleGeo, particleMat);
+      scene.add(particleSystem);
+
+      // Mouse Parallax Lerp
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      // Animation Loop
+      let clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        // Rotate organic lash
+        lashMesh.rotation.x = elapsed * 0.25;
+        lashMesh.rotation.y = elapsed * 0.35;
+        sphere.rotation.y = -elapsed * 0.4;
+        sphere.position.y = Math.sin(elapsed * 1.2) * 0.6;
+
+        // Particle sway
+        particleSystem.rotation.y = elapsed * 0.04;
+        particleSystem.rotation.x = Math.sin(elapsed * 0.05) * 0.1;
+
+        // Smooth mouse damping
+        targetX += (mouseX * 2.5 - targetX) * 0.05;
+        targetY += (mouseY * 2.5 - targetY) * 0.05;
+
+        heroGroup.rotation.y = targetX * 0.3;
+        heroGroup.rotation.x = -targetY * 0.2;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      // Window Resize Listener
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -140,6 +140,17 @@ export const BUILT_IN_CREATED_SITES: BuiltInCreatedSite[] = [
     highlightNote: 'Domínio oficial: dra-caroline-maira.vercel.app · Guarus & Jockey',
   },
   {
+    id: 'builtin-flavia-designer',
+    title: 'Flávia | Designer · Cílios & Sobrancelhas',
+    path: '/flavia-designer.html',
+    aliases: ['/flavia-designer', '/flavia', '/flavia-lash', '/flaviasanguinete'],
+    category: 'lojas',
+    status: 'ativo',
+    description:
+      'Catálogo editorial de luxo em Preto Obsidiana, Rose Gold e Champagne com Three.js WebGL 3D, 9 serviços explicativos com valores e técnica, timeline da sessão, simulador WhatsApp e localização em Pirapora/MG.',
+    highlightNote: 'R. Pres. Euríco Gaspar Dutra, 257 · Pirapora - MG · @_celestial.stu',
+  },
+  {
     id: 'builtin-admin-cassino',
     title: 'Painel Admin & Tesouraria Pix',
     path: '/admin-cassino',

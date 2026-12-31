@@ -82,6 +82,14 @@ const PRODUCTION_STORE_URLS: Record<string, string> = {
   dracarolinemaira: 'https://dra-caroline-maira.vercel.app',
   'consultorio-caroline': 'https://dra-caroline-maira.vercel.app',
   'consultorio-dentistas': 'https://dra-caroline-maira.vercel.app',
+  'celestial-studio': 'https://flavia-designer.vercel.app',
+  celestial: 'https://flavia-designer.vercel.app',
+  flavia: 'https://flavia-designer.vercel.app',
+  'flavia-lash': 'https://flavia-designer.vercel.app',
+  flaviasanguinete: 'https://flavia-designer.vercel.app',
+  'flavia-lash-designer': 'https://flavia-designer.vercel.app',
+  'flavia-designer': 'https://flavia-designer.vercel.app',
+  flaviadesigner: 'https://flavia-designer.vercel.app',
   nexusprime: 'https://nexus-prime-store.vercel.app',
 };
 

@@ -6,6 +6,20 @@
       "has": [
         {
           "type": "host",
+          "value": ".*(flavia-designer|flaviadesigner|flaviasanguinete|flavia-lash|flavialash|celestial).*"
+        }
+      ],
+      "dest": "/flavia-designer.html"
+    },
+    {
+      "src": "^/(flavia-designer|flaviadesigner|flavia|flavia-lash|flavialash|flaviasanguinete|flavia-lash-designer|lash-designer|celestial-studio|celestial)/?$",
+      "dest": "/flavia-designer.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
           "value": ".*(carolinemaira|caroline-maira|dracaroline|dra-caroline|consultoriodentistas|consultorio-dentistas|consultorio-caroline).*"
         }
       ],
@@ -239,6 +253,16 @@
         }
       ],
       "dest": "/index-noticias.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*(flavia-designer|flaviadesigner|flaviasanguinete|flavia-lash|flavialash|celestial).*"
+        }
+      ],
+      "dest": "/flavia-designer.html"
     },
     {
       "src": "/(.*)",

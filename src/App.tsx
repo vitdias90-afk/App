@@ -351,6 +351,10 @@ function resolvePublicSlugFromLocation(): string | null {
 
   // Root (/) resolves by domain host first so each domain opens its dedicated site
   const host = window.location.hostname.toLowerCase();
+  if (/(flavia-designer|flaviadesigner|flaviasanguinete|flavia-lash|flavialash|celestial)/.test(host)) {
+    window.location.replace('/flavia-designer.html');
+    return 'flavia-designer';
+  }
   if (/(arrhenius|harmonizacao|psodonto|ps-odonto|odonto|dentista)/.test(host)) {
     return 'dr-arrhenius-lima';
   }
